@@ -239,7 +239,7 @@ export function registerCompanionMiniSheet() {
     // ─── CONTEXT ─────────────────────────────────────────────────────────────
 
     static async _prepareContext(actor) {
-      const part = actor.system.attack.damage.parts.hitPoints;
+      const part = actor.system.attack.damage.main ?? actor.system.attack.damage.parts.hitPoints;
       const proficiency = actor.system.proficiency ?? 1;
       const dice = part?.value.dice ?? "";
       const bonus = part?.value.bonus ?? 0;
@@ -327,7 +327,7 @@ export function registerCompanionMiniSheet() {
           event.stopPropagation();
           const action = actor.system.attack;
           const config = action.prepareConfig(event);
-          config.effects = await game.system.api.data.actions.actionsTypes.base.getEffects(actor, null);
+          config.effects = await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(actor, null);
           config.hasRoll = false;
           action.workflow.get("damage").execute(config, null, true);
         });

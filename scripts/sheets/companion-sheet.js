@@ -74,7 +74,7 @@ export function registerCompanionSheet() {
       }
 
       // Attack data
-      const part = this.actor.system.attack.damage.parts.hitPoints;
+      const part = this.actor.system.attack.damage.main ?? this.actor.system.attack.damage.parts?.hitPoints;
       const proficiency = this.actor.system.proficiency ?? 1;
       const dice = part.value.dice ?? "";
       const bonus = part.value.bonus ?? 0;
@@ -247,7 +247,7 @@ export function registerCompanionSheet() {
 
           const action = this.actor.system.attack;
           const config = action.prepareConfig(event);
-          config.effects = await game.system.api.data.actions.actionsTypes.base.getEffects(this.actor, null);
+          config.effects = await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(this.actor, null);
           config.hasRoll = false;
           action.workflow.get("damage").execute(config, null, true);
         });
