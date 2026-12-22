@@ -1,0 +1,15 @@
+<div class="tabs npc features-tab">
+  {{! FEATURES }}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'npc-features')}}collapsed{{/if}}"
+    data-category-id="npc-features">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.Tabs.features"}}
+
+    <div class="category-content features">
+      {{#each npcFeatures as |featureData|}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,61 @@
+{{!-- Features of characters, and of adversaries, environments and NPCs (isNPC), which show their type and cost fear --}}
+<div
+  class="card-wrapper card-feature{{#if compact}} compact{{#if @root.quickAccess}} quick-access{{/if}}{{/if}}{{#if inactive}} is-inactive{{/if}}"
+  draggable="true" {{#unless isNPC}}data-item-id="{{item.id}}"{{/unless}}
+  data-item-uuid="{{item.uuid}}"
+>
+
+  <div class="card-header" data-item-uuid="{{item.uuid}}" data-type="{{item.type}}"{{#if compact}} data-action="navigateToCard"{{/if}}>
+
+    {{#if isNPC}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs" iconAction=(ifThen (and item.system.actions.size (not inactive)) "useItem" "toChat")}}
+    {{else}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs"}}
+    {{/if}}
+
+    <div class="card-content">
+
+      <div class="card-text">
+        <span class="card-text-name">{{item.name}}</span>
+      </div>
+
+      {{#if compact}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+      </div>
+
+      <div class="hover-area">
+        <div class="hover-resources">
+          {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        </div>
+      </div>
+
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-remove.hbs"}}
+
+      {{else}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-fear.hbs"}}
+        {{#if formLabel}}
+        <span class="tag tag-blue">{{formLabel}}</span>
+        {{/if}}
+      </div>
+
+      <div class="card-controls">
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs" hasMenu=true}}
+      </div>
+
+      {{/if}}
+
+    </div>
+
+  </div>
+
+  {{#unless compact}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/card-body.hbs"}}
+  {{/unless}}
+
+</div>

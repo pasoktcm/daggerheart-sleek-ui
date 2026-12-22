@@ -1,489 +1,182 @@
-import { hideMacrobar, showMacrobar, collapseMinisheet, injectReopenButton, removeReopenButton, isMinisheetCollapsed, setMinisheetCollapsed, attachFavoritesListeners } from "./utils-minisheet.js";
-import { applyMinisheetScale } from "../../settings.js";
+import { BaseMinisheet } from "./base-minisheet.js";
 
-export function registerEnvironmentMiniSheet() {
-  if (game.system.id !== "daggerheart") return;
-  if (!game.settings.get("daggerheart-sleek-ui", "enableMinisheet")) return;
+const TEMPLATES = "modules/daggerheart-sleek-ui/templates/sheets/environments";
 
-  class EnvironmentMiniSheet {
-    static currentActor = null;
-    static element = null;
-    static sceneMode = false;
-    static sceneActors = [];
-    static _tooltipPatched = false;
-    static _outsideClickListener = null;
-    static _featuresTransferTimeout = null;
+/** Shows the selected environment, or the scene's environments side by side when no token is selected. */
+class EnvironmentMinisheet extends BaseMinisheet {
+  type = "environment";
+  sheetName = "SleekEnvironmentSheet";
+  template = `${TEMPLATES}/environment-minisheet.hbs`;
+  showsFear = true;
 
-    static _patchTooltipManager() {
-      if (this._tooltipPatched) return;
-      const mgr = game.tooltip;
-      if (!mgr) return;
+  /** The scene's environments, when there are several. Empty while a single one is shown. */
+  sceneActors = [];
+  #panelTimeout = null;
 
-      const originalSetAnchor = mgr._setAnchor.bind(mgr);
-      mgr._setAnchor = function (direction) {
-        if (this.element?.closest("#sleek-ui-sheet .minisheet") && !this.element?.closest(".favorites-window")) {
-          const pad = this.constructor.TOOLTIP_MARGIN_PX;
-          const pos = this.element.getBoundingClientRect();
-          return this._setStyle({
-            textAlign: "center",
-            left: pos.left - this.tooltip.offsetWidth / 2 + pos.width / 2,
-            bottom: window.innerHeight - pos.top + pad,
-          });
-        }
-        return originalSetAnchor(direction);
-      };
+  get sceneMode() {
+    return this.sceneActors.length > 0;
+  }
 
-      this._tooltipPatched = true;
-    }
+  // ─── HOOKS ────────────────────────────────────────────────────────────────
 
-    static _getSceneEnvironments() {
-      if (!canvas.ready || !canvas.scene?.flags?.daggerheart) return [];
+  register() {
+    super.register();
+    if (!game.settings.get("daggerheart-sleek-ui", "enableMinisheet")) return;
 
-      const dhScene = new game.system.api.data.scenes.DHScene(canvas.scene.flags.daggerheart);
-      return (dhScene.sceneEnvironments ?? []).filter(
-        (actor) => actor?.type === "environment" && actor.testUserPermission(game.user, "LIMITED"),
-      );
-    }
+    Hooks.on("canvasReady", () => this._syncDisplay());
+    Hooks.on("updateScene", (scene, changes) => {
+      const activated = changes.active !== undefined && scene.active;
+      const environmentsChanged =
+        scene.id === canvas.scene?.id && foundry.utils.hasProperty(changes, "flags.daggerheart.sceneEnvironments");
+      if (activated || environmentsChanged) this._syncDisplay();
+    });
+    if (canvas.ready) this._syncDisplay();
+  }
 
-    static _resolveActor() {
-      const controlled = canvas.tokens?.controlled ?? [];
-      if (controlled.length !== 1) return null;
+  _onControlToken(controlled) {
+    if (controlled) return this._syncDisplay();
+    // Switching tokens deselects the old one first, so wait to see if another gets selected
+    if (!canvas.tokens?.controlled.length) queueMicrotask(() => this._syncDisplay());
+  }
 
-      const token = controlled[0];
-      const actor = token.actor;
-      if (!actor || actor.type !== "environment") return null;
+  _onUpdateActor(actor) {
+    if (actor === this.actor || this._isSceneActor(actor)) this.render();
+  }
 
-      const ownerLevel = game.user.isGM ? CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER : actor.getUserLevel(game.user);
-      if (ownerLevel < CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER) return null;
+  _onUpdateItem(item) {
+    if (item.parent && (item.parent === this.actor || this._isSceneActor(item.parent))) this.render();
+  }
 
-      return actor;
-    }
+  _onOpenSheet(actor) {
+    if (!this.sceneMode) return super._onOpenSheet(actor);
+    if (!this.sceneActors.includes(actor)) return;
+    clearTimeout(this.#panelTimeout);
+    this._collapseOthers();
+  }
 
-    static _syncDisplay({ deferScene = false } = {}) {
-      const controlled = canvas.tokens?.controlled ?? [];
+  _onCloseSheet() {
+    this._syncDisplay();
+  }
 
-      if (controlled.length === 1) {
-        const tokenActor = this._resolveActor();
+  _isSceneActor(actor) {
+    return this.sceneActors.some(({ id }) => id === actor.id);
+  }
 
-        if (tokenActor) {
-          if (tokenActor.sheet?.rendered) return;
-          if (!this.sceneMode && tokenActor === this.currentActor && this.element) return;
+  // ─── WHAT TO SHOW ─────────────────────────────────────────────────────────
 
-          this.sceneMode = false;
-          this.sceneActors = [];
-          this.currentActor = tokenActor;
-          this._render();
-          return;
-        }
-
-        this._teardown();
-        return;
-      }
-
-      if (controlled.length > 1) {
-        this._teardown();
-        return;
-      }
-
-      const syncScene = () => this._syncSceneDisplay();
-      if (deferScene) queueMicrotask(syncScene);
-      else syncScene();
-    }
-
-    static _syncSceneDisplay() {
-      if ((canvas.tokens?.controlled ?? []).length > 0) return;
-
-      const sceneEnvs = this._getSceneEnvironments();
-
-      if (sceneEnvs.length >= 2) {
-        this.sceneMode = true;
-        this.sceneActors = sceneEnvs;
-        this.currentActor = sceneEnvs[0];
-        this._render();
-        return;
-      }
-
-      if (sceneEnvs.length === 1) {
-        this.sceneMode = false;
-        this.sceneActors = [];
-        this.currentActor = sceneEnvs[0];
-        this._render();
-        return;
-      }
-
-      this._teardown();
-    }
-
-    static _onControlToken(_token, controlled) {
-      if (!controlled && canvas.tokens?.controlled.length) return;
-      this._syncDisplay({ deferScene: !controlled });
-    }
-
-    static _onUpdateActor(actor) {
-      if (this.sceneActors.some((a) => a.id === actor.id) || actor === this.currentActor) {
-        this._render();
-      }
-    }
-
-    static _onUpdateItem(item) {
-      if (this.sceneActors.some((a) => a.id === item.parent?.id) || item.parent === this.currentActor) {
-        this._render();
-      }
-    }
-
-    static _getMinisheetRoot() {
-      return (
-        this.element?.querySelector(".scene-environ-minisheets") ??
-        this.element?.querySelector(".minisheet-transform-wrapper > .minisheet.environment")
-      );
-    }
-
-    static async _render() {
-      if (!this.sceneMode && !this.currentActor) return;
-
-      const favWasActive = !this.sceneMode && (this.element?.querySelector(".favorites-window")?.classList.contains("active") ?? false);
-
-      let html;
-
-      if (this.sceneMode) {
-        const environments = await Promise.all(this.sceneActors.map((actor) => this._prepareContext(actor)));
-        html = await foundry.applications.handlebars.renderTemplate(
-          "modules/daggerheart-sleek-ui/templates/sheets/environments/environment-minisheet-scene.hbs",
-          {
-            environments,
-            currentFear: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
-          },
-        );
-      } else {
-        const context = await this._prepareContext(this.currentActor);
-        if (!this.currentActor) return;
-
-        html = await foundry.applications.handlebars.renderTemplate(
-          "modules/daggerheart-sleek-ui/templates/sheets/environments/environment-minisheet.hbs",
-          context,
-        );
-      }
-
-      if (!this.element) {
-        this._injectContainer();
-      }
-
-      this.element.querySelector(".minisheet-transform-wrapper").innerHTML = html;
-
-      const collapsed = isMinisheetCollapsed();
-      const minisheet = this._getMinisheetRoot();
-
-      if (minisheet && !minisheet.querySelector(".toggle-minisheet.close")) {
-        const closeBtn = document.createElement("button");
-        closeBtn.classList.add("toggle-minisheet", "close");
-        closeBtn.dataset.tooltip = game.i18n.localize("daggerheart-sleek-ui.minisheet.close");
-        closeBtn.innerHTML = `<i class="fa-solid fa-chevron-down"></i>`;
-        minisheet.appendChild(closeBtn);
-
-        closeBtn.addEventListener("click", () => {
-          setMinisheetCollapsed(true);
-          collapseMinisheet(this.element, () => {
-            injectReopenButton(() => {
-              hideMacrobar();
-              this.element.style.transition = "transform 0.3s ease";
-              this.element.style.transform = `translateX(-50%)`;
-              setTimeout(() => applyMinisheetScale(), 310);
-            });
-
-            const hotbar = document.getElementById("hotbar");
-            if (hotbar) {
-              hotbar.style.transition = "none";
-              hotbar.style.transform = `translateY(100%)`;
-              hotbar.style.display = "";
-              hotbar.offsetHeight;
-              hotbar.style.transition = "transform 0.3s ease";
-              hotbar.style.transform = `translateY(0)`;
-            }
-          });
-        });
-      }
-
-      if (this.sceneMode) {
-        const minisheets = this.element.querySelectorAll(".scene-environ-minisheets > .scene-environ-minisheets-container > .minisheet.environment");
-        this.sceneActors.forEach((actor, index) => {
-          const minisheetEl = minisheets[index];
-          if (minisheetEl) this._attachListeners(minisheetEl, actor);
-        });
-        this._attachSceneExpandListeners();
-      } else {
-        if (favWasActive) {
-          this.element.querySelector(".favorites-window")?.classList.add("active");
-          this.element.querySelector(".tab-button")?.classList.add("active");
-        }
-
-        this._attachListeners(this.element, this.currentActor);
-      }
-
-      this._attachOutsideClickListener();
-      this._patchTooltipManager();
-
-      if (collapsed) {
-        const height = this.element.offsetHeight;
-        this.element.style.transition = "none";
-        this.element.style.transform = `translateX(-50%) translateY(${height + 58}px)`;
-        showMacrobar();
-        injectReopenButton(() => {
-          hideMacrobar();
-          this.element.style.transition = "transform 0.3s ease";
-          this.element.style.transform = `translateX(-50%)`;
-          setTimeout(() => applyMinisheetScale(), 310);
-        });
-      } else {
-        this.element.style.transition = "";
-        this.element.style.transform = `translateX(-50%)`;
-        hideMacrobar();
-        applyMinisheetScale();
-      }
-    }
-
-    static _teardown() {
-      removeReopenButton();
-
-      clearTimeout(this._featuresTransferTimeout);
-      this._featuresTransferTimeout = null;
-
-      if (this._outsideClickListener) {
-        document.removeEventListener("click", this._outsideClickListener);
-        this._outsideClickListener = null;
-      }
-
-      this.currentActor = null;
-      this.sceneMode = false;
+  _syncDisplay() {
+    if (canvas.tokens?.controlled.length) {
+      const actor = this._getSelectedActor();
+      if (!actor) return this.close();
+      if (actor.sheet?.rendered || (actor === this.actor && !this.sceneMode && this.element)) return;
       this.sceneActors = [];
-
-      if (this.element) {
-        this.element.remove();
-        this.element = null;
-      }
-
-      showMacrobar();
+      return this.show(actor);
     }
 
-    static _injectContainer() {
-      const container = document.createElement("div");
-      container.id = "sleek-ui-sheet";
-      container.style.cssText = "position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:70;";
+    const environments = this._getSceneEnvironments();
+    if (!environments.length) return this.close();
+    this.sceneActors = environments.length > 1 ? environments : [];
+    return this.show(environments[0]);
+  }
 
-      const scaleWrapper = document.createElement("div");
-      scaleWrapper.classList.add("minisheet-transform-wrapper");
-      scaleWrapper.style.transformOrigin = "bottom center";
+  _getSceneEnvironments() {
+    if (!canvas.ready || !canvas.scene?.flags?.daggerheart) return [];
 
-      const value = game.settings.get("daggerheart-sleek-ui", "minisheetScale");
-      scaleWrapper.style.transform = `scale(${value})`;
+    const scene = new game.system.api.data.scenes.DHScene(canvas.scene.flags.daggerheart);
+    return (scene.sceneEnvironments ?? []).filter(
+      (actor) => actor?.type === "environment" && actor.testUserPermission(game.user, "LIMITED"),
+    );
+  }
 
-      container.appendChild(scaleWrapper);
-      document.body.appendChild(container);
-      this.element = container;
-    }
+  close() {
+    clearTimeout(this.#panelTimeout);
+    this.sceneActors = [];
+    super.close();
+  }
 
-    static async _prepareContext(actor) {
-      const systemContext = await actor.sheet._prepareContext({});
+  // ─── RENDER ───────────────────────────────────────────────────────────────
 
-      return {
-        document: actor,
-        source: actor,
-        actor,
-        isNPC: true,
-        showTooltip: game.settings.get("daggerheart-sleek-ui", "showTooltip"),
-        currentFear: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
-        environmentFeatures: systemContext.environmentFeatures ?? [],
-      };
-    }
+  async _renderHTML() {
+    if (!this.sceneMode) return super._renderHTML();
 
-    static _closeFeaturesWindow(minisheet) {
-      if (!minisheet) return;
-      minisheet.querySelector(".favorites-window")?.classList.remove("active");
-      minisheet.querySelector(".tab-button.active")?.classList.remove("active");
-    }
+    const environments = await Promise.all(this.sceneActors.map((actor) => this._prepareContext(actor)));
+    const { currentFear } = environments[0];
+    return foundry.applications.handlebars.renderTemplate(`${TEMPLATES}/environment-minisheet-scene.hbs`, {
+      environments,
+      currentFear,
+    });
+  }
 
-    static _openFeaturesWindow(minisheet) {
-      if (!minisheet) return;
-      minisheet.querySelector(".favorites-window")?.classList.add("active");
-      minisheet.querySelector(".tab-button")?.classList.add("active");
-    }
+  async _prepareContext(actor) {
+    // The full sheet already prepares the feature cards
+    const { environmentFeatures = [] } = await actor.sheet._prepareContext({});
+    return {
+      ...(await super._prepareContext(actor)),
+      isNPC: true,
+      currentFear: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
+      environmentFeatures,
+    };
+  }
 
-    static _closeAllFeaturesWindows(exceptMinisheet = null) {
-      if (!this.element || !this.sceneMode) return;
+  // ─── SCENE ROW ────────────────────────────────────────────────────────────
+  // Each environment sits in its own container, and at most one of them is expanded with its panel open
 
-      this.element.querySelectorAll(".scene-environ-minisheets > .scene-environ-minisheets-container > .minisheet.environment").forEach((root) => {
-        if (root === exceptMinisheet) return;
-        this._closeFeaturesWindow(root);
-        root.closest(".scene-environ-minisheets-container")?.classList.remove("expanded");
-      });
-    }
+  get #containers() {
+    return [...(this.element?.querySelectorAll(".scene-environ-minisheets-container") ?? [])];
+  }
 
-    static _collapseSceneContainer(container) {
-      if (!container) return;
-      container.classList.remove("expanded");
-      this._closeFeaturesWindow(container.querySelector(".minisheet.environment"));
-    }
+  _attachListeners(panelOpen) {
+    if (!this.element.querySelector(".scene-environ-minisheets")) return super._attachListeners(panelOpen);
 
-    static _attachSceneExpandListeners() {
-      if (!this.element || !this.sceneMode) return;
+    this.#containers.forEach((container, index) => {
+      const minisheet = container.querySelector(".minisheet.environment");
+      if (!minisheet || !this.sceneActors[index]) return;
+      this._attachMinisheetListeners(minisheet, this.sceneActors[index]);
+      container.addEventListener("mouseenter", () => this._movePanelTo(container));
+    });
+  }
 
-      this.element.querySelectorAll(".scene-environ-minisheets-container").forEach((container) => {
-        container.addEventListener("mouseenter", () => {
-          const transferFeatures = !!this.element.querySelector(".scene-environ-minisheets-container.expanded");
+  _togglePanel(root, open) {
+    super._togglePanel(root, open);
+    const container = root?.closest(".scene-environ-minisheets-container");
+    if (!container) return;
+    container.classList.toggle("expanded", open);
+    if (open) this._collapseOthers(container);
+  }
 
-          if (transferFeatures) {
-            clearTimeout(this._featuresTransferTimeout);
-
-            this.element.querySelectorAll(".scene-environ-minisheets-container.expanded").forEach((other) => {
-              if (other === container) return;
-
-              const otherFav = other.querySelector(".favorites-window");
-              if (otherFav) otherFav.style.transition = "none";
-              this._collapseSceneContainer(other);
-              if (otherFav) {
-                otherFav.offsetHeight;
-                otherFav.style.transition = "";
-              }
-            });
-
-            container.classList.add("expanded");
-
-            const minisheet = container.querySelector(".minisheet.environment");
-            this._featuresTransferTimeout = setTimeout(() => {
-              this._featuresTransferTimeout = null;
-              if (container.classList.contains("expanded")) {
-                this._openFeaturesWindow(minisheet);
-              }
-            }, 75);
-          } else {
-            this.element.querySelectorAll(".scene-environ-minisheets-container.expanded").forEach((other) => {
-              if (other !== container) this._collapseSceneContainer(other);
-            });
-          }
-        });
-      });
-    }
-
-    static _attachListeners(element, actor) {
-      if (!element || !actor) return;
-
-      element.querySelectorAll("[data-action='openSheet']").forEach((el) => {
-        el.addEventListener("click", () => actor.sheet?.render(true));
-      });
-
-      this._attachCardListeners(element);
-      attachFavoritesListeners(element, actor);
-
-      element.querySelectorAll(".tab-button").forEach((btn) => {
-        btn.addEventListener("click", (event) => {
-          event.stopPropagation();
-          const favWindow = element.querySelector(".favorites-window");
-          const isActive = favWindow?.classList.contains("active");
-
-          if (this.sceneMode) {
-            const container = element.closest(".scene-environ-minisheets-container");
-            if (!isActive) {
-              this._closeAllFeaturesWindows(element);
-              container?.classList.add("expanded");
-            } else {
-              container?.classList.remove("expanded");
-            }
-          }
-
-          favWindow?.classList.toggle("active", !isActive);
-          btn.classList.toggle("active", !isActive);
-        });
-      });
-    }
-
-    static _attachOutsideClickListener() {
-      if (this._outsideClickListener) {
-        document.removeEventListener("click", this._outsideClickListener);
-      }
-
-      this._outsideClickListener = (event) => {
-        if (!this.element) return;
-
-        if (this.sceneMode) {
-          this.element.querySelectorAll(".scene-environ-minisheets-container.expanded").forEach((container) => {
-            if (!container.contains(event.target)) {
-              this._collapseSceneContainer(container);
-            }
-          });
-          return;
-        }
-
-        const roots = [this.element];
-
-        roots.forEach((root) => {
-          const favWindow = root.querySelector(".favorites-window");
-          if (!favWindow?.classList.contains("active")) return;
-          if (!favWindow.contains(event.target) && !event.target.closest(".tab-button")) {
-            this._closeFeaturesWindow(root);
-          }
-        });
-      };
-
-      document.addEventListener("click", this._outsideClickListener);
-    }
-
-    static _attachCardListeners(element) {
-      element.querySelectorAll(".card-text, .card-resource").forEach((nameContainer) => {
-        nameContainer.addEventListener("click", (event) => {
-          if (event.target.closest('.card-controls, [data-action="useItem"], [data-action="useActorAttack"], [data-action="useAction"], .uses-resource, .actor-attack-roll, .simple-resource, .die-resource, .dice-resource')) return;
-
-          const cardWrapper = nameContainer.closest(".card-wrapper");
-          if (!cardWrapper) return;
-
-          const description = cardWrapper.querySelector(".card-container.description");
-          if (description) {
-            const isHidden = description.style.display === "none" || !description.style.display;
-            description.style.display = isHidden ? "flex" : "none";
-          }
-        });
-      });
+  _collapseOthers(container = null) {
+    for (const other of this.#containers) {
+      if (other !== container) this._togglePanel(other.querySelector(".minisheet.environment"), false);
     }
   }
 
-  Hooks.on("ready", () => EnvironmentMiniSheet._syncDisplay());
-  Hooks.on("canvasReady", () => EnvironmentMiniSheet._syncDisplay());
-  Hooks.on("controlToken", EnvironmentMiniSheet._onControlToken.bind(EnvironmentMiniSheet));
-  Hooks.on("updateActor", EnvironmentMiniSheet._onUpdateActor.bind(EnvironmentMiniSheet));
-  Hooks.on("updateItem", EnvironmentMiniSheet._onUpdateItem.bind(EnvironmentMiniSheet));
+  /** While a panel is open, hovering another environment opens that one's panel instead. */
+  _movePanelTo(container) {
+    const expanded = this.#containers.find((other) => other.classList.contains("expanded"));
+    if (!expanded || expanded === container) return;
 
-  Hooks.on("updateScene", (scene, changes) => {
-    if (changes.active !== undefined && scene.active) {
-      EnvironmentMiniSheet._syncDisplay();
-      return;
+    const panel = expanded.querySelector(".favorites-window");
+    if (panel) panel.style.transition = "none";
+    this._collapseOthers(container);
+    if (panel) {
+      panel.offsetHeight; // closes it without the animation
+      panel.style.transition = "";
     }
 
-    if (scene.id === canvas.scene?.id && foundry.utils.hasProperty(changes, "flags.daggerheart.sceneEnvironments")) {
-      EnvironmentMiniSheet._syncDisplay();
-    }
-  });
+    container.classList.add("expanded");
+    clearTimeout(this.#panelTimeout);
+    this.#panelTimeout = setTimeout(() => {
+      if (container.classList.contains("expanded")) this._togglePanel(container.querySelector(".minisheet.environment"), true);
+    }, 75);
+  }
 
-  Hooks.on("renderSleekEnvironmentSheet", (app) => {
-    if (EnvironmentMiniSheet.sceneMode && EnvironmentMiniSheet.sceneActors.some((a) => a === app.actor)) {
-      clearTimeout(EnvironmentMiniSheet._featuresTransferTimeout);
-      EnvironmentMiniSheet._featuresTransferTimeout = null;
-      EnvironmentMiniSheet._closeAllFeaturesWindows();
-      return;
-    }
+  _onOutsideClick(event) {
+    if (!this.sceneMode) return super._onOutsideClick(event);
+    const expanded = this.#containers.find((container) => container.classList.contains("expanded"));
+    if (expanded && !expanded.contains(event.target)) this._collapseOthers();
+  }
+}
 
-    if (app.actor === EnvironmentMiniSheet.currentActor && !EnvironmentMiniSheet.sceneMode) {
-      EnvironmentMiniSheet._teardown();
-    }
-  });
-
-  Hooks.on("closeSleekEnvironmentSheet", () => {
-    EnvironmentMiniSheet._syncDisplay();
-  });
-
-  Hooks.on("updateSetting", (setting) => {
-    if (setting.key !== `${CONFIG.DH.id}.${CONFIG.DH.SETTINGS.gameSettings.Resources.Fear}`) return;
-    if (EnvironmentMiniSheet.sceneActors.length || EnvironmentMiniSheet.currentActor) {
-      EnvironmentMiniSheet._render();
-    }
-  });
-
-  if (canvas.ready) EnvironmentMiniSheet._syncDisplay();
+export function registerEnvironmentMiniSheet() {
+  new EnvironmentMinisheet().register();
 }

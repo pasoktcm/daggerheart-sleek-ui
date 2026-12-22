@@ -54,23 +54,50 @@
   border-radius: var(--sleekUI-border-radius);
 }
 
+/* Beside the level box, centered on it */
+#sleek-ui-sheet .character-level:has(.level-button) {
+  position: relative;
+}
+
 #sleek-ui-sheet .level-button {
-  width: 32px;
-  height: 32px;
+  position: absolute;
+  right: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%);
   display: flex;
   justify-content: center;
   align-items: center;
-  border: none;
+  width: 32px;
+  height: 32px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--sleekUI-color-tertiary);
   border-radius: var(--sleekUI-border-radius);
-  background: var(--sleekUI-color-tertiary);
-  color: var(--sleekUI-color-background-dark);
+  background: var(--sleekUI-color-background-dark);
+  color: var(--sleekUI-color-primary);
+  pointer-events: auto;
   transition: none;
-  position: absolute;
-  right: 94px;
 }
 
 #sleek-ui-sheet .level-button:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-tertiary);
+  color: var(--sleekUI-color-tertiary);
+}
+
+/* New character: the level box becomes the setup button */
+#sleek-ui-sheet .character-level.level-setup {
+  height: 56px;
+  max-height: none;
+  margin: 0;
+  border-color: var(--sleekUI-color-tertiary);
+  background: var(--sleekUI-color-background-dark);
+  color: var(--sleekUI-color-primary);
+  font-size: var(--sleekUI-font-size-xl);
+  transition: none;
+}
+
+#sleek-ui-sheet .character-level.level-setup:hover {
+  color: var(--sleekUI-color-tertiary);
 }
 
 /* ==================== 
@@ -109,7 +136,7 @@
 }
 
 #sleek-ui-sheet .hope-container:has(h3:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 #sleek-ui-sheet .hope-container h3 {
@@ -132,9 +159,9 @@
   height: 14px;
   border-radius: 2px;
   transform: rotate(45deg);
-  background: linear-gradient(135deg, rgba(228, 149, 80, 1) 0%, rgba(243, 194, 103, 1) 100%);
+  background: var(--sleekUI-gradient-hope);
   box-shadow:
-    inset 1px 1px 1px 0px #ffdb9e,
+    inset 1px 1px 1px 0px var(--sleekUI-color-highlight-hope),
     0px 0px 16px 0px rgba(243, 194, 103, 0.5);
 }
 
@@ -267,7 +294,7 @@ HOMEBREW RESOURCE
 }
 
 #sleek-ui-sheet .btn-container button:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 /* ==================== 
@@ -303,7 +330,7 @@ HOMEBREW RESOURCE
 }
 
 #sleek-ui-sheet .values-row .values-container.thresholds:has(.threshold-damage:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 #sleek-ui-sheet .values-row .values-container.thresholds .threshold-damage {
@@ -340,7 +367,7 @@ HOMEBREW RESOURCE
 }
 
 #sleek-ui-sheet .resources-row .resource-container:has(.resource-header:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 #sleek-ui-sheet .resources-row .resource-container .resource-header {
@@ -381,18 +408,18 @@ HOMEBREW RESOURCE
 }
 
 #sleek-ui-sheet .resource-pip.pip-hitpoints.filled {
-  background: linear-gradient(180deg, #c42a44 0%, #e84747 100%);
-  box-shadow: inset 0px 0.5px 0.5px 0.5px #ff988b;
+  background: var(--sleekUI-gradient-hitpoints);
+  box-shadow: inset 0px 0.5px 0.5px 0.5px var(--sleekUI-color-highlight-hitpoints);
 }
 
 #sleek-ui-sheet .resource-pip.pip-stress.filled {
-  background: linear-gradient(180deg, #5a3be6 0%, #6177e3 100%);
-  box-shadow: inset 0px 0.5px 0.5px 0.5px #81a9ff;
+  background: var(--sleekUI-gradient-stress);
+  box-shadow: inset 0px 0.5px 0.5px 0.5px var(--sleekUI-color-highlight-stress);
 }
 
 #sleek-ui-sheet .resource-pip.pip-armor.filled {
-  background: linear-gradient(180deg, #77868c 0%, #c8d0d3 100%);
-  box-shadow: inset 0px 0.5px 0.5px 0.5px #ffffff;
+  background: var(--sleekUI-gradient-armor);
+  box-shadow: inset 0px 0.5px 0.5px 0.5px var(--sleekUI-color-highlight-armor);
 }
 
 #sleek-ui-sheet .armor-details-btn {
@@ -477,7 +504,7 @@ HOMEBREW RESOURCE
 }
 
 #sleek-ui-sheet .traits-row .trait-container:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 #sleek-ui-sheet .traits-row .spellcast-trait {

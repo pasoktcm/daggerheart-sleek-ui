@@ -23,7 +23,7 @@ WINDOW HEADER
 
 .application.sheet.daggerheart.dh-style .item-sheet-header .profile {
   border: none;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%);
+  mask-image: var(--sleekUI-gradient-mask-icon);
 }
 
 .application.sheet.daggerheart.dh-style .item-sheet-header .item-info {
@@ -58,12 +58,17 @@ WINDOW HEADER
   width: 100%;
 }
 
+.application.sheet.daggerheart.dh-style .item-sheet-header .item-info h3,
 .application.sheet.daggerheart.dh-style .item-sheet-header .item-info .item-description h3 {
   color: var(--sleekUI-color-secondary) !important;
   font-family: var(--sleekUI-font-primary) !important;
   font-size: var(--sleekUI-font-size-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
+}
+
+.application.sheet.daggerheart.dh-style .item-sheet-header .item-info h3 {
+  margin-left: var(--sleekUI-spacing-xs);
 }
 
 .application.daggerheart.dh-style.dialog .window-content .dialog-header h1 {
@@ -318,32 +323,6 @@ aside[role="tooltip"]:has(div.daggerheart.dh-style.tooltip.card-style) {
   color: var(--sleekUI-color-tertiary);
 }
 
-/* DOMAIN */
-
-.daggerheart.dh-style.tooltip .item-icons-list .item-icon {
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  padding: 0;
-  border: none;
-  background: var(--sleekUI-color-background-dark);
-  font-size: var(--sleekUI-font-size-md);
-  gap: 2px;
-}
-
-.daggerheart.dh-style.tooltip .item-icons-list .item-icon:hover {
-  padding: 0;
-}
-
-.daggerheart.dh-style.tooltip .item-icons-list .item-icon i {
-  font-size: var(--sleekUI-font-size-xs);
-}
-
-.daggerheart.dh-style.tooltip .item-icons-list .item-icon img {
-  height: 18px;
-  width: 18px;
-}
-
 /* DEATH MOVE */
 
 #tooltip .daggerheart.dh-style.tooltip .tooltip-title-container {
@@ -415,6 +394,10 @@ aside[role="tooltip"]:has(div.daggerheart.dh-style.tooltip.card-style) {
   padding: 0 calc(16px * var(--scale));
 }
 
+/* BATTLEPOINTS */
+.daggerheart.dh-style.tooltip .battlepoint-categories-container {
+  margin-bottom: var(--sleekUI-spacing-xl);
+}
 
 /* ==================== 
 WINDOW TAB NAV
@@ -429,20 +412,46 @@ WINDOW TAB NAV
   mask-image: none;
 }
 
-.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a {
-  font-weight: 500;
-  transition: none;
-  text-shadow: none;
-  line-height: 44px;
-  color: var(--sleekUI-color-secondary);
+/* Also used by the character creator, level up and active effect windows */
+
+.daggerheart.dh-style.dialog.character-creation .tab-navigation line-div,
+.daggerheart.dh-style.levelup .tab-navigation line-div {
+  display: none;
 }
 
-.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a:hover {
+.daggerheart.dh-style.dialog.character-creation .tab-navigation nav,
+.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container,
+.application.sheet.daggerheart.dh-style.active-effect-config .tabs {
+  border-top: 1px solid var(--sleekUI-color-border);
+  border-bottom: 1px solid var(--sleekUI-color-border);
+}
+
+.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a,
+.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a,
+.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a,
+.application.sheet.daggerheart.dh-style.active-effect-config .tabs a {
+  color: var(--sleekUI-color-secondary);
+  font-weight: 500;
+  text-shadow: none;
+}
+
+.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a:hover,
+.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a:hover,
+.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a:hover,
+.application.sheet.daggerheart.dh-style.active-effect-config .tabs a:hover {
   color: var(--sleekUI-color-primary);
 }
 
-.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a.active {
+.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a.active,
+.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a.active,
+.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a.active,
+.application.sheet.daggerheart.dh-style.active-effect-config .tabs a.active {
   color: var(--sleekUI-color-tertiary);
+}
+
+.daggerheart.dh-style .tab-navigation .navigation-container .navigation-inner-container .feature-tab a {
+  transition: none;
+  line-height: 44px;
 }
 
 /* ==================== 
@@ -471,7 +480,6 @@ FIELDSETS
   padding: 12px;
   padding-top: 8px;
   margin-top: 12px;
-  /* background: var(--sleekUI-gradient-card); */
   background: none;
 }
 
@@ -492,7 +500,7 @@ FIELDSETS
   align-self: center;
 }
 
-.dh-style:not(.setting) .form-group {
+.dh-style:not(.setting) .form-group:not(:where(.standard-form *)) {
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -505,13 +513,13 @@ FIELDSETS
 }
 
 .dh-style .form-group label {
-  color: var(--sleekUI-font-primary);
+  color: var(--sleekUI-color-primary);
   font-size: var(--sleekUI-font-size-sm);
   font-weight: 600;
   padding-left: 4px;
 }
 
-.dh-style fieldset span {
+.dh-style fieldset span:not(:where(.inventory-description *)) {
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -614,7 +622,7 @@ CARDS
 /* CARDS - HEADER //////////////////////////////////////////////////*/
 
 .application.daggerheart.dh-style .inventory-item:has(.inventory-item-header:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 .application.daggerheart.dh-style .inventory-item:hover .inventory-item-header {
@@ -626,16 +634,16 @@ CARDS
   gap: 0;
 }
 
-.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portait,
-.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portait {
+.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portrait,
+.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portrait {
   height: 100%;
   flex: 0 0 60px;
 }
 
-.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portait .item-img,
-.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portait .item-img,
-.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portait .roll-img,
-.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portait .roll-img {
+.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portrait .item-img,
+.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portrait .item-img,
+.application.daggerheart.dh-style .inventory-item .inventory-item-header .img-portrait .roll-img,
+.application.daggerheart.dh-style .inventory-item.inventory-item-compact .img-portrait .roll-img {
   width: 100%;
   height: 100%;
   mask-image: linear-gradient(-90deg, rgba(0, 0, 0, 0) 5%, rgba(0, 0, 0, 1) 50%);
@@ -704,13 +712,13 @@ CARDS
   background: linear-gradient(270deg, rgba(79, 89, 137, 0) 0%, rgba(79, 89, 137, 1) 100%);
 }
 
-.application.daggerheart.dh-style .inventory-item .inventory-item-content.extensible .invetory-description {
+.application.daggerheart.dh-style .inventory-item .inventory-item-content.extensible .inventory-description {
   padding: 12px;
   line-height: 20px;
   color: var(--sleekUI-color-secondary);
 }
 
-.application.daggerheart.dh-style .inventory-item .inventory-item-content.extensible:not(.extended) .invetory-description {
+.application.daggerheart.dh-style .inventory-item .inventory-item-content.extensible:not(.extended) .inventory-description {
   display: none;
 }
 
@@ -759,51 +767,6 @@ ITEM CARDS (DOMAIN/ANCESTRY/COMMUNITY)
   font-size: var(--sleekUI-font-size-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-/* DOMAIN CARDS ICONS //////////////////////////////////////////////////*/
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon {
-  max-width: unset;
-  text-align: unset;
-  justify-content: center;
-  padding: 0;
-  min-width: 48px;
-  height: 48px;
-  padding: 0 12px 0 12px;
-  background: var(--sleekUI-color-background-primary);
-  border: 4px double var(--sleekUI-color-border);
-  color: var(--sleekUI-color-primary);
-}
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon .recall-label {
-  display: none;
-  margin: 0;
-  margin-right: 32px;
-  color: var(--sleekUI-color-secondary);
-}
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon .recall-value {
-  position: absolute;
-  right: 18px;
-}
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon i {
-  position: absolute;
-  right: 6px;
-  top: 14px;
-  font-size: 12px;
-}
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon img {
-  position: absolute;
-  right: 8px;
-  filter: invert(100%) sepia(5%) saturate(5777%) hue-rotate(307deg) brightness(101%) contrast(90%);
-}
-
-.application.daggerheart.domain-card .item-card-header .item-icons-list .item-icon:hover .recall-label {
-  display: block;
-  opacity: 1;
 }
 
 /* ==================== 
@@ -985,7 +948,7 @@ CLASS WINDOW
   z-index: -1;
   width: 100px;
   height: 100%;
-  mask-image: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: var(--sleekUI-gradient-mask-item);
 }
 
 .application.sheet.daggerheart.dh-style.class .tab.settings .list-items .item-line span {
@@ -1032,7 +995,7 @@ BEASTFORM WINDOW
 }
 
 .application.sheet.daggerheart.dh-style.beastform .window-content .tab.settings .advantage-on-section label {
-  color: var(--sleekUI-font-primary);
+  color: var(--sleekUI-color-primary);
   font-size: var(--sleekUI-font-size-sm);
   font-weight: 600;
   padding-left: 4px;
@@ -1097,27 +1060,14 @@ ACTIVE EFFECT CONFIG
 /* TABS //////////////////////////////////////////////////*/
 
 .application.sheet.daggerheart.dh-style.active-effect-config .tabs {
-  border-top: 1px solid var(--sleekUI-color-border);
-  border-bottom: 1px solid var(--sleekUI-color-border);
   line-height: 44px;
   margin: 0;
 }
 
 .application.sheet.daggerheart.dh-style.active-effect-config .tabs a {
-  color: var(--sleekUI-color-secondary);
-  text-shadow: none;
-  font-weight: 500;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-}
-
-.application.sheet.daggerheart.dh-style.active-effect-config .tabs a:hover {
-  color: var(--sleekUI-color-primary);
-}
-
-.application.sheet.daggerheart.dh-style.active-effect-config .tabs a.active {
-  color: var(--sleekUI-color-tertiary);
 }
 
 /* CHANGES */
@@ -1127,7 +1077,7 @@ ACTIVE EFFECT CONFIG
 }
 
 .application.sheet.daggerheart.dh-style.active-effect-config .tab.changes header {
-  color: var(--sleekUI-font-primary);
+  color: var(--sleekUI-color-primary);
   font-size: var(--sleekUI-font-size-sm);
   font-weight: 600;
   margin-bottom: -6px;
@@ -1178,28 +1128,8 @@ CHARACTER CREATOR
 
 /* NAVBAR //////////////////////////////////////////////////*/
 
-.daggerheart.dh-style.dialog.character-creation .tab-navigation line-div {
-  display: none;
-}
-
 .daggerheart.dh-style.dialog.character-creation .tab-navigation nav {
-  border-top: 1px solid var(--sleekUI-color-border);
-  border-bottom: 1px solid var(--sleekUI-color-border);
   line-height: 44px;
-}
-
-.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a {
-  color: var(--sleekUI-color-secondary);
-  text-shadow: none;
-  font-weight: 500;
-}
-
-.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a:hover {
-  color: var(--sleekUI-color-primary);
-}
-
-.daggerheart.dh-style.dialog.character-creation .tab-navigation nav a.active {
-  color: var(--sleekUI-color-tertiary);
 }
 
 .daggerheart.dh-style.dialog.character-creation .window-content {
@@ -1275,19 +1205,19 @@ CHARACTER CREATOR
 }
 
 .application .component.dh-style.card-preview-container .preview-selected-container:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 .application .component.dh-style.card-preview-container .preview-selected-container .preview-image-container {
   flex: 0;
   height: 100%;
   min-width: 120px;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 70%);
+  mask-image: var(--sleekUI-gradient-mask-card);
 }
 
 .application .component.dh-style.card-preview-container .preview-selected-container .preview-text-container {
   text-align: start;
-  font-family: "Rubik";
+  font-family: var(--sleekUI-font-secondary);
   font-size: 20px;
   color: var(--sleekUI-color-primary);
   text-transform: uppercase;
@@ -1301,8 +1231,8 @@ CHARACTER CREATOR
   justify-content: space-between;
 }
 
-.daggerheart.dh-style.dialog.character-creation .main-selections-container .selections-container.class-card .card-preview-container .preview-selected-container .preview-text-container::after {
-  content: "Class";
+.daggerheart.dh-style.dialog.character-creation .main-selections-container .selections-container.class-card .card-preview-container .preview-selected-container .preview-text-container::after,
+.daggerheart.dh-style.dialog.character-creation .main-selections-container .selections-container.subclass-card .card-preview-container .preview-selected-container .preview-text-container::after {
   font-family: var(--sleekUI-font-primary);
   font-size: 10px;
   font-weight: 400;
@@ -1315,18 +1245,12 @@ CHARACTER CREATOR
   margin-right: 16px;
 }
 
+.daggerheart.dh-style.dialog.character-creation .main-selections-container .selections-container.class-card .card-preview-container .preview-selected-container .preview-text-container::after {
+  content: "Class";
+}
+
 .daggerheart.dh-style.dialog.character-creation .main-selections-container .selections-container.subclass-card .card-preview-container .preview-selected-container .preview-text-container::after {
   content: "Subclass";
-  font-family: var(--sleekUI-font-primary);
-  font-size: 10px;
-  font-weight: 400;
-  text-transform: none;
-  color: var(--sleekUI-color-tag2-text);
-  border: 1px solid var(--sleekUI-color-tag2-border);
-  background: var(--sleekUI-color-tag2-background);
-  padding: 4px 8px;
-  border-radius: var(--sleekUI-border-radius);
-  margin-right: 16px;
 }
 
 /* ANCESTRY //////////////////////////////////////////////////*/
@@ -1424,7 +1348,6 @@ CHARACTER CREATOR
 .daggerheart.dh-style.dialog.character-creation .tab.traits .traits-container .suggested-traits-container .suggested-trait-container {
   width: 100%;
   padding: 8px 16px;
-  color: var(--sleekUI-color-secondary);
   border: 1px solid var(--sleekUI-color-background-resourceHover);
   border-radius: var(--sleekUI-border-radius);
   background: none;
@@ -1437,7 +1360,7 @@ CHARACTER CREATOR
   width: 128px;
   bottom: -20px;
   background: var(--sleekUI-gradient-card);
-  background-color: #1a1e2b;
+  background-color: var(--sleekUI-color-background-input);
   border: 1px solid var(--sleekUI-color-border);
   border-radius: var(--sleekUI-border-radius);
   transition: none;
@@ -1450,7 +1373,7 @@ CHARACTER CREATOR
 
 .daggerheart.dh-style.dialog.character-creation .tab.traits .traits-container .action-button:hover {
   filter: none;
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 .daggerheart.dh-style.dialog.character-creation .tab.traits .traits-container .traits-inner-container {
@@ -1612,7 +1535,7 @@ CHARACTER CREATOR
   height: 100%;
   object-fit: cover;
   border-radius: 0;
-  mask-image: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 100%);
+  mask-image: var(--sleekUI-gradient-mask-item);
   z-index: -1;
 }
 
@@ -1636,34 +1559,17 @@ LEVEL UP
 
 /* TABS //////////////////////////////////////////////////*/
 
-.daggerheart.dh-style.levelup .tab-navigation line-div {
-  display: none;
-}
-
 .daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container {
-  border-top: 1px solid var(--sleekUI-color-border);
-  border-bottom: 1px solid var(--sleekUI-color-border);
   height: 44px;
 }
 
 .daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a {
-  font-weight: 500;
   transition: none;
-  text-shadow: none;
   line-height: 44px;
-  color: var(--sleekUI-color-secondary);
 }
 
 .daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a span {
   color: unset;
-}
-
-.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a:hover {
-  color: var(--sleekUI-color-primary);
-}
-
-.daggerheart.dh-style.levelup .tab-navigation .levelup-navigation-container .levelup-tab-container a.active {
-  color: var(--sleekUI-color-tertiary);
 }
 
 /* CHECKBOX GROUP //////////////////////////////////////////////////*/
@@ -1751,7 +1657,6 @@ LEVEL UP
 
 .daggerheart.levelup .levelup-selections-container .card-section .card-preview-container {
   background: none;
-  max-width: unset;
   width: 100%;
   max-width: 636px;
   height: 86px;
@@ -1782,7 +1687,7 @@ LEVEL UP
   height: 100%;
   min-width: 120px;
   max-width: 120px;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 70%);
+  mask-image: var(--sleekUI-gradient-mask-card);
 }
 
 .daggerheart.levelup .levelup-selections-container .card-section .subclass-cards .card-preview-container .preview-text-container {
@@ -1793,7 +1698,7 @@ LEVEL UP
 }
 
 .daggerheart.levelup .levelup-selections-container .card-section .subclass-cards .card-preview-container .preview-text-container span:first-child {
-  font-family: "Rubik";
+  font-family: var(--sleekUI-font-secondary);
   font-size: 20px;
   color: var(--sleekUI-color-primary);
   text-transform: uppercase;
@@ -1855,13 +1760,13 @@ LEVEL UP
   height: 100%;
   width: 86px;
   object-fit: cover;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 70%);
+  mask-image: var(--sleekUI-gradient-mask-card);
 }
 
 .daggerheart.levelup .tab.selections .section-container .card-section .multiclass-cards .levelup-domains-selection-container .levelup-domain-selection-container .levelup-domain-label {
   position: unset;
   text-align: start;
-  font-family: "Rubik";
+  font-family: var(--sleekUI-font-secondary);
   font-size: 20px;
   color: var(--sleekUI-color-primary);
   text-transform: uppercase;
@@ -1968,7 +1873,7 @@ COMPENDIUM
   height: 100%;
   width: 60px;
   object-fit: cover;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%);
+  mask-image: var(--sleekUI-gradient-mask-icon);
 }
 
 .application.daggerheart.dh-style.compendium-browser .window-content .item-list-header .item-list-name,
@@ -2015,88 +1920,22 @@ DAMAGE REDUCTION
 
 .application.daggerheart.damage-reduction .damage-reduction-container {
   gap: 0;
+  font-family: var(--sleekUI-font-primary);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .rules-button {
-  width: 32px;
-  height: 32px;
-  top: 8px;
-  right: 8px;
-  border: 1px solid var(--sleekUI-color-border);
-  color: var(--sleekUI-color-primary);
-}
+/* HEADINGS */
 
-.application.daggerheart.damage-reduction .damage-reduction-container .rules-button.inactive ::after {
-  left: 8px;
-  top: 3px;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .rules-button:hover {
-  background: var(--sleekUI-color-border);
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container.padded {
-  width: 100%;
-  align-items: flex-start;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container.padded .resources-container {
-  width: fit-content;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .resource-container {
-  flex-direction: row;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 8px;
-  border: 1px solid var(--sleekUI-color-border);
-  border-radius: var(--sleekUI-border-radius);
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .resource-container .armor-title,
 .application.daggerheart.damage-reduction .damage-reduction-container .divider {
+  justify-content: center;
+  margin: 0;
+  padding: var(--sleekUI-spacing-sm) 0 var(--sleekUI-spacing-xs);
   color: var(--sleekUI-color-secondary) !important;
   font-family: var(--sleekUI-font-primary) !important;
   font-size: var(--sleekUI-font-size-xs);
-  font-weight: 400;
+  font-weight: var(--sleekUI-font-weight-regular);
+  text-align: center;
   text-transform: uppercase;
   letter-spacing: 1px;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .resource-container .markers-subtitle {
-  color: var(--sleekUI-color-primary) !important;
-  font-family: var(--sleekUI-font-primary) !important;
-  font-size: var(--sleekUI-font-size-sm);
-  font-weight: var(--sleekUI-font-weight-bold);
-  letter-spacing: 2px;
-  transform: translateY(-1px);
-  margin: 0;
-}
-
-/* MARKERS */
-
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container:has(.mark-selection) {
-  margin-bottom: 12px;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .markers-subtitle {
-  color: var(--sleekUI-color-secondary) !important;
-  font-family: var(--sleekUI-font-primary) !important;
-  font-size: var(--sleekUI-font-size-xs);
-  font-weight: 400;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  font-variant: normal;
-  margin: 0;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection {
-  height: fit-content;
-  padding: 12px 0 16px;
-  gap: 16px;
-  border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
 }
 
 .application.daggerheart.damage-reduction .damage-reduction-container .divider::before,
@@ -2104,102 +1943,245 @@ DAMAGE REDUCTION
   display: none;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .mark-selection-inner {
+/* Rules button below the Armor label */
+.application.daggerheart.damage-reduction .damage-reduction-container .divider.flexed {
+  flex-direction: column;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+/* NAMES & DETAILS */
+
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .armor-title,
+.application.daggerheart.damage-reduction .damage-reduction-container .resource-container .armor-title,
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction .label {
+  padding: 0;
+  color: var(--sleekUI-color-primary) !important;
+  font-family: var(--sleekUI-font-primary) !important;
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-medium);
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: normal;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .data-data-title,
+.application.daggerheart.damage-reduction .damage-reduction-container .simple-text,
+.application.daggerheart.damage-reduction .damage-reduction-container .threshold-label,
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction-roll-section {
+  color: var(--sleekUI-color-secondary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-regular);
+}
+
+/* TAGS */
+
+.application.daggerheart.damage-reduction .damage-reduction-container .tag {
+  flex-wrap: nowrap;
+  height: 20px;
+  padding: var(--sleekUI-spacing-tiny) var(--sleekUI-spacing-xs);
+  border: 1px solid var(--sleekUI-color-tag-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-color-tag-background);
+  color: var(--sleekUI-color-tag-text);
+  font-size: var(--sleekUI-font-size-xs);
+  line-height: initial;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .tag.active {
+  border-color: var(--sleekUI-color-tag2-border);
+  background: var(--sleekUI-color-tag2-background);
+  color: var(--sleekUI-color-tag2-text);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .tag.inactive {
+  border-color: var(--sleekUI-color-tag4-border);
+  background: var(--sleekUI-color-tag4-background);
+  color: var(--sleekUI-color-tag4-text);
+}
+
+/* INCOMING DAMAGE */
+
+.application.daggerheart.damage-reduction .damage-reduction-container .damage-data-section {
+  width: 100%;
+  padding: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-md) var(--sleekUI-spacing-md);
+  border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .damage-data-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sleekUI-spacing-xs);
+  color: var(--sleekUI-color-primary);
+  font-size: var(--sleekUI-font-size-lg);
+  font-weight: var(--sleekUI-font-weight-bold);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .damage-data-row i {
+  color: var(--sleekUI-color-secondary);
+  font-size: var(--sleekUI-font-size-sm);
+}
+
+/* DAMAGE REDUCTIONS */
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reductions-container {
+  gap: var(--sleekUI-spacing-tiny);
+  padding: 0 var(--sleekUI-spacing-sm) var(--sleekUI-spacing-sm);
+  border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction-separator {
+  display: none;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction {
+  min-height: var(--sleekUI-spacing-xl);
+  padding: var(--sleekUI-spacing-tiny) var(--sleekUI-spacing-xs);
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-gradient-card);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction:hover {
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction .label {
+  flex: 1;
+  min-width: 0;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction-cost-section,
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction-roll-section {
+  flex: none;
+  white-space: nowrap;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .reduction-roll-section:has(.not-rolled) label {
+  display: none;
+}
+
+/* MARKERS */
+
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection {
+  height: fit-content;
+  gap: var(--sleekUI-spacing-sm);
+  padding: var(--sleekUI-spacing-sm) 0 var(--sleekUI-spacing-md);
+  border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection-inner {
   flex-wrap: wrap;
   justify-content: center;
   width: 100%;
-  gap: 4px;
-  row-gap: 16px;
-  padding: 0 16px;
+  gap: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-tiny);
+  padding: 0 var(--sleekUI-spacing-md);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .mark-selection-inner .mark-container {
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-container {
+  height: var(--sleekUI-spacing-xl);
   border: none;
   font-size: 32px;
   color: var(--sleekUI-color-border);
   opacity: 0.6;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .mark-selection-inner .mark-container:hover {
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-container:hover {
   opacity: 1;
   text-shadow: 0 0 8px var(--sleekUI-color-border);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .mark-selection-inner .mark-container.selected {
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-container.selected {
   color: var(--sleekUI-color-primary);
   opacity: 1;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .mark-selection .mark-selection-inner .mark-container i::after {
+.application.daggerheart.damage-reduction .damage-reduction-container .mark-container i::after {
   font-size: 2.6rem;
   left: 8px;
   top: -6px;
 }
 
-/* OTHER REDUCTIONS */
+/* ADDITIONAL RULES */
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container:has(.chip-container) {
-  padding: 12px;
-  gap: 12px;
+.application.daggerheart.damage-reduction .damage-reduction-container .section-container:has(> .resources-container) {
+  gap: var(--sleekUI-spacing-xs);
+  padding: 0 var(--sleekUI-spacing-sm) var(--sleekUI-spacing-md);
   border-bottom: 1px solid var(--sleekUI-color-background-resourceHover);
-  margin-bottom: 12px;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .section-container:has(> .resources-container) > .divider {
+  padding-bottom: 0;
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .section-container .section-container {
   width: 100%;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container {
+.application.daggerheart.damage-reduction .damage-reduction-container .threshold-label {
+  margin-top: calc(var(--sleekUI-spacing-tiny) * -1);
+}
+
+.application.daggerheart.damage-reduction .damage-reduction-container .chip-container {
   display: flex;
   justify-content: center;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container {
-  gap: 12px;
-  padding: 12px;
-  height: 32px;
+.application.daggerheart.damage-reduction .damage-reduction-container .chip-inner-container {
+  gap: var(--sleekUI-spacing-sm);
+  height: var(--sleekUI-spacing-xl);
   max-width: fit-content;
+  padding: var(--sleekUI-spacing-sm);
   border: 1px solid var(--sleekUI-color-border);
   border-radius: var(--sleekUI-border-radius);
   background: var(--sleekUI-gradient-card);
   font-family: var(--sleekUI-font-primary);
-  font-size: 14px;
-  font-weight: 600;
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-semibold);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+.application.daggerheart.damage-reduction .damage-reduction-container .chip-inner-container.active:hover {
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container:not(.active):hover {
-  box-shadow: none;
-}
-
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container.selected {
-  background: linear-gradient(90deg, rgba(79, 89, 137, 0.5) 0%, rgba(79, 89, 137, 0.8) 100%);
+.application.daggerheart.damage-reduction .damage-reduction-container .chip-inner-container.selected {
+  background: var(--sleekUI-gradient-selected);
   cursor: pointer;
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container i {
-  font-size: 12px;
+.application.daggerheart.damage-reduction .damage-reduction-container .chip-inner-container i {
   color: var(--sleekUI-color-secondary);
+  font-size: var(--sleekUI-font-size-sm);
 }
 
-.application.daggerheart.damage-reduction .damage-reduction-container .section-container .chip-container .chip-inner-container .stress-reduction-cost {
+.application.daggerheart.damage-reduction .damage-reduction-container .stress-reduction-cost {
   gap: 2px;
-  font-weight: 700;
   color: var(--sleekUI-color-secondary);
+  font-weight: var(--sleekUI-font-weight-bold);
 }
 
 /* BUTTON */
 
 .application.daggerheart.damage-reduction .damage-reduction-container footer {
-  padding: 0 12px 4px 12px;
+  padding: var(--sleekUI-spacing-sm) var(--sleekUI-spacing-sm) var(--sleekUI-spacing-tiny);
 }
 
 .application.daggerheart.damage-reduction .damage-reduction-container footer button {
-  height: 32px;
-  border-radius: var(--sleekUI-border-radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sleekUI-spacing-tiny);
+  height: var(--sleekUI-spacing-xl);
   border: 1px solid var(--sleekUI-color-border);
-  font-family: var(--sleekUI-font-primary);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-gradient-card);
   color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-md);
   outline: none;
   transition: none;
 }
@@ -2207,7 +2189,7 @@ DAMAGE REDUCTION
 .application.daggerheart.damage-reduction .damage-reduction-container footer button:hover,
 .application.daggerheart.damage-reduction .damage-reduction-container footer button:focus {
   background: var(--sleekUI-color-background-resourceHover);
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 /* ==================== 
@@ -2225,10 +2207,666 @@ GM TOOLS
 }
 
 /* ==================== 
-TAG TEAM ROLL
+ITEM TRANSFER
 ==================== */
 
-.daggerheart.dialog.dh-style.views.tag-team-dialog .roll-selection {
-  margin-bottom: 4px;
-  top: -10px;
+.application.daggerheart.dh-style.dialog.item-transfer .summary {
+  position: relative;
+  gap: var(--sleekUI-spacing-lg);
+  padding: var(--sleekUI-spacing-xs) 0 var(--sleekUI-spacing-md);
+}
+
+/* Line from one actor to the other, between the portraits */
+.application.daggerheart.dh-style.dialog.item-transfer .summary::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(50% - var(--sleekUI-spacing-tiny));
+  width: calc(80px + 48px + var(--sleekUI-spacing-lg) * 2);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--sleekUI-color-border);
+}
+
+.application.daggerheart.dh-style.dialog.item-transfer .summary .actor-img {
+  z-index: 1;
+  width: 80px;
+  height: 80px;
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-color-background-dark);
+}
+
+/* The item on the line, as a card picture, with the hand below it */
+.application.daggerheart.dh-style.dialog.item-transfer .summary .granted-item {
+  position: relative;
+  z-index: 1;
+  top: calc(var(--sleekUI-spacing-tiny) * -1);
+}
+
+.application.daggerheart.dh-style.dialog.item-transfer .summary .granted-item .fa-hand-holding {
+  position: absolute;
+  top: calc(100% + var(--sleekUI-spacing-tiny));
+  font-size: var(--sleekUI-font-size-lg);
+  color: var(--sleekUI-color-tertiary);
+}
+
+.application.daggerheart.dh-style.dialog.item-transfer .summary .granted-item img,
+.application.daggerheart.dh-style.dialog.item-transfer .summary .granted-item .currency-icon {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--sleekUI-color-border-equipped);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-color-background-dark);
+  object-fit: cover;
+  font-size: var(--sleekUI-font-size-xl);
+  color: var(--sleekUI-color-currency);
+}
+
+/* Quantity, labelled like the module's form labels */
+.application.daggerheart.dh-style.dialog.item-transfer .form-group {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--sleekUI-spacing-sm);
+}
+
+.application.daggerheart.dh-style.dialog.item-transfer .form-group label {
+  padding: 0;
+  color: var(--sleekUI-color-secondary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-regular);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.application.daggerheart.dh-style.dialog.item-transfer range-picker input[type="number"] {
+  color: var(--sleekUI-color-primary);
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-medium);
+}
+
+/* ==================== 
+RISK IT ALL
+==================== */
+
+/* Wider than the system's window, so the sliders and titles have room */
+.application.daggerheart.dialog.dh-style.views.risk-it-all {
+  min-width: 380px;
+}
+
+/* Title like the other dialog titles */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container header {
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-xl);
+  font-weight: var(--sleekUI-font-weight-bold);
+  text-transform: uppercase;
+}
+
+/* Each section drawn like the module's fieldsets, its title centered on the top border like a legend */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .remaining-section,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .resource-section,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .final-section {
+  position: relative;
+  width: 100%;
+  margin-top: var(--sleekUI-spacing-sm);
+  padding: var(--sleekUI-spacing-sm);
+  border: 1px solid var(--sleekUI-color-border);
+  border-top: none;
+  border-radius: 6px;
+}
+
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .section-label {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  right: -1px;
+  display: flex;
+  align-items: center;
+  height: var(--sleekUI-spacing-md);
+  transform: translateY(-50%);
+  color: var(--sleekUI-color-secondary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-regular);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .section-label::before,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .section-label::after {
+  content: "";
+  align-self: flex-end;
+  height: var(--sleekUI-spacing-xs);
+  border-top: 1px solid var(--sleekUI-color-border);
+}
+
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .section-label::before {
+  flex: 1;
+  margin-right: var(--sleekUI-spacing-sm);
+  border-left: 1px solid var(--sleekUI-color-border);
+  border-top-left-radius: 6px;
+}
+
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .section-label::after {
+  flex: 1;
+  margin-left: var(--sleekUI-spacing-sm);
+  border-right: 1px solid var(--sleekUI-color-border);
+  border-top-right-radius: 6px;
+}
+
+/* Room between a section's title and its values */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .remaining-section,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .final-section {
+  padding-top: var(--sleekUI-spacing-md);
+}
+
+/* The resource section has no title of its own */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .resource-section {
+  border-top: 1px solid var(--sleekUI-color-border);
+  gap: var(--sleekUI-spacing-md);
+}
+
+/* Labels like the module's form labels, values as plain text */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .resource-container label,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .final-section-value-container label {
+  color: var(--sleekUI-color-primary);
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-bold);
+}
+
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .remaining-section > div,
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .final-section-value-container span {
+  color: var(--sleekUI-color-primary);
+  font-size: var(--sleekUI-font-size-lg);
+}
+
+/* The points left stand out */
+.application.daggerheart.dialog.dh-style.views.risk-it-all .risk-it-all-container .remaining-section > div {
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-name);
+  font-weight: var(--sleekUI-font-weight-bold);
+  line-height: 1;
+}
+
+/* ==================== 
+DEATH MOVE
+==================== */
+
+.application.daggerheart.dh-style.dialog.death-move .window-content .dialog-header {
+  padding-bottom: 0;
+}
+
+.application.daggerheart.dh-style.dialog.death-move .window-content .dialog-header h1 {
+  margin-bottom: 0;
+}
+
+.application.daggerheart.dh-style.dialog.death-move .death-move-container {
+  padding: var(--sleekUI-spacing-md) 0;
+}
+
+.application.daggerheart.dh-style.dialog.death-move footer {
+  margin-top: 0;
+}
+
+/* ==================== 
+LEVELUP OPTIONS
+==================== */
+
+.application.daggerheart.dh-style.dialog.levelup-options-dialog .dialog-title {
+  margin-bottom: var(--sleekUI-spacing-sm);
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-xl);
+  font-weight: var(--sleekUI-font-weight-bold);
+  text-transform: uppercase;
+}
+
+/* ==================== 
+ACTION SELECT + MULTI ACTION SELECT
+==================== */
+
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button,
+.application.daggerheart.dh-style.dialog.multi-action-dialog .actions-container .action-container {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--sleekUI-spacing-sm);
+  height: 48px;
+  margin: 0;
+  padding: 0 var(--sleekUI-spacing-sm) 0 0;
+  overflow: hidden;
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-gradient-card);
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-medium);
+  text-shadow: none;
+}
+
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button:hover,
+.application.daggerheart.dh-style.dialog.multi-action-dialog .actions-container .action-container:hover {
+  filter: none;
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button img,
+.application.daggerheart.dh-style.dialog.multi-action-dialog .actions-container .action-container img {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border: none;
+  border-radius: 0;
+  object-fit: cover;
+  mask-image: var(--sleekUI-gradient-mask-icon);
+}
+
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button span,
+.application.daggerheart.dh-style.dialog.multi-action-dialog .actions-container .action-container span {
+  width: auto;
+  flex: 1;
+  text-align: center;
+}
+
+/* Action select is wide: a picture like the sheet's feature cards, and the icon balanced so the name sits in the middle of the card */
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button {
+  padding-right: calc(82px + var(--sleekUI-spacing-sm));
+}
+
+.application.daggerheart.dh-style.dialog #item-action-select .action-buttons-list button img {
+  width: 82px;
+  mask-image: var(--sleekUI-gradient-mask-card-eased);
+}
+
+/* ==================== 
+TAG TEAM ROLL + GROUP ROLL
+==================== */
+
+:is(.tag-team-dialog, .group-roll-dialog) {
+  --color-border: var(--sleekUI-color-border);
+  --dh-font-subtitle: var(--sleekUI-font-primary);
+}
+
+.group-roll-dialog {
+  min-width: 520px;
+}
+
+/* HEADINGS */
+
+:is(.tag-team-dialog, .group-roll-dialog) .window-content h1 {
+  margin-bottom: var(--sleekUI-spacing-xs);
+  color: var(--sleekUI-color-primary);
+  font: var(--sleekUI-font-weight-bold) var(--sleekUI-font-size-lg) var(--sleekUI-font-secondary);
+  text-transform: uppercase;
+}
+
+.tag-team-dialog :is(.roll-title, .result-container-label),
+.group-roll-dialog .window-content header {
+  flex-direction: row;
+  margin: var(--sleekUI-spacing-xs) 0;
+  color: var(--sleekUI-color-secondary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-regular);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+:is(.tag-team-dialog .roll-title, .group-roll-dialog .window-content header)::before {
+  height: 1px;
+  background: var(--sleekUI-gradient-line-left);
+}
+
+:is(.tag-team-dialog .roll-title, .group-roll-dialog .window-content header)::after {
+  height: 1px;
+  background: var(--sleekUI-gradient-line-right);
+}
+
+/* CARDS + BUTTONS (the Start, Cancel and Finish buttons keep the system look) */
+
+.tag-team-dialog :is(.team-member-container, .results-container),
+.group-roll-dialog :is(.member-container, .member-roll-container),
+:is(.tag-team-dialog, .group-roll-dialog) .window-content button:not(.plain, [data-action="startTagTeamRoll"], [data-action="startGroupRoll"], [data-action="cancelRoll"], [data-action="finishRoll"]) {
+  background: var(--sleekUI-gradient-card);
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+}
+
+:is(.tag-team-dialog, .group-roll-dialog) .window-content button:not(.plain, [data-action="startTagTeamRoll"], [data-action="startGroupRoll"], [data-action="cancelRoll"], [data-action="finishRoll"]) {
+  height: var(--sleekUI-spacing-xl);
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-md);
+}
+
+:is(.tag-team-dialog, .group-roll-dialog) :is(.window-content button:not(.plain, [data-action="startTagTeamRoll"], [data-action="startGroupRoll"], [data-action="cancelRoll"], [data-action="finishRoll"]), .member-container):hover {
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+.tag-team-dialog .finish-container {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+/* CHARACTERS */
+
+:is(.tag-team-dialog, .group-roll-dialog) :is(.name, .member-name) {
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-md);
+  font-weight: var(--sleekUI-font-weight-medium);
+}
+
+.tag-team-dialog .member-container:not(.inactive) {
+  border-color: var(--sleekUI-color-border-equipped);
+}
+
+/* Like the header of the action cards in the chat */
+.tag-team-dialog .member-info {
+  position: relative;
+  width: auto;
+  height: 64px;
+  margin: calc(var(--sleekUI-spacing-xs) * -1) calc(var(--sleekUI-spacing-sm) * -1) 0;
+  border-bottom: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius) var(--sleekUI-border-radius) 0 0;
+  overflow: hidden;
+}
+
+.tag-team-dialog .member-info img {
+  position: absolute;
+  right: 0;
+  width: 50%;
+  border: none;
+  border-radius: 0;
+  object-fit: cover;
+  mask-image: var(--sleekUI-gradient-mask-chat);
+}
+
+.tag-team-dialog .member-info .member-name {
+  padding: 0 var(--sleekUI-spacing-sm);
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-lg);
+  font-weight: var(--sleekUI-font-weight-bold);
+  text-align: start;
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+.tag-team-dialog .roll-setup {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+.tag-team-dialog .initiator-cost-fields label {
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-semibold);
+}
+
+/* Keeps the hover outline inside the list, so the dialog does not cut its sides */
+:is(.tag-team-dialog, .group-roll-dialog) select {
+  outline-offset: -2px;
+}
+
+/* Leader after Members when choosing the group */
+.group-roll-dialog .initialization-container :is(header:first-of-type, .main-roll) {
+  order: 1;
+}
+
+.group-roll-dialog .initialization-container header:first-of-type {
+  margin-top: var(--sleekUI-spacing-md);
+}
+
+.group-roll-dialog .initialization-container footer {
+  order: 2;
+}
+
+/* No animation or outline when a row is clicked */
+.group-roll-dialog .member-container {
+  transition: none;
+}
+
+.group-roll-dialog .member-container:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.group-roll-dialog .member-container.inactive {
+  opacity: 0.5;
+}
+
+.group-roll-dialog .member-roll-container {
+  padding: var(--sleekUI-spacing-xs);
+}
+
+/* Hides the "Trait" label, which is plain text with no element of its own */
+.group-roll-dialog .member-roll-container .trait:not(.item-tags) {
+  gap: 0;
+  margin-top: var(--sleekUI-spacing-tiny);
+  font-size: 0;
+}
+
+.group-roll-dialog .member-roll-container .trait select {
+  font-size: var(--sleekUI-font-size-md);
+}
+
+/* PICK A ROLL: a circle at the bottom of each character's card, and a gold border on the picked one */
+
+.tag-team-dialog .select-padding {
+  padding-bottom: 44px;
+}
+
+.tag-team-dialog .roll-selection.rendered {
+  top: -60px;
+  margin-bottom: calc(var(--sleekUI-spacing-xl) * -1);
+}
+
+.tag-team-dialog .roll-selection .select-roll-button {
+  align-items: center;
+  height: 24px;
+}
+
+.tag-team-dialog .roll-selection .select-roll-button i {
+  color: var(--sleekUI-color-tertiary);
+  font-size: var(--sleekUI-font-size-xl);
+}
+
+.tag-team-dialog:has(.select-roll-button:nth-child(1) .fa-circle-check) .team-member-container:nth-child(1),
+.tag-team-dialog:has(.select-roll-button:nth-child(2) .fa-circle-check) .team-member-container:nth-child(2) {
+  border-color: var(--sleekUI-color-tertiary);
+}
+
+/* ROLLS, in the colors of the chat cards */
+
+.tag-team-dialog .roll-data,
+.tag-team-dialog:has(.fa-circle-check) .results-container,
+.group-roll-dialog .with-result {
+  --duality-text-color: var(--sleekUI-color-roll);
+  color: var(--sleekUI-color-roll);
+  background: linear-gradient(var(--sleekUI-color-roll-tint), var(--sleekUI-color-roll-tint)), var(--sleekUI-color-roll-background);
+  border: 1px solid var(--sleekUI-color-roll-border);
+  border-radius: var(--sleekUI-border-radius);
+}
+
+/* Group Roll: dice, total, then the success and failure buttons, same width in every row */
+.group-roll-dialog .member-roll-container .with-result {
+  gap: var(--sleekUI-spacing-xs);
+  width: 260px;
+  padding: 0 var(--sleekUI-spacing-xs);
+}
+
+.group-roll-dialog .member-roll-container .with-result .roll-data {
+  flex: 1;
+  flex-direction: row-reverse;
+  align-items: center;
+  padding: 0;
+}
+
+/* Line between the dice and the total, only as long as the free space */
+.group-roll-dialog .member-roll-container .with-result .roll-data::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(var(--sleekUI-color-roll-border), var(--sleekUI-color-roll-border)) center / calc(100% - var(--sleekUI-spacing-md)) no-repeat;
+}
+
+.group-roll-dialog .member-roll-container .with-result .roll-dice-container {
+  order: 1;
+}
+
+.group-roll-dialog .member-roll-container .with-result .duality-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sleekUI-spacing-xs);
+  font-size: var(--sleekUI-font-size-xl);
+  line-height: 1;
+}
+
+.group-roll-dialog .member-roll-container .with-result .duality-label .with {
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-medium);
+  line-height: var(--sleekUI-spacing-md);
+}
+
+/* Members make reaction rolls, which have no Hope or Fear */
+.group-roll-dialog .member-roll-container:not(.leader) .with-result .with {
+  display: none;
+}
+
+.group-roll-dialog .member-roll-container:not(.leader) .with-result:not(.critical) {
+  --sleekUI-color-roll-tint: transparent;
+  --sleekUI-color-roll: var(--sleekUI-color-secondary);
+  --sleekUI-color-roll-border: var(--sleekUI-color-background-resourceHover);
+  --sleekUI-color-roll-background: var(--sleekUI-color-background-dark);
+}
+
+.group-roll-dialog .member-roll-container .with-result .buttons {
+  flex-direction: row;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+.group-roll-dialog .member-roll-container .with-result .buttons button {
+  flex: 0 0 28px;
+  height: 28px;
+  color: var(--sleekUI-color-tag4-text);
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+}
+
+.group-roll-dialog .member-roll-container .with-result .buttons button[data-success="true"] {
+  color: var(--sleekUI-color-tag2-text);
+}
+
+.group-roll-dialog .member-roll-container .with-result .buttons button.active {
+  border-color: var(--sleekUI-color-tag4-border);
+  background: var(--sleekUI-color-tag4-background);
+}
+
+.group-roll-dialog .member-roll-container .with-result .buttons button.active[data-success="true"] {
+  border-color: var(--sleekUI-color-tag2-border);
+  background: var(--sleekUI-color-tag2-background);
+}
+
+.tag-team-dialog .roll-data {
+  padding: var(--sleekUI-spacing-xs);
+  margin-bottom: var(--sleekUI-spacing-tiny);
+}
+
+:is(.tag-team-dialog, .group-roll-dialog) .duality-label,
+:is(.tag-team-dialog, .group-roll-dialog) .duality-label .with {
+  color: var(--sleekUI-color-roll);
+  font-size: var(--sleekUI-font-size-md);
+}
+
+.tag-team-dialog:has(.fa-circle-check) .result-container-label {
+  color: var(--sleekUI-color-roll);
+}
+
+.tag-team-dialog .result-container-label {
+  margin: 0;
+}
+
+/* Total on top, damage and resources as chips below it, like the chat cards */
+.tag-team-dialog .result-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sleekUI-spacing-xs);
+  padding-bottom: var(--sleekUI-spacing-tiny);
+}
+
+.tag-team-dialog .result-container div {
+  padding: var(--sleekUI-spacing-tiny) var(--sleekUI-spacing-xs);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-color-roll-transparent);
+}
+
+.tag-team-dialog .result-container .damage-info {
+  width: 100%;
+  padding: 0;
+  background: none;
+  font-size: var(--sleekUI-font-size-xl);
+  font-weight: var(--sleekUI-font-weight-bold);
+  text-decoration: none;
+}
+
+.tag-team-dialog .duality-label {
+  display: flex;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+/* Result: bold number and smaller text, like the rolls above it */
+.group-roll-dialog .group-roll-results .duality-label {
+  display: flex;
+  align-items: center;
+  gap: var(--sleekUI-spacing-tiny);
+  font-size: var(--sleekUI-font-size-lg);
+  line-height: 1;
+}
+
+.group-roll-dialog .group-roll-results :is(.with, .total .duality-label) {
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-medium);
+}
+
+.group-roll-dialog .group-roll-results .total .value {
+  font-size: var(--sleekUI-font-size-xl);
+  font-weight: var(--sleekUI-font-weight-bold);
+}
+
+.group-roll-dialog .with-result .label {
+  color: var(--sleekUI-color-primary);
+}
+
+.group-roll-dialog .name-area .item-tags {
+  justify-content: flex-start;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+/* Same size for + and -, with a gap between the sign and the number */
+.group-roll-dialog .item-tags .tag:is(.success, .failure) {
+  width: 24px;
+  padding: 0;
+  font-weight: var(--sleekUI-font-weight-semibold);
+  text-align: center;
+  text-indent: 2px;
+  letter-spacing: 2px;
+}
+
+.group-roll-dialog .item-tags .tag.success {
+  color: var(--sleekUI-color-tag2-text);
+  border-color: var(--sleekUI-color-tag2-border);
+  background: var(--sleekUI-color-tag2-background);
+}
+
+.group-roll-dialog .item-tags .tag.failure {
+  color: var(--sleekUI-color-tag4-text);
+  border-color: var(--sleekUI-color-tag4-border);
+  background: var(--sleekUI-color-tag4-background);
 }

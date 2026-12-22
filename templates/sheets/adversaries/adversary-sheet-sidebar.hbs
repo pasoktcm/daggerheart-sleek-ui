@@ -1,6 +1,9 @@
 <div class="sidebar-content adversary">
 
   <div class="portrait {{#if (and source.system.resources.hitPoints.max (gte source.system.resources.hitPoints.value source.system.resources.hitPoints.max))}}deathroll{{/if}}">
+    {{#if isToken}}
+    <div class="tag tag-blue token-tag"><i class="fa-solid fa-circle-user"></i>{{localize "DOCUMENT.Token"}}</div>
+    {{/if}}
     <img
       src="{{document.img}}"
       alt="{{document.name}}"
@@ -12,10 +15,12 @@
     {{/if}}
   </div>
 
-  <div class="adversary-info divider">
+  <div class="actor-info divider">
     {{#if document.system.description}}
       <div class="divider-line"> </div>
     {{else if document.system.motivesAndTactics}}
+      <div class="divider-line"> </div>
+    {{else if (and (eq document.system.typeData.role 'part') document.system.typeData.adjacentParts)}}
       <div class="divider-line"> </div>
     {{/if}}
 
@@ -24,11 +29,18 @@
     {{/if}}
 
     {{#if document.system.motivesAndTactics}}
-      <div class="motivesAndTactics">
+      <div class="info-block">
         <b>{{localize
             "DAGGERHEART.ACTORS.Adversary.FIELDS.motivesAndTactics.label"
           }}:</b>
         <span>{{document.system.motivesAndTactics}}</span>
+      </div>
+    {{/if}}
+
+    {{#if (and (eq document.system.typeData.role 'part') document.system.typeData.adjacentParts)}}
+      <div class="info-block">
+        <b>{{localize "DAGGERHEART.ACTORS.Adversary.colossus.adjacentSegments"}}:</b>
+        <span>{{document.system.typeData.adjacentParts}}</span>
       </div>
     {{/if}}
 

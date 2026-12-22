@@ -25,6 +25,18 @@ INFORMATION
   gap: var(--sleekUI-spacing-xs);
 }
 
+/* Room for the level up button, beside the level box */
+#sleek-ui-sheet .character-information.companion:has(.level-button) .character-details {
+  margin-right: 38px;
+}
+
+/* Centered on the partner card (44px tall, level with the bottom of the box) */
+#sleek-ui-sheet .character-information.companion .level-button {
+  top: auto;
+  bottom: 5px;
+  transform: none;
+}
+
 #sleek-ui-sheet .values-container.evasion.companion {
   display: flex;
   flex-direction: column;
@@ -44,20 +56,20 @@ INFORMATION
 PARTNER
 ==================== */
 
-#sleek-ui-sheet .card-container.header.partner .card-header {
+#sleek-ui-sheet .card-wrapper.card-partner .card-header .card-content {
   padding: 0;
 }
 
-#sleek-ui-sheet .card-container.header.partner .card-icon {
+#sleek-ui-sheet .card-wrapper.card-partner .card-header .card-icon {
   width: 48px !important;
   height: 42px;
 }
 
-#sleek-ui-sheet .card-container.header.partner .card-icon:hover .icon {
+#sleek-ui-sheet .card-wrapper.card-partner .card-header .card-icon:hover .icon {
   filter: none;
 }
 
-#sleek-ui-sheet .card-container.header.partner .partner-label {
+#sleek-ui-sheet .card-wrapper.card-partner .card-header .partner-label {
   display: flex;
   align-items: center;
   height: 100%;
@@ -96,15 +108,15 @@ ACTIONS
 }
 
 #sleek-ui-sheet .companion .action-roll:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
-#sleek-ui-sheet .companion .card-container.header .card-icon {
+#sleek-ui-sheet .companion .card-wrapper .card-header .card-icon {
   width: 56px;
   cursor: pointer;
 }
 
-#sleek-ui-sheet .companion .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .companion .card-wrapper .card-header .card-icon .dice-roll {
   left: 20px;
 }
 

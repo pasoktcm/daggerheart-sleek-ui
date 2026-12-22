@@ -12,25 +12,22 @@ export async function preloadHandlebarsTemplates() {
     "modules/daggerheart-sleek-ui/templates/sheets/characters/main/favorites.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/characters/tabs/features.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/characters/tabs/loadout.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/characters/tabs/inventory.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/characters/tabs/effects.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/characters/tabs/biography.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/characters/minisheet.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/characters/minisheet-expanded.hbs",
     // Companion templates
     "modules/daggerheart-sleek-ui/templates/sheets/companions/companion-sheet-main.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/companions/main/companion-header.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/companions/main/companion-tabs.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/companions/tabs/companion-details.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/companions/tabs/companion-effects.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-companion-partner.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-partner.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/companions/companion-minisheet.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/companions/companion-minisheet-expanded.hbs",
     // Party templates
     "modules/daggerheart-sleek-ui/templates/sheets/party/party-sheet-main.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/party/main/party-header.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/party/main/party-tabs.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/party/tabs/party-members.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/party/tabs/party-inventory.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/party/tabs/party-notes.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-party-character.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/party/party-minisheet.hbs",
     // Adversary templates
@@ -39,37 +36,44 @@ export async function preloadHandlebarsTemplates() {
     "modules/daggerheart-sleek-ui/templates/sheets/adversaries/main/adversary-header.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/adversaries/main/adversary-tabs.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/adversaries/tabs/adversary-features.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/adversaries/tabs/adversary-effects.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/adversaries/tabs/adversary-notes.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/adversaries/adversary-minisheet.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/adversaries/adversary-minisheet-expanded.hbs",
     // Environment templates
     "modules/daggerheart-sleek-ui/templates/sheets/environments/environment-sheet-main.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/main/environment-header.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/main/environment-tabs.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/tabs/environment-features.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/tabs/environment-adversaries.hbs",
-    "modules/daggerheart-sleek-ui/templates/sheets/environments/tabs/environment-notes.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/environment-minisheet.hbs",
     "modules/daggerheart-sleek-ui/templates/sheets/environments/environment-minisheet-scene.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-environment-adversaries.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-actor.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-colossus-part.hbs",
+    // NPC templates
+    "modules/daggerheart-sleek-ui/templates/sheets/npcs/npc-sheet-main.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/npcs/npc-sheet-sidebar.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/npcs/main/npc-tabs.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/npcs/tabs/npc-features.hbs",
     // Shared components
+    "modules/daggerheart-sleek-ui/templates/sheets/tabs/inventory.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/tabs/effects.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/tabs/notes.hbs",
+    "modules/daggerheart-sleek-ui/templates/sheets/limited-view.hbs",
     "modules/daggerheart-sleek-ui/templates/components/tabs-floating.hbs",
     "modules/daggerheart-sleek-ui/templates/components/tabs-basic.hbs",
     "modules/daggerheart-sleek-ui/templates/components/currency.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-features.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-domains.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/category-header.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-domain.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-item.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-effects.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-companion-effects.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-actor-attack.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/card-npc-features.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/compact-card-weapon.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/compact-card-armor.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/compact-card-domains.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/compact-card-features.hbs",
-    "modules/daggerheart-sleek-ui/templates/components/compact-card-item.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-effect.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-attack.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-remove.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-body.hbs",
     "modules/daggerheart-sleek-ui/templates/components/divider.hbs",
     "modules/daggerheart-sleek-ui/templates/components/res-dice.hbs",
     "modules/daggerheart-sleek-ui/templates/components/res-die.hbs",
@@ -417,124 +421,77 @@ export function localizeDocumentType(type) {
    UNARMED ATTACK
    ==================== */
 
-/** @param {Actor} actor @returns {boolean} */
-export function resolveUsesUnarmed(actor) {
-  const sys = actor.system;
-  if (typeof sys.usesUnarmed === "boolean") return sys.usesUnarmed;
-  return !!sys.usedUnarmed;
+/** The actor's attack when no weapon is equipped, or null. Beastforms use it for their own attack. */
+export function getUnarmedAttack(actor) {
+  return actor.system.usesUnarmed ? actor.system.attack : null;
 }
 
-/** @param {Actor} actor @returns {object|null} */
-export function resolveUnarmedAttack(actor) {
-  const sys = actor.system;
-  if (typeof sys.usesUnarmed === "boolean") {
-    return sys.usesUnarmed ? sys.attack : null;
-  }
-  return sys.usedUnarmed ?? null;
+/** Rolls only the damage of an attack, without the attack roll. */
+export async function rollAttackDamage(event, attack) {
+  const config = await attack?.prepareConfig(event);
+  if (!config) return;
+  config.roll = null;
+  config.hasRoll = false;
+  return attack.workflow.get("damage")?.execute(config, null, true);
+}
+
+/* ====================
+   ADVERSARY EVOLUTION FEATURES
+   ==================== */
+
+/** @param {Item} item */
+export function isEvolutionInactiveFeature(item) {
+  return item?.system?.inactive === true;
+}
+
+/* ====================
+   ACTOR ATTACK
+   ==================== */
+
+/**
+ * Attack display data for adversary/companion sheets. The attack and its main damage can both be null.
+ * @param {object|null} attack
+ * @returns {{attack: object|null, attackDamage: string, attackDamageType: string[]}}
+ */
+export function getActorAttackContext(attack) {
+  const main = attack?.damage?.main;
+  return {
+    attack: attack ?? null,
+    attackDamage: main ? attack.getDamageFormula() : "",
+    attackDamageType: [...(main?.type ?? [])],
+  };
 }
 
 /**
- * Damage-only workflow for an item's standard attack (matches DH inventory roll damage).
- * @param {Event} event
- * @param {Item} item
- * @param {Actor} actor Fallback actor if item has no .actor (e.g. sheet context)
+ * The attack bonus is a formula, so it may be empty, a signed number or an expression.
+ * @param {object|null} attack
+ * @returns {string}
  */
-export async function rollItemAttackDamage(event, item, actor) {
-  const action = item?.system?.attack;
-  const performingActor = item?.actor ?? item?.parent ?? actor;
-  if (!action?.prepareConfig || !performingActor) return;
-
-  const config = action.prepareConfig(event);
-  config.effects = await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(
-    action.getRollData(),
-    performingActor,
-  );
-  config.hasRoll = false;
-  return action.workflow.get("damage")?.execute(config, null, true);
-}
-
-/**
- * Damage-only workflow for an actor attack action (adversary/companion/unarmed).
- * @param {Event} event
- * @param {Actor} actor
- * @param {object} [action] Defaults to actor.system.attack
- */
-export async function rollActorAttackDamage(event, actor, action = actor?.system?.attack) {
-  if (!action?.prepareConfig || !actor) return;
-
-  const config = action.prepareConfig(event);
-  config.effects = await game.system.api.data.actions.actionsTypes.base.getActionRelevantEffects(
-    action.getRollData(),
-    actor,
-  );
-  config.hasRoll = false;
-  return action.workflow.get("damage")?.execute(config, null, true);
+export function formatAttackBonus(attack) {
+  const bonus = attack?.roll?.bonus;
+  if (!bonus) return "-";
+  if (!Number.isNumeric(bonus)) return `+${bonus}`;
+  return Number(bonus) < 0 ? `${Number(bonus)}` : `+${Number(bonus)}`;
 }
 
 /* ====================
    WEAPON DAMAGE
    ==================== */
 
-/**
- * Build display HTML for a weapon/unarmed attack damage formula.
- * Supports current `damage.main` and legacy `damage.parts` schemas.
- */
-export function formatWeaponDamageDisplay(attack, { rollData = {} } = {}) {
-  if (!attack?.damage) return "";
+/** A weapon or unarmed attack's damage formula, followed by the icons of its damage types. */
+export function formatWeaponDamageDisplay(attack) {
+  const formula = attack?.getDamageFormula();
+  if (!formula) return "";
 
-  const formatTypeIcons = (typeSet) => {
-    if (!typeSet) return "";
-    const types = typeSet instanceof Set ? [...typeSet] : [...typeSet];
-    if (!types.length) return "";
-    return types
-      .map((t) => {
-        const icon = CONFIG.DH?.GENERAL?.damageTypes?.[t]?.icon;
-        if (icon) return `<i class="fa-solid ${icon}"></i>`;
-        return t === "magical" ? '<i class="fa-solid fa-wand-sparkles"></i>' : '<i class="fa-solid fa-hand-fist"></i>';
-      })
-      .join(" ");
-  };
-
-  const appendIcons = (formula, part) => {
-    const typeIcons = formatTypeIcons(part?.type);
-    return typeIcons ? `${formula}&nbsp;&nbsp;${typeIcons}` : formula;
-  };
-
-  const resolveFormula = (value) => {
-    if (!value) return "";
-    if (typeof value.getFormula === "function") {
-      return Roll.replaceFormulaData(value.getFormula(), rollData);
-    }
-    if (value.custom?.enabled) {
-      const formula = value.custom.formula ?? game.i18n.localize("DAGGERHEART.GENERAL.custom");
-      return formula.includes("@") ? Roll.replaceFormulaData(formula, rollData) : formula;
-    }
-    return "";
-  };
-
-  const mainPart = attack.damage.main;
-  if (mainPart) {
-    const formula =
-      typeof attack.getDamageFormula === "function" ? attack.getDamageFormula() : resolveFormula(mainPart.value);
-    if (formula) return appendIcons(formula, mainPart);
-  }
-
-  const damageParts = attack.damage.parts;
-  if (damageParts && !foundry.utils.isEmpty(damageParts)) {
-    return Object.values(damageParts)
-      .map((part) => appendIcons(resolveFormula(part.value), part))
-      .filter(Boolean)
-      .join(", ");
-  }
-
-  return "";
+  const icons = [...(attack.damage.main.type ?? [])].map((type) => `<i class="fa-solid ${CONFIG.DH.GENERAL.damageTypes[type].icon}"></i>`);
+  return icons.length ? `${formula}&nbsp;&nbsp;${icons.join(" ")}` : formula;
 }
 
 /* ====================
    INVENTORY
    ==================== */
 
-/** Mirror DHBaseActorSheet inventory quantity listeners. */
+/** Amount boxes on the minisheets. The system takes care of the ones on full sheets. */
 export function attachQuantityListeners(root) {
   root.querySelectorAll(".inventory-item-quantity").forEach((input) => {
     input.addEventListener("click", (event) => event.stopPropagation());
@@ -548,23 +505,60 @@ export function attachQuantityListeners(root) {
 }
 
 /* ====================
-   HANDLEBARS
+   WEAPON & ARMOR FEATURES
    ==================== */
 
-export function registerHelpers() {
-  Handlebars.registerHelper("contains", function (array, value) {
-    return Array.isArray(array) && array.includes(value);
-  });
+/** Names and descriptions of a weapon or armor's features, with codes such as @Lookup and @Resolve filled in from the item. */
+export async function getItemFeatures(item) {
+  const key = item.type === "armor" ? "armorFeatures" : "weaponFeatures";
+  const homebrew = game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Homebrew)?.itemFeatures?.[key] ?? {};
+  const rollData = item.getRollData();
 
-  Handlebars.registerHelper("eq", function (a, b) {
-    return a === b;
-  });
+  const features = await Promise.all(
+    (item.system[key] ?? []).map(async ({ value }) => {
+      const config = homebrew[value] ?? CONFIG.DH.ITEM[key][value];
+      if (!config) return null;
 
-  Handlebars.registerHelper("add", function (a, b) {
-    return Number(a) + Number(b);
-  });
+      const description = value in homebrew ? (config.description ?? "") : game.i18n.localize(config.description);
+      return {
+        name: game.i18n.localize(config.label ?? config.name),
+        description: await foundry.applications.ux.TextEditor.implementation.enrichHTML(description, { relativeTo: item, rollData }),
+      };
+    }),
+  );
+  return features.filter(Boolean);
+}
 
-  Handlebars.registerHelper("subtract", function (a, b) {
-    return Number(a) - Number(b);
-  });
+/* ====================
+   EFFECTS
+   ==================== */
+
+/** Explains why an enabled effect isn't applying, such as an unmet condition. Null when it applies or is turned off. */
+export function getSuppressedMessage(effect) {
+  if (effect.disabled || !effect.isSuppressed) return null;
+
+  const rollData = (effect.item ?? effect.actor)?.getRollData();
+  const reason = effect.system.testConditionals(rollData) ? "general" : "invalid";
+  return game.i18n.localize(`DAGGERHEART.UI.Tooltip.suppressedEffect.${reason}`);
+}
+
+/* ====================
+   ITEM TRANSFERS
+   ==================== */
+
+/**
+ * Announces a completed item transfer. The system only returns an array when it moved the item itself;
+ * cancelled, refused and GM-relayed transfers return something else and stay silent.
+ */
+export function notifyItemTransfer(result, item, source, target) {
+  if (!Array.isArray(result) || !source || source === target) return;
+
+  const fromParty = source.type === "party";
+  ui.notifications.info(
+    game.i18n.format(`daggerheart-sleek-ui.notifications.${fromParty ? "transferredFrom" : "transferredTo"}`, {
+      item: item.name,
+      source: source.name,
+      target: target.name,
+    }),
+  );
 }

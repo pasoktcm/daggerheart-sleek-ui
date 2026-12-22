@@ -1,555 +1,90 @@
 {{#if quickAccess}}
-
 <div class="favorites">
 
-
-
   {{#if unarmedAttack}}
-
   <div class="favorites-container">
-
     <div class="favorites-header">
-
       <h3>{{localize "DAGGERHEART.ACTIONS.TYPES.attack.name"}}</h3>
-
     </div>
 
-
-
     <ul class="favorites-list">
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs"
-
-      item=unarmedAttack.item
-
-      tags=unarmedAttack.tags
-
-      hopeCost=unarmedAttack.hopeCost
-
-      usesData=unarmedAttack.usesData
-
-      damage=unarmedAttack.damage
-
-      enrichedDescription=unarmedAttack.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-weapon.hbs"
-
-      item=unarmedAttack.item
-
-      tags=unarmedAttack.tags
-
-      hopeCost=unarmedAttack.hopeCost
-
-      usesData=unarmedAttack.usesData
-
-      damage=unarmedAttack.damage
-
-      enrichedDescription=unarmedAttack.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs" unarmedAttack compact=(not @root.isMinisheet)}}
     </ul>
-
   </div>
-
   {{/if}}
 
-
-
   <div class="favorites-container">
-
     <div class="favorites-header quick-access-header">
-
       <h3 data-section="quick-access">{{localize "daggerheart-sleek-ui.quickAccess.title"}}
 
-
-
         <div class="add-divider" data-action="addQuickAccessDivider" data-tooltip="{{localize 'daggerheart-sleek-ui.quickAccess.addDivider'}}">
-
           <i class="fa-solid fa-plus"></i>
-
         </div>
-
-
 
       </h3>
 
-
-
     </div>
 
-
-
     <ul class="favorites-list">
-
-      {{#each quickAccessItems as |itemData|}}
-
-      {{#if itemData.isDivider}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/divider.hbs"
-
-      dividerUuid=itemData.dividerUuid}}
-
-      {{else if (eq itemData.itemType "weapon")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      damage=itemData.damage
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
+      {{#each quickAccessItems}}
+      {{#if isDivider}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/divider.hbs"}}
+      {{else if (eq itemType "weapon")}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs" compact=(not @root.isMinisheet)}}
+      {{else if (eq itemType "armor")}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs" compact=(not @root.isMinisheet)}}
+      {{else if (eq itemType "domainCard")}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-domain.hbs" compact=(not @root.isMinisheet)}}
+      {{else if (eq itemType "feature")}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs" compact=(not @root.isMinisheet)}}
       {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-weapon.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      damage=itemData.damage
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs" compact=(not @root.isMinisheet)}}
       {{/if}}
-
-      {{else if (eq itemData.itemType "armor")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      marks=itemData.marks
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-armor.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      marks=itemData.marks
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{else if (eq itemData.itemType "domainCard")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-domains.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-domains.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{else if (eq itemData.itemType "consumable")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-item.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      quantity=itemData.quantity
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-item.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      quantity=itemData.quantity
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{else if (eq itemData.itemType "loot")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-item.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      quantity=itemData.quantity
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-item.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      quantity=itemData.quantity
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{else if (eq itemData.itemType "feature")}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-features.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-features.hbs"
-
-      item=itemData.item
-
-      tags=itemData.tags
-
-      hopeCost=itemData.hopeCost
-
-      usesData=itemData.usesData
-
-      enrichedDescription=itemData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{/if}}
-
       {{/each}}
 
-
-
       <div class="drag-area">
-
         <h3>{{localize "daggerheart-sleek-ui.quickAccess.dragHere"}}</h3>
-
       </div>
-
     </ul>
-
   </div>
 
 </div>
-
 {{else}}
-
 <div class="favorites">
 
   <div class="favorites-container">
-
     <div class="favorites-header">
-
       <h3>{{localize "DAGGERHEART.GENERAL.Tabs.equipment"}}</h3>
-
     </div>
 
     <ul class="favorites-list">
-
       {{#if unarmedAttack}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs"
-
-      item=unarmedAttack.item
-
-      tags=unarmedAttack.tags
-
-      hopeCost=unarmedAttack.hopeCost
-
-      usesData=unarmedAttack.usesData
-
-      damage=unarmedAttack.damage
-
-      enrichedDescription=unarmedAttack.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-weapon.hbs"
-
-      item=unarmedAttack.item
-
-      tags=unarmedAttack.tags
-
-      hopeCost=unarmedAttack.hopeCost
-
-      usesData=unarmedAttack.usesData
-
-      damage=unarmedAttack.damage
-
-      enrichedDescription=unarmedAttack.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs" unarmedAttack compact=(not @root.isMinisheet)}}
       {{/if}}
-
+      {{#each weapons}}
+      {{#if item.system.equipped}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs" compact=(not @root.isMinisheet)}}
       {{/if}}
-
-      {{#each weapons as |weaponData|}}
-
-      {{#if weaponData.item.system.equipped}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs"
-
-      item=weaponData.item
-
-      tags=weaponData.tags
-
-      hopeCost=weaponData.hopeCost
-
-      usesData=weaponData.usesData
-
-      damage=weaponData.damage
-
-      enrichedDescription=weaponData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-weapon.hbs"
-
-      item=weaponData.item
-
-      tags=weaponData.tags
-
-      hopeCost=weaponData.hopeCost
-
-      usesData=weaponData.usesData
-
-      damage=weaponData.damage
-
-      enrichedDescription=weaponData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
-      {{/if}}
-
       {{/each}}
-
-      {{#each armors as |armorData|}}
-
-      {{#if armorData.item.system.equipped}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs"
-
-      item=armorData.item
-
-      tags=armorData.tags
-
-      hopeCost=armorData.hopeCost
-
-      usesData=armorData.usesData
-
-      marks=armorData.marks
-
-      enrichedDescription=armorData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-armor.hbs"
-
-      item=armorData.item
-
-      tags=armorData.tags
-
-      hopeCost=armorData.hopeCost
-
-      usesData=armorData.usesData
-
-      marks=armorData.marks
-
-      enrichedDescription=armorData.enrichedDescription
-
-      ownershipLevel=@root.ownershipLevel}}
-
+      {{#each armors}}
+      {{#if item.system.equipped}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs" compact=(not @root.isMinisheet)}}
       {{/if}}
-
-      {{/if}}
-
       {{/each}}
-
     </ul>
-
   </div>
-
-
 
   <div class="favorites-container">
-
     <div class="favorites-header">
-
       <h3>{{localize "DAGGERHEART.GENERAL.Tabs.loadout"}}</h3>
-
     </div>
 
-
-
     <ul class="favorites-list">
-
-      {{#each loadoutCards as |cardData|}}
-
-      {{#if @root.isMinisheet}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-domains.hbs"
-
-      item=cardData.item
-
-      tags=cardData.tags
-
-      hopeCost=cardData.hopeCost
-
-      usesData=cardData.usesData
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{else}}
-
-      {{> "modules/daggerheart-sleek-ui/templates/components/compact-card-domains.hbs"
-
-      item=cardData.item
-
-      tags=cardData.tags
-
-      hopeCost=cardData.hopeCost
-
-      usesData=cardData.usesData
-
-      ownershipLevel=@root.ownershipLevel}}
-
-      {{/if}}
-
+      {{#each loadoutCards}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-domain.hbs" compact=(not @root.isMinisheet)}}
       {{/each}}
-
     </ul>
-
   </div>
 
-
-
 </div>
-
 {{/if}}

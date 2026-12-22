@@ -1,45 +1,36 @@
 /* ==================== 
-CHAT COLORS
-==================== */
-
-.chat-message {
-  --sleekUI-color-roll: var(--sleekUI-color-secondary);
-  --sleekUI-color-roll-transparent: rgba(143, 156, 217, 0.2);
-  --sleekUI-color-roll-border: var(--sleekUI-color-background-resourceHover);
-  --sleekUI-color-roll-background: var(--sleekUI-color-background-dark);
-  --sleekUI-color-roll-background-dark: #0d0f18;
-}
-
-.chat-message.hope {
-  --sleekUI-color-roll: #f3c267;
-  --sleekUI-color-roll-transparent: rgba(243, 194, 103, 0.2);
-  --sleekUI-color-roll-border: rgba(243, 194, 103, 0.3);
-  --sleekUI-color-roll-background: linear-gradient(45deg, #412402, #331504);
-  --sleekUI-color-roll-background-dark: rgb(37 13 1 / 30%);
-}
-
-.chat-message.fear {
-  --sleekUI-color-roll: #8f87ee;
-  --sleekUI-color-roll-transparent: rgba(143, 135, 238, 0.2);
-  --sleekUI-color-roll-border: rgba(155, 139, 201, 0.3);
-  --sleekUI-color-roll-background: linear-gradient(45deg, #5c207b, #030116);
-  --sleekUI-color-roll-background-dark: rgba(8, 0, 18, 0.3);
-}
-
-.chat-message.critical {
-  --sleekUI-color-roll: #f9b58c;
-  --sleekUI-color-roll-transparent: rgb(249 130 130 / 20%);
-  --sleekUI-color-roll-border: rgb(205 132 94 / 30%);
-  --sleekUI-color-roll-background: linear-gradient(45deg, #7b2500, #2d0000);
-  --sleekUI-color-roll-background-dark: rgb(33 0 0 / 30%);
-}
-
-/* ==================== 
 CHAT HEADER
 ==================== */
 
 .chat-message {
   background: var(--sleekUI-color-roll-background);
+}
+
+/* Critical: the tint is painted by the card instead of its header and content, so the embers aren't dulled by it */
+.chat-message.critical {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--sleekUI-color-roll-tint), var(--sleekUI-color-roll-tint)), var(--sleekUI-color-roll-background);
+}
+
+.chat-message.critical > :is(.message-header, .message-content) {
+  --chat-purple-bg: transparent;
+}
+
+.chat-message .critical-embers {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: inherit;
+  opacity: var(--sleekUI-opacity-ember);
+  pointer-events: none;
+}
+
+.chat-message .critical-embers.burst {
+  opacity: var(--sleekUI-opacity-ember-burst);
 }
 
 .chat-message .message-header {
@@ -66,6 +57,9 @@ CHAT HEADER
 
 .chat-message .message-header-main .subtitle .name {
   padding-bottom: 4px;
+  width: 0px;
+  text-overflow: ellipsis;
+  overflow: hidden;
 }
 
 .chat-message .message-header .message-metadata {
@@ -110,6 +104,28 @@ BUTTONS
 .chat-message .message-content .damage-summary .token-target-container header button.undo-damage-button:hover {
   background: var(--sleekUI-color-roll-transparent);
   color: var(--sleekUI-color-roll);
+}
+
+/* Reload check: the system's d20 is a black picture. Paint its shape in the roll color, like the damage type icon. Only for the d20, so a new system icon keeps its own look. */
+.chat-message .message-content .roll-buttons .extra-button-row .image-container:has(img.dice-icon[src$="/d20.svg"]) img {
+  opacity: 0;
+}
+
+.chat-message .message-content .roll-buttons .extra-button-row .image-container:has(img.dice-icon[src$="/d20.svg"])::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--sleekUI-color-roll);
+  mask: url("../../../systems/daggerheart/assets/icons/dice/default/d20.svg") center / contain no-repeat;
+}
+
+.chat-message .message-content .roll-buttons .extra-button-row .image-container:has(img.dice-icon[src$="/d20.svg"]) .dice-result {
+  z-index: 1;
+  color: var(--sleekUI-color-background-dark);
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: var(--sleekUI-font-weight-bold);
+  filter: none;
 }
 
 /* ==================== 
@@ -190,7 +206,7 @@ CHAT ROLL
 }
 
 .chat-message .message-content .chat-roll .dice-roll .roll-formula {
-  font-size: 14px;
+  font-size: 16px;
   padding: 4px 8px;
   border-radius: var(--sleekUI-border-radius);
   background: var(--sleekUI-color-roll-transparent);
@@ -230,7 +246,7 @@ CHAT ROLL
 }
 
 .chat-message .message-content .chat-roll .dice-roll .roll-dice .roll-die .dice.color-fear::before {
-  background: linear-gradient(151.21deg, #6b5fed 7.21%, #50248b 92.79%);
+  background: var(--sleekUI-gradient-fear);
 }
 
 .chat-message .message-content .chat-roll .dice-roll .roll-dice .roll-die .dice::before {
@@ -260,6 +276,66 @@ CHAT ROLL
 
 .chat-message .message-content .chat-roll .dice-roll .dice-result fieldset .roll-dice {
   transform: translateX(-2px) translateY(-6px);
+}
+
+/* DAMAGE RESULT LABEL */
+/* "Damage: 14" is split by scripts/chat-labels.js. If the system's label changes and the split skips it, these rules don't apply and the system's look stays. */
+
+.chat-message .message-content .chat-roll .damage-section:has(.result-value),
+.chat-message .message-content .chat-roll .damage-section .roll-part-extra:has(.result-value),
+.chat-message .message-content .chat-roll .damage-section .roll-part-extra .wrapper:has(.result-value),
+.chat-message .message-content .chat-roll .damage-section .roll-part-extra .wrapper > span:has(.result-value) {
+  display: block;
+  width: 100%;
+}
+
+/* The box is drawn on the whole section, so the dice open inside it */
+.chat-message .message-content .chat-roll .damage-section:has(.result-value) {
+  border: 1px solid var(--sleekUI-color-roll-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-color-roll-background-dark);
+}
+
+.chat-message .message-content .chat-roll .damage-section .roll-part-extra .roll-formula:has(.result-value) {
+  display: flex;
+  align-items: center;
+  gap: var(--sleekUI-spacing-xs);
+  width: 100%;
+  padding: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-md);
+  border: none;
+  background: none;
+}
+
+/* One damage roll: its legend repeats the label and total, so hide it and drop the inner frame. With several rolls, each keeps its legend. */
+.chat-message .message-content .chat-roll .damage-section:has(.result-value) .dice-result .wrapper:has(> fieldset:only-of-type) > fieldset {
+  border: none;
+  background: none;
+}
+
+.chat-message .message-content .chat-roll .damage-section:has(.result-value) .dice-result .wrapper:has(> fieldset:only-of-type) > fieldset > legend {
+  display: none;
+}
+
+.chat-message .message-content .chat-roll .roll-formula .result-label {
+  flex: 1;
+  text-align: left;
+  color: var(--sleekUI-color-roll);
+  font-family: var(--sleekUI-font-primary);
+  font-size: var(--sleekUI-font-size-sm);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.chat-message .message-content .chat-roll .roll-formula .result-value {
+  color: var(--sleekUI-color-primary);
+  font-family: var(--sleekUI-font-secondary);
+  font-size: var(--sleekUI-font-size-xl);
+  font-weight: var(--sleekUI-font-weight-bold);
+}
+
+.chat-message .message-content .chat-roll .roll-formula:has(.result-value) i {
+  color: var(--sleekUI-color-roll);
 }
 
 /* SECTIONS */
@@ -363,6 +439,11 @@ CHAT ROLL
   padding: 4px 8px;
 }
 
+/* Same space below as the Selected tab */
+.chat-message .message-content .target-section .roll-part-content .roll-targets {
+  margin-bottom: 8px;
+}
+
 .chat-message .message-content .target-section .roll-part-content .selected-targets-container {
   margin: 0 8px 8px 8px;
   font-size: var(--sleekUI-font-size-md);
@@ -408,7 +489,7 @@ FEATURES
   right: 0;
   height: 64px;
   width: 60%;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 80%);
+  mask-image: var(--sleekUI-gradient-mask-chat);
 }
 
 .chat-message .message-content .domain-card {
@@ -451,26 +532,8 @@ FEATURES
 /* HEADER TAGS */
 
 .chat-message .message-content .domain-card-move .domain-card-header .domain-label .tags {
-  /* gap: 4px;
-  max-width: 170px; */
-
   display: none;
 }
-
-/* .chat-message .message-content .domain-card-move .domain-card-header .domain-label .tags:has(.tag) {
-  margin-top: 8px;
-}
-
-.chat-message .message-content .domain-card-move .domain-card-header .domain-label .tags .tag {
-  border-radius: var(--sleekUI-border-radius);
-  font-size: var(--sleekUI-font-size-xs);
-  color: var(--sleekUI-color-tag3-text);
-  border: 1px solid var(--sleekUI-color-tag3-border);
-  background: var(--sleekUI-color-tag3-background);
-  height: 20px;
-  line-height: initial;
-  white-space: nowrap;
-} */
 
 /* DESCRIPTION */
 
@@ -499,7 +562,7 @@ FEATURES
   background-image: linear-gradient(90deg, transparent 0%, var(--sleekUI-color-border) 50%, transparent 100%);
 }
 
-.daggerheart.chat.resource-roll .reroll-message {
+.daggerheart.chat.resource-roll.reroll-message {
   text-align: start;
   font-size: var(--sleekUI-font-size-md);
   margin-top: var(--sleekUI-spacing-xs);
@@ -529,43 +592,47 @@ REFRESH
 ACTIONS
 ==================== */
 
-.chat-message .message-content:has(.action) {
+/* HEADERS OF ACTIONS, DEATH MOVES AND DOWNTIME */
+
+.chat-message .message-content:has(.action-move),
+.chat-message .message-content:has(.death-move),
+.chat-message .message-content:has(.downtime-moves-list) {
   padding: 0;
 }
 
-.chat-message .message-content .action .action-section {
+.chat-message .message-content .action-move .action-section,
+.chat-message .message-content .death-moves-list .death-move .death-label,
+.chat-message .message-content .downtime-moves-list .downtime-label {
   position: relative;
   height: 64px;
   margin: 0;
   padding: 0;
-  border-bottom: none;
-  user-select: none;
 }
 
-.chat-message .message-content .action .action-section:hover {
+.chat-message .message-content .action-move .action-section:hover,
+.chat-message .message-content .death-moves-list .death-move .death-label:hover,
+.chat-message .message-content .downtime-moves-list .downtime-label:hover {
   background: none;
 }
 
-.chat-message .message-content .action .action-section .action-img {
+.chat-message .message-content .action-move .action-section .action-img,
+.chat-message .message-content .death-moves-list .death-move .death-label .death-image,
+.chat-message .message-content .downtime-moves-list .downtime-label .downtime-image {
   position: absolute;
   right: 0;
   height: 64px;
   width: 50%;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 80%);
+  mask-image: var(--sleekUI-gradient-mask-chat);
 }
 
-.chat-message .message-content .action .action-section .action-header {
-  gap: 4px;
-  padding-left: 12px;
-  flex: 1;
-  z-index: 5;
+.chat-message .message-content .death-moves-list .death-move .death-label .death-image,
+.chat-message .message-content .downtime-moves-list .downtime-label .downtime-image {
+  object-fit: cover;
 }
 
-.chat-message .message-content .action .action-section .action-header:has(span:empty) {
-  gap: 0;
-}
-
-.chat-message .message-content .action .action-section .action-header .title {
+.chat-message .message-content .action-move .action-section .action-header .title,
+.chat-message .message-content .death-moves-list .death-move .death-label .header-label .title,
+.chat-message .message-content .downtime-moves-list .downtime-label .header-label .title {
   color: var(--sleekUI-color-primary) !important;
   font-family: var(--sleekUI-font-secondary) !important;
   font-size: var(--sleekUI-font-size-lg);
@@ -575,7 +642,9 @@ ACTIONS
   text-overflow: ellipsis;
 }
 
-.chat-message .message-content .action .action-section .action-header .label {
+.chat-message .message-content .action-move .action-section .action-header .label,
+.chat-message .message-content .death-moves-list .death-move .death-label .header-label .label,
+.chat-message .message-content .downtime-moves-list .downtime-label .header-label .label {
   color: var(--sleekUI-color-secondary) !important;
   font-family: var(--sleekUI-font-primary) !important;
   font-size: var(--sleekUI-font-size-xs);
@@ -585,12 +654,32 @@ ACTIONS
   letter-spacing: 1px;
 }
 
-.chat-message .message-content .action .action-section i {
+.chat-message .message-content .action-move .action-section i,
+.chat-message .message-content .death-moves-list .death-move .death-label i,
+.chat-message .message-content .downtime-moves-list .downtime-label i {
   margin-right: 12px;
   z-index: 5;
 }
 
-.chat-message .message-content .action .description {
+/* ACTIONS */
+
+.chat-message .message-content .action-move .action-section {
+  border-bottom: none;
+  user-select: none;
+}
+
+.chat-message .message-content .action-move .action-section .action-header {
+  gap: 4px;
+  padding-left: 12px;
+  flex: 1;
+  z-index: 5;
+}
+
+.chat-message .message-content .action-move .action-section .action-header:has(span:empty) {
+  gap: 0;
+}
+
+.chat-message .message-content .action-move .description {
   padding: 12px;
   border-top: 1px solid var(--sleekUI-color-roll-border);
   line-height: 20px;
@@ -601,31 +690,10 @@ ACTIONS
 DEATH MOVES
 ==================== */
 
-.chat-message .message-content:has(.death-move) {
-  padding: 0;
-}
-
 .chat-message .message-content .death-moves-list .death-move .death-label {
   border: none;
-  height: 64px;
-  margin: 0;
-  padding: 0;
-  position: relative;
   border-bottom: 1px solid var(--sleekUI-color-roll-border);
   overflow: hidden;
-}
-
-.chat-message .message-content .death-moves-list .death-move .death-label:hover {
-  background: none;
-}
-
-.chat-message .message-content .death-moves-list .death-move .death-label .death-image {
-  position: absolute;
-  right: 0;
-  height: 64px;
-  width: 50%;
-  object-fit: cover;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 80%);
 }
 
 .chat-message .message-content .death-moves-list .death-move .death-label .header-label {
@@ -636,31 +704,6 @@ DEATH MOVES
   user-select: none;
 }
 
-.chat-message .message-content .death-moves-list .death-move .death-label .header-label .title {
-  color: var(--sleekUI-color-primary) !important;
-  font-family: var(--sleekUI-font-secondary) !important;
-  font-size: var(--sleekUI-font-size-lg);
-  font-weight: var(--sleekUI-font-weight-bold);
-  text-transform: uppercase;
-  text-align: start;
-  text-overflow: ellipsis;
-}
-
-.chat-message .message-content .death-moves-list .death-move .death-label .header-label .label {
-  color: var(--sleekUI-color-secondary) !important;
-  font-family: var(--sleekUI-font-primary) !important;
-  font-size: var(--sleekUI-font-size-xs);
-  font-weight: 400;
-  line-height: var(--sleekUI-spacing-sm);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.chat-message .message-content .death-moves-list .death-move .death-label i {
-  margin-right: 12px;
-  z-index: 5;
-}
-
 .chat-message .message-content .death-moves-list .death-move .description {
   padding: 12px;
   line-height: 20px;
@@ -668,7 +711,7 @@ DEATH MOVES
   border-bottom: 1px solid var(--sleekUI-color-roll-border);
 }
 
-.chat-message .message-content .death-moves .result {
+.chat-message .message-content:has(.death-move) .result {
   display: flex;
   justify-content: center;
   width: 100%;
@@ -680,10 +723,6 @@ DEATH MOVES
 DOWNTIME
 ==================== */
 
-.chat-message .message-content:has(.downtime-moves-list) {
-  padding: 0;
-}
-
 .chat-message .message-content .downtime-moves-list {
   gap: 0;
 }
@@ -693,25 +732,11 @@ DOWNTIME
 }
 
 .chat-message .message-content .downtime-moves-list .downtime-label {
-  margin: 0;
-  padding: 0;
-  height: 64px;
   border: none;
-  position: relative;
-}
-
-.chat-message .message-content .downtime-moves-list .downtime-label:hover {
-  background: none;
 }
 
 .chat-message .message-content .downtime-moves-list .downtime-label .downtime-image {
-  position: absolute;
-  right: 0;
-  height: 64px;
-  width: 50%;
   border-radius: 0;
-  object-fit: cover;
-  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 80%);
 }
 
 .chat-message .message-content .downtime-moves-list .downtime-label .header-label {
@@ -722,31 +747,6 @@ DOWNTIME
   padding-left: 12px;
   flex: 1;
   z-index: 5;
-}
-
-.chat-message .message-content .downtime-moves-list .downtime-label .header-label .title {
-  color: var(--sleekUI-color-primary) !important;
-  font-family: var(--sleekUI-font-secondary) !important;
-  font-size: var(--sleekUI-font-size-lg);
-  font-weight: var(--sleekUI-font-weight-bold);
-  text-transform: uppercase;
-  text-align: start;
-  text-overflow: ellipsis;
-}
-
-.chat-message .message-content .downtime-moves-list .downtime-label .header-label .label {
-  color: var(--sleekUI-color-secondary) !important;
-  font-family: var(--sleekUI-font-primary) !important;
-  font-size: var(--sleekUI-font-size-xs);
-  font-weight: 400;
-  line-height: var(--sleekUI-spacing-sm);
-  text-transform: uppercase;
-  letter-spacing: 1px;
-}
-
-.chat-message .message-content .downtime-moves-list .downtime-label i {
-  z-index: 5;
-  margin-right: 12px;
 }
 
 .chat-message .message-content .downtime-moves-list .description {
@@ -782,14 +782,18 @@ EFFECTS APPLIED
   display: none;
 }
 
-.chat-message .message-content .effects-container {
-  margin: 0;
-}
+/* BOXES OF EFFECTS, TARGETS AND DAMAGE */
 
-.chat-message .message-content .effects-container .effect-target-container {
+.chat-message .message-content .effects-container .effect-target-container,
+.chat-message .message-content .targets-container .token-target-outer-container,
+.chat-message .message-content .damage-summary .token-target-container {
+  background: var(--sleekUI-color-roll-background-dark);
   border: 1px solid var(--sleekUI-color-roll-border);
   border-radius: var(--sleekUI-border-radius);
-  background: var(--sleekUI-color-roll-background-dark);
+}
+
+.chat-message .message-content .effects-container {
+  margin: 0;
 }
 
 .chat-message .message-content .effects-container .effect-target-container .effect-label {
@@ -842,12 +846,6 @@ EFFECTS APPLIED
   gap: 4px;
 }
 
-.chat-message .message-content .targets-container .token-target-outer-container {
-  background: var(--sleekUI-color-roll-background-dark);
-  border: 1px solid var(--sleekUI-color-roll-border);
-  border-radius: var(--sleekUI-border-radius);
-}
-
 .chat-message .message-content .targets-container .token-target-container {
   transition: none;
   padding: 4px;
@@ -856,17 +854,6 @@ EFFECTS APPLIED
 
 .chat-message .message-content .targets-container .token-target-container:hover {
   background: none;
-}
-
-.chat-message .message-content .targets-container .token-target-container .title {
-  color: var(--sleekUI-color-primary) !important;
-  font-family: var(--sleekUI-font-secondary) !important;
-  font-size: var(--sleekUI-font-size-md);
-  font-weight: 500;
-  text-transform: uppercase;
-  text-overflow: ellipsis;
-  user-select: none;
-  flex: 1;
 }
 
 .chat-message .message-content .targets-container .token-target-container img {
@@ -891,9 +878,6 @@ DAMAGE / HEALING
 }
 
 .chat-message .message-content .damage-summary .token-target-container {
-  background: var(--sleekUI-color-roll-background-dark);
-  border: 1px solid var(--sleekUI-color-roll-border);
-  border-radius: var(--sleekUI-border-radius);
   gap: 0;
 }
 
@@ -904,15 +888,19 @@ DAMAGE / HEALING
   border-bottom: 1px solid var(--sleekUI-color-roll-border);
 }
 
+.chat-message .message-content .targets-container .token-target-container .title,
 .chat-message .message-content .damage-summary .token-target-container .actor-name {
   color: var(--sleekUI-color-primary) !important;
   font-family: var(--sleekUI-font-secondary) !important;
   font-size: var(--sleekUI-font-size-md);
   font-weight: 500;
-  text-overflow: ellipsis;
   text-transform: uppercase;
+  text-overflow: ellipsis;
   user-select: none;
   flex: 1;
+}
+
+.chat-message .message-content .damage-summary .token-target-container .actor-name {
   padding: 0;
 }
 

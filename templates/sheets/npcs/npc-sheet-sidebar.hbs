@@ -1,0 +1,45 @@
+<div class="sidebar-content npc">
+
+  <div class="portrait">
+    {{#if isToken}}
+    <div class="tag tag-blue token-tag"><i class="fa-solid fa-circle-user"></i>{{localize "DOCUMENT.Token"}}</div>
+    {{/if}}
+    <img
+      src="{{document.img}}"
+      alt="{{document.name}}"
+      data-action="editImage"
+      data-edit="img"
+    />
+  </div>
+
+  <div class="actor-info divider">
+    <h1 class="actor-name small" contenteditable="plaintext-only" data-property="name"
+      placeholder="{{localize 'DAGGERHEART.GENERAL.actorName'}}">{{source.name}}</h1>
+
+    {{#if (or document.system.description document.system.motives)}}
+      <div class="divider-line"> </div>
+    {{/if}}
+
+    {{#if document.system.description}}
+      <i>{{{description}}}</i>
+    {{/if}}
+
+    {{#if document.system.motives}}
+      <div class="info-block">
+        <b>{{localize "DAGGERHEART.ACTORS.NPC.FIELDS.motives.label"}}:</b>
+        <span>{{document.system.motives}}</span>
+      </div>
+    {{/if}}
+  </div>
+
+  <button
+    type="button"
+    class="settings-button"
+    data-action="openSettings"
+    data-tooltip-text="{{localize 'DAGGERHEART.UI.Tooltip.openSheetSettings'}}"
+    aria-label="{{localize 'DAGGERHEART.UI.Tooltip.openSheetSettings'}}"
+  >
+    <i class="fa-solid fa-gear"></i>
+  </button>
+
+</div>

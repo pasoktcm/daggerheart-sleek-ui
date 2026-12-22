@@ -1,7 +1,7 @@
 {
   "id": "daggerheart-sleek-ui",
   "title": "Daggerheart: Sleek UI",
-  "version": "2.3.4",
+  "version": "3.0.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
@@ -12,7 +12,8 @@
         "id": "daggerheart",
         "type": "system",
         "compatibility": {
-          "minimum": "2.9.0"
+          "minimum": "2.13.0",
+          "verified": "2.13.6"
         }
       }
     ]
@@ -52,6 +53,9 @@
     },
     {
       "src": "styles/environment.css"
+    },
+    {
+      "src": "styles/npc.css"
     },
     {
       "src": "styles/minisheets.css"

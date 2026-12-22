@@ -15,9 +15,21 @@
         "name": "Enable Mini Sheets",
         "hint": "Enables the mini sheet displayed at the bottom of the screen while a token is selected"
       },
+      "keepMacrobar": {
+        "name": "Keep macro bar visible",
+        "hint": "Places the mini sheet above the macro bar. When disabled, the mini sheet replaces the macro bar while open"
+      },
+      "minisheetStyle": {
+        "name": "Minisheet Style",
+        "hint": "Compact is the smaller mini sheet. Expanded shows the larger layout from earlier versions",
+        "choices": {
+          "compact": "Compact",
+          "expanded": "Expanded"
+        }
+      },
       "minisheetScale": {
         "name": "Minisheet Scale",
-        "hint": "Adjusts the scale of the mini sheets to better accomodate smaller or larger screens (default: 1)"
+        "hint": "Adjusts the scale of the mini sheets to better accommodate smaller or larger screens (default: 1)"
       },
       "minisheetOffset": {
         "name": "Minisheet Horizontal Offset",
@@ -45,6 +57,10 @@
       "beastformPortrait": {
         "name": "Use Beastform Portrait",
         "hint": "When in beastform, change the character's portrait to the form's Subject Texture"
+      },
+      "criticalParticles": {
+        "name": "Enable Critical Particles",
+        "hint": "Shows a burst followed by floating fire embers on the chat card when a roll is a critical. Requires Theme Chat Cards."
       }
     },
 
@@ -80,11 +96,8 @@
       "transferredFrom": "Transferred {item} from {source}"
     },
 
-    "party": {
-      "removeMemberTitle": "Remove {name} from party?",
-      "removeMemberContent": "Remove <strong>{name}</strong> from the party sheet?",
-      "memberFallback": "member",
-      "thisMemberFallback": "this member"
+    "colossus": {
+      "notInScene": "This part doesn't have a token in the scene"
     }
   }
 }

@@ -2,6 +2,25 @@
 
     <div class="portrait">
         <img src="{{source.img}}" data-action="openSheet" />
+
+        {{!-- RESTS (GM only) AND ROLLS --}}
+        <div class="btn-container party-buttons">
+            {{#if isGM}}
+            <button type="button" data-action="triggerRest" data-type="shortRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.shortRest.title">
+                <i class="fa-solid fa-utensils"></i>
+            </button>
+            <button type="button" data-action="triggerRest" data-type="longRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.longRest.title">
+                <i class="fa-solid fa-bed"></i>
+            </button>
+            <span class="separator"></span>
+            {{/if}}
+            <button type="button" data-action="tagTeamRoll" data-tooltip="DAGGERHEART.APPLICATIONS.TagTeamSelect.title">
+                <i class="fa-solid fa-user-group"></i>
+            </button>
+            <button type="button" data-action="groupRoll" data-tooltip="DAGGERHEART.APPLICATIONS.GroupRollSelect.title">
+                <i class="fa-solid fa-users"></i>
+            </button>
+        </div>
     </div>
 
     <div class="character-information">

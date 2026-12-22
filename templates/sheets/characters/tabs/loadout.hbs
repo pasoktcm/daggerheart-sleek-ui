@@ -1,60 +1,25 @@
 <div class="tabs loadout-tab">
   {{!-- LOADOUT --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'loadout')}}collapsed{{/if}}" data-category-id="loadout">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'loadout')}}collapsed{{/if}}" data-category-id="loadout">
 
-  <div class="category-header" data-action="toggleCategory">
-    <h2>{{localize "DAGGERHEART.GENERAL.Tabs.loadout"}}</h2>
-    <span class="loadout-number">({{document.system.loadoutSlot.current}}/{{loadoutMax}})</span>
-    
-    <span class="line"></span>
-
-    <span class="header-btn">
-      <a data-action="addNewItem" data-document-class="Item" data-type="domainCard" data-tooltip="{{localize 'DOCUMENT.Create' type=''}}">
-        <i class="fa-solid fa-plus icon-button" style=""></i>
-      </a>
-    </span>
-    
-    <i class="fa-solid fa-chevron-down"></i>
-  </div>
+  {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.Tabs.loadout" count=(concat document.system.loadoutSlot.current "/" loadoutMax) create="domainCard"}}
 
   <div class="category-content">
     {{#each loadoutCards as |cardData|}}
-      {{> "modules/daggerheart-sleek-ui/templates/components/card-domains.hbs"
-          item=cardData.item
-          tags=cardData.tags
-          hopeCost=cardData.hopeCost
-          usesData=cardData.usesData
-          ownershipLevel=@root.ownershipLevel}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-domain.hbs"}}
     {{/each}}
   </div>
 
   </div>
 
   {{!-- VAULT --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'vault')}}collapsed{{/if}}" data-category-id="vault">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'vault')}}collapsed{{/if}}" data-category-id="vault">
 
-  <div class="category-header" data-action="toggleCategory">
-    <h2>{{localize "DAGGERHEART.GENERAL.Tabs.vault"}}</h2>
-    
-    <span class="line"></span>
-    
-    <span class="header-btn">
-      <a data-action="addNewItem" data-document-class="Item" data-type="domainCard" data-in-vault="true" data-tooltip="{{localize 'DOCUMENT.Create' type=''}}">
-        <i class="fa-solid fa-plus icon-button" style=""></i>
-      </a>
-    </span>
-      
-    <i class="fa-solid fa-chevron-down"></i>
-  </div>
+  {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.Tabs.vault" create="domainCard" inVault=true}}
 
   <div class="category-content">
     {{#each vaultCards as |cardData|}}
-     {{> "modules/daggerheart-sleek-ui/templates/components/card-domains.hbs"
-          item=cardData.item
-          tags=cardData.tags
-          hopeCost=cardData.hopeCost
-          usesData=cardData.usesData
-          ownershipLevel=@root.ownershipLevel}}
+     {{> "modules/daggerheart-sleek-ui/templates/components/card-domain.hbs"}}
      {{/each}}
   </div>
 

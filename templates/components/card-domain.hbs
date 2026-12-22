@@ -1,0 +1,64 @@
+<div
+  class="card-wrapper card-domain{{#if compact}} compact{{#if @root.quickAccess}} quick-access{{/if}}{{/if}}{{#unless item.system.inVault}}{{#if compact}} is-equipped{{/if}}{{/unless}}"
+  draggable="true" data-item-id="{{item.id}}"
+  data-item-uuid="{{item.uuid}}"
+>
+
+  <div class="card-header" data-item-uuid="{{item.uuid}}" data-type="{{item.type}}"{{#if compact}} data-action="navigateToCard"{{/if}}>
+
+    {{#if (and item.system.inVault (not compact))}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs" iconAction="toChat"}}
+    {{else}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs"}}
+    {{/if}}
+
+    <div class="card-content">
+
+      <div class="card-text">
+        <span class="card-text-name">{{item.name}}</span>
+      </div>
+
+      {{#if compact}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+      </div>
+
+      <div class="hover-area">
+        <div class="hover-resources">
+          {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        </div>
+      </div>
+
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-remove.hbs"}}
+
+      {{else}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        {{#unless item.system.inVault}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+        {{/unless}}
+      </div>
+
+      <div class="card-controls">
+        {{#unless item.system.vaultActive}}
+        <a data-action="toggleVault"
+          data-tooltip="DAGGERHEART.UI.Tooltip.{{ifThen item.system.inVault 'sendToLoadout' 'sendToVault'}}">
+          <i class="fa-solid {{ifThen item.system.inVault 'fa-arrow-up' 'fa-arrow-down'}}"></i>
+        </a>
+        {{/unless}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs" hasMenu=true}}
+      </div>
+
+      {{/if}}
+
+    </div>
+
+  </div>
+
+  {{#unless compact}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/card-body.hbs"}}
+  {{/unless}}
+
+</div>

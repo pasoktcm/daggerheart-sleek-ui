@@ -9,47 +9,35 @@
         {{/if}}
     </div>
 
+    <div class="minisheet-overlay">
+
+        {{!-- DIFFICULTY, only when it's set, as on the system's sheet --}}
+        {{#if source.system.difficulty}}
+        <div class="values-container difficulty">
+            <span class="value-number">{{document.system.difficulty}}</span>
+            <h3>{{localize "DAGGERHEART.ACTORS.Adversary.FIELDS.difficulty.label"}}</h3>
+        </div>
+        {{/if}}
+
+        {{!-- THRESHOLDS --}}
+        <div class="values-container thresholds">
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="1">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.minor"}}</h3>
+            <span class="value-number">{{document.system.damageThresholds.major}}</span>
+
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="2">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.major"}}</h3>
+            <span class="value-number">{{document.system.damageThresholds.severe}}</span>
+
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="3">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.severe"}}</h3>
+        </div>
+
+    </div>
+
     <div class="character-information">
-        <div class="header-details">
 
-            <div class="values-row">
-
-                {{!-- DIFFICULTY --}}
-                <div class="values-container difficulty">
-                    <h3>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.difficulty.label'}}</h3>
-                    <span class="value-number">{{document.system.difficulty}}</span>
-                </div>
-
-                {{!-- THRESHOLDS --}}
-                <div class="values-container thresholds">
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="1">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.minor"}}</h3>
-                    <span class="value-number">{{document.system.damageThresholds.major}}</span>
-
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="2">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.major"}}</h3>
-                    <span class="value-number">{{document.system.damageThresholds.severe}}</span>
-
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="3">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.severe"}}</h3>
-                </div>
-                
-                <span class="separator"></span>
-
-                {{!-- FEATURES BUTTON --}}
-                <div class="tab-button-container">
-                    
-                    <div class="tab-button">
-                        <h3>{{localize "DAGGERHEART.GENERAL.Tabs.features"}}</h3>
-                    </div>
-
-                </div>
-
-            </div>
-
+        <div class="resources-traits-row">
 
             <div class="resources-row">
                 {{!-- HIT POINTS --}}
@@ -72,8 +60,7 @@
 
                     <div class="resource-header" data-action="modifyResource"
                         data-resource="system.resources.hitPoints.value" data-amount="1">
-                        <span class="resource-number">{{document.system.resources.hitPoints.value}} /
-                            {{document.system.resources.hitPoints.max}}</span>
+                        <span class="resource-number">{{document.system.resources.hitPoints.value}} / {{document.system.resources.hitPoints.max}}</span>
                     </div>
 
                 </div>
@@ -99,25 +86,19 @@
 
                     <div class="resource-header" data-action="modifyResource"
                         data-resource="system.resources.stress.value" data-amount="1">
-                        <span class="resource-number">{{document.system.resources.stress.value}} /
-                            {{document.system.resources.stress.max}}</span>
+                        <span class="resource-number">{{document.system.resources.stress.value}} / {{document.system.resources.stress.max}}</span>
                     </div>
 
                 </div>
                 {{/if}}
-
             </div>
 
-            <div class="values-row attack">
+            <div class="tab-button-container">
 
-                {{!-- ATTACK --}}
-                <div class="values-container attack-bonus">
-                    <span class="value-number">+{{document.system.attackBonus}}</span>
+                {{!-- FEATURES BUTTON --}}
+                <div class="tab-button">
+                    <h3>{{localize "DAGGERHEART.GENERAL.Tabs.features"}}</h3>
                 </div>
-                
-                {{> "modules/daggerheart-sleek-ui/templates/components/card-actor-attack.hbs"}}
-                
-                <span class="separator"></span>
 
                 {{!-- REACTION ROLL --}}
                 <div class="values-container reaction" data-action="reactionRoll">
@@ -128,14 +109,31 @@
 
         </div>
 
+        {{!-- ATTACK --}}
+        {{#if document.system.attack}}
+        <div class="values-row attack">
+            <div class="values-container attack-bonus" data-tooltip="DAGGERHEART.ACTIONS.TYPES.attack.name">
+                <span class="value-number">{{attackBonus}}</span>
+            </div>
+
+            {{> "modules/daggerheart-sleek-ui/templates/components/card-attack.hbs"}}
+        </div>
+        {{/if}}
+
     </div>
 
     <div class="favorites-window-container">
         <div class="favorites-window">
             <div class="features-container">
                 {{#each adversaryFeatures as |featureData|}}
-                {{> "modules/daggerheart-sleek-ui/templates/components/card-npc-features.hbs"}}
+                {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
                 {{/each}}
+                {{#if adversaryEvolutionFeatures.length}}
+                <div class="evolution-section" aria-hidden="true"></div>
+                {{#each adversaryEvolutionFeatures as |featureData|}}
+                {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
+                {{/each}}
+                {{/if}}
             </div>
         </div>
     </div>

@@ -1,6 +1,7 @@
-<div class="card-wrapper actor-attack">
+{{#if document.system.attack}}
+<div class="card-wrapper card-attack">
 
-  <div class="card-container header">
+  <div class="card-header">
 
     <div class="card-icon" data-action="useActorAttack">
       <img
@@ -23,7 +24,7 @@
       {{/if}}
     </div>
 
-    <div class="card-header">
+    <div class="card-content">
 
       <div class="card-text">
         <span class="card-text-name">{{document.system.attack.name}}</span>
@@ -36,6 +37,7 @@
         </span>
       </div>
 
+      {{#if attackDamage}}
       <div class="card-resource">
         <div
           class="card-resource roll-damage actor-attack-roll"
@@ -43,16 +45,20 @@
         >
           {{attackDamage}}
           &nbsp;
-          {{#if (contains attackDamageType "magical")}}
+          {{#if (includes attackDamageType "magical")}}
             <i class="fa-solid fa-wand-sparkles"></i>
+          {{else if @root.isMinisheet}}
+            <i class="fa-regular fa-sword"></i>
           {{else}}
             <i class="fa-solid fa-hand-fist"></i>
           {{/if}}
         </div>
       </div>
+      {{/if}}
 
     </div>
 
   </div>
 
 </div>
+{{/if}}

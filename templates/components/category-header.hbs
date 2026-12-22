@@ -1,0 +1,34 @@
+{{!--
+  Header of a section, with its title, a line and the arrow that closes it.
+    title   Text or translation key.
+    count   Shown after the title.
+    create  Item type made by the plus button. "base" makes an effect.
+    inVault Makes the new card in the vault.
+    fixed   For sections that don't close.
+  Other buttons go inside the block: {{#> category-header}} button {{/category-header}}
+--}}
+<div class="category-header" {{#if fixed}}style="cursor: default;"{{else}}data-action="toggleCategory"{{/if}}>
+  <h2>{{localize title}}</h2>
+  {{#if count}}<span class="loadout-number">({{count}})</span>{{/if}}
+  <span class="line"></span>
+
+  {{#if create}}
+  <span class="header-btn">
+    <a
+      data-action="{{ifThen (or (eq create 'base') (eq create 'feature')) 'createDoc' 'addNewItem'}}"
+      data-document-class="{{ifThen (eq create 'base') 'ActiveEffect' 'Item'}}"
+      data-type="{{create}}"
+      {{#if inVault}}data-in-vault="true"{{/if}}
+      data-tooltip="{{localize 'DOCUMENT.Create' type=''}}"
+    >
+      <i class="fa-solid fa-plus icon-button"></i>
+    </a>
+  </span>
+  {{else if @partial-block}}
+  <span class="header-btn">
+    {{> @partial-block}}
+  </span>
+  {{/if}}
+
+  {{#unless fixed}}<i class="fa-solid fa-chevron-down"></i>{{/unless}}
+</div>

@@ -1,7 +1,9 @@
+import { refreshChatParticles } from "./chat-particles.js";
+import { refreshMinisheetPlacement, renderMinisheets } from "./sheets/minisheets/utils-minisheet.js";
+
 const MODULE = "daggerheart-sleek-ui";
 
 export function registerSettings() {
-
   // Theme Foundryborne
   game.settings.register(MODULE, "theme", {
     name: `${MODULE}.settings.theme.name`,
@@ -36,6 +38,30 @@ export function registerSettings() {
   });
 
   // Minisheet Style
+  game.settings.register(MODULE, "minisheetStyle", {
+    name: `${MODULE}.settings.minisheetStyle.name`,
+    hint: `${MODULE}.settings.minisheetStyle.hint`,
+    scope: "client",
+    config: true,
+    type: String,
+    choices: {
+      compact: `${MODULE}.settings.minisheetStyle.choices.compact`,
+      expanded: `${MODULE}.settings.minisheetStyle.choices.expanded`,
+    },
+    default: "compact",
+    onChange: () => renderMinisheets(),
+  });
+
+  // Minisheet Macrobar
+  game.settings.register(MODULE, "keepMacrobar", {
+    name: `${MODULE}.settings.keepMacrobar.name`,
+    hint: `${MODULE}.settings.keepMacrobar.hint`,
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => refreshMinisheetPlacement(),
+  });
 
   //Minisheet Transform
   game.settings.register(MODULE, "minisheetScale", {
@@ -122,6 +148,16 @@ export function registerSettings() {
     default: true,
   });
 
+  // Critical Particles
+  game.settings.register(MODULE, "criticalParticles", {
+    name: `${MODULE}.settings.criticalParticles.name`,
+    hint: `${MODULE}.settings.criticalParticles.hint`,
+    scope: "client",
+    config: true,
+    type: Boolean,
+    default: true,
+    onChange: () => refreshChatParticles(),
+  });
 }
 
 export function applyMinisheetScale(value) {

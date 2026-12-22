@@ -51,7 +51,7 @@
   </div>
   {{/if}}
 
-  <div class="party-character-icon" data-action="openMemberSheet" data-actor-uuid="{{actorUuid}}" style="cursor:pointer">
+  <div class="party-character-icon" data-action="openDocument" data-uuid="{{actorUuid}}" style="cursor:pointer">
 
     <img class="icon" src="{{actor.img}}" />
 
@@ -66,7 +66,7 @@
 
       {{!-- REMOVE FROM PARTY --}}
       {{#if @root.editable}}
-      <div class="party-character-remove" data-action="deletePartyMember" data-actor-uuid="{{actorUuid}}"
+      <div class="party-character-remove" data-action="deletePartyMember" data-uuid="{{actorUuid}}"
         data-tooltip="{{localize 'DAGGERHEART.ACTORS.Party.RemoveConfirmation.title' name=actor.name}}">
         <div class="party-character-remove-icon">
           <i class="fa-solid fa-x"></i>

@@ -5,13 +5,13 @@
     {{#each this.inventory.currencies as |currency key|}}
       {{#if currency.enabled}}
         <div
-          class="currency-container {{#if @root.currencyLabel}}display-label{{/if}}"
+          class="currency currency-container {{#if @root.currencyLabel}}display-label{{/if}}"
           data-currency="{{key}}"
           data-tooltip="{{localize currency.label}}"
         >
           <div class="label">
          
-            <div class="icon">
+            <div class="icon drag-handle">
               <i class="{{currency.icon}}"></i>
             </div>
 
