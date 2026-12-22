@@ -1,0 +1,20 @@
+{{!-- What a click on the picture does can be set with iconAction. Otherwise owners use the item, or send it to the chat. --}}
+<div
+  class="card-icon"
+  {{#if iconAction}}
+  data-action="{{iconAction}}"
+  {{else if (gte @root.ownershipLevel 3)}}
+  data-action="{{#if item.system.actions.size}}useItem{{else}}toChat{{/if}}"
+  {{/if}}
+  {{#unless isUnarmed}}data-item-uuid="{{item.uuid}}"{{/unless}}
+  {{#if (and @root.showTooltip (not noTooltip))}}
+  data-tooltip="{{#if isUnarmed}}{{localize 'DAGGERHEART.GENERAL.unarmedAttack'}}{{else}}#item#{{item.uuid}}{{/if}}"
+  {{/if}}
+>
+  <img class="icon" src="{{item.img}}" alt="{{item.name}}" />
+  {{#if isNPC}}
+  <img class="dice-roll" src="systems/daggerheart/assets/icons/dice/default/d20.svg" alt="d20" />
+  {{else}}
+  <img class="dice-roll" src="systems/daggerheart/assets/icons/dice/duality/DualityBW.svg" alt="" />
+  {{/if}}
+</div>

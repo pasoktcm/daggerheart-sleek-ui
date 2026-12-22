@@ -1,111 +1,74 @@
-<div class="card-wrapper armor {{#if item.system.equipped}}card-equipped{{/if}}" draggable="true" data-item-uuid="{{item.uuid}}">
+<div
+  class="card-wrapper card-armor{{#if compact}} compact{{#if @root.quickAccess}} quick-access{{/if}}{{/if}}{{#if item.system.equipped}} is-equipped{{/if}}"
+  draggable="true" data-item-id="{{item.id}}"
+  data-item-uuid="{{item.uuid}}"
+>
 
-  <div class="card-container header" data-item-uuid="{{item.uuid}}" data-type="armor">
+  <div class="card-header" data-item-uuid="{{item.uuid}}" data-type="{{item.type}}"{{#if compact}} data-action="navigateToCard"{{/if}}>
 
-    <div class="card-icon" {{#if (gte ownershipLevel 3)}} {{#if item.system.actions.size}}data-action="useItem" {{else}} data-action="toChat"{{/if}} {{/if}}
-      data-item-uuid="{{item.uuid}}"
-      {{#if @root.showTooltip}}data-tooltip="#item#{{item.uuid}}"{{/if}}>
-      <img class="icon" src="{{item.img}}" alt="{{item.name}}" />
-      <img class="dice-roll" src="systems/daggerheart/assets/icons/dice/duality/DualityBW.svg" alt="" />
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs"}}
 
-    <div class="card-header">
+    <div class="card-content">
 
       <div class="card-text">
         <span class="card-text-name">{{item.name}}</span>
+        {{#unless compact}}
         <span class="card-text-details">
           <span>{{localize "DAGGERHEART.ITEMS.Armor.baseThresholds.base"}}:<span>&nbsp;&nbsp;</span>{{item.system.baseThresholds.major}}<span class="separator"></span>{{item.system.baseThresholds.severe}}</span>
         </span>
+        {{/unless}}
       </div>
 
+      {{#if compact}}
+
+      <div class="card-resource"></div>
+
+      <div class="hover-area">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+        <div class="hover-resources">
+          {{#if item.system.equipped}}
+          {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+          {{else}}
+          <div class="equip-btn" data-item-uuid="{{item.uuid}}" data-action="toggleEquipItem" data-tooltip="DAGGERHEART.UI.Tooltip.equip">
+            <i class="fa-solid fa-shield"></i>
+          </div>
+          {{/if}}
+        </div>
+      </div>
+
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-remove.hbs"}}
+
+      {{else}}
+
       <div class="card-resource">
-
-        {{#if (eq item.system.resource.type 'die')}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/res-die.hbs"}}
-        {{/if}}
-
-        {{#if (eq item.system.resource.type 'diceValue')}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/res-dice.hbs"}}
-        {{/if}}
-
-        {{#if (eq item.system.resource.type 'simple')}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/res-simple.hbs"}}
-        {{/if}}
-
-        {{#if usesData}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/res-uses.hbs"
-        usesData=usesData}}
-        {{/if}}
-        
-        {{#if hopeCost}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"
-        hopeCost=hopeCost
-        actorHope=@root.document.system.resources.hope.value}}
-        {{/if}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
 
         <div class="resource-bar">
           {{#times item.system.armor.max}}
-              <div class="resource-pip pip-armor {{#if (lt this ../item.system.armor.current)}}filled{{else}}empty{{/if}}"></div>
+          <div class="resource-pip pip-armor {{#if (lt this ../item.system.armor.current)}}filled{{else}}empty{{/if}}"></div>
           {{/times}}
         </div>
-
       </div>
 
       <div class="card-controls">
         {{#if @root.isCharacterSheet}}
-        <a class="{{#unless item.system.equipped}}unequipped{{/unless}} equip" data-action="toggleEquipItem"
-          data-tooltip="DAGGERHEART.UI.Tooltip.{{ifThen item.system.equipped 'unequip' 'equip' }}">
-          <i class="fa-solid fa-shield {{#if item.system.equipped}}equipped{{/if}}"></i>
+        <a class="card-toggle{{#if item.system.equipped}} is-active{{/if}}" data-action="toggleEquipItem"
+          data-tooltip="DAGGERHEART.UI.Tooltip.{{ifThen item.system.equipped 'unequip' 'equip'}}">
+          <i class="fa-solid fa-shield"></i>
         </a>
         {{/if}}
-        <a data-action="toChat" data-item-uuid="{{item.uuid}}" data-tooltip="DAGGERHEART.UI.Tooltip.sendToChat">
-          <i class="fa-regular fa-message"></i>
-        </a>
-        {{#if @root.isCharacterSheet}}
-        <a data-action="triggerContextMenu" data-tooltip="DAGGERHEART.UI.Tooltip.moreOptions">
-          <i class="fa-solid fa-ellipsis-vertical"></i>
-        </a>
-        {{else}}
-        <a class="edit-doc" data-action="editDoc" data-tooltip="DAGGERHEART.UI.Tooltip.openItemWorld">
-          <i class="fa-regular fa-pen-to-square"></i>
-        </a>
-        <a class="delete-item" data-action="deleteItem" data-item-uuid="{{item.uuid}}" data-tooltip="DAGGERHEART.UI.Tooltip.deleteItem">
-          <i class="fa-regular fa-trash-can"></i>
-        </a>
-        {{/if}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs" hasMenu=@root.isCharacterSheet}}
       </div>
+
+      {{/if}}
 
     </div>
 
   </div>
 
-  <div class="card-container description">
-    <span class="separator-line"></span>
-    
-    <div class="card-description">
-      {{{enrichedDescription}}}
-      {{#each features as |feature|}}
-      <div class="feature-box">
-        <strong>{{feature.name}}</strong>
-        <p>{{{feature.description}}}</p>
-      </div>
-      {{/each}}
-    </div>
-
-    
-    <div class="card-bottom">
-      <div class="card-tags">
-        {{#each tags as |tag|}}
-        <span class="tag {{tag.tagClass}}" data-item-uuid="{{tag.uuid}}">{{tag.label}}</span>
-        {{/each}}
-      </div>
-      <div class="card-actions">
-        {{#each item.system.actions as |action|}}
-        <button class="card-button" data-action="useAction" data-item-uuid="{{../item.uuid}}"
-          data-action-id="{{action._id}}">{{localize action.name}}</button>
-        {{/each}}
-      </div>
-    </div>
-  </div>
+  {{#unless compact}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/card-body.hbs"}}
+  {{/unless}}
 
 </div>

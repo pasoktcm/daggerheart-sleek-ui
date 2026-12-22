@@ -35,7 +35,6 @@ HEADER
   height: fit-content;
   gap: var(--sleekUI-spacing-md);
   padding-bottom: var(--sleekUI-spacing-tiny);
-  /* text-align: center; */
   color: var(--sleekUI-color-secondary);
   line-height: 20px;
   cursor: default;
@@ -44,6 +43,7 @@ HEADER
 #sleek-ui-sheet .impulses {
   display: flex;
   flex-direction: column;
+  width: 100%;
 }
 
 #sleek-ui-sheet .environment .attribution-header-label {
@@ -61,11 +61,11 @@ FEATURES
   margin-bottom: 32px;
 }
 
-#sleek-ui-sheet .environment .card-container.header .card-icon {
+#sleek-ui-sheet .environment .card-wrapper .card-header .card-icon {
   width: 64px;
 }
 
-#sleek-ui-sheet .environment .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .environment .card-wrapper .card-header .card-icon .dice-roll {
   left: 24px;
 }
 
@@ -73,20 +73,20 @@ FEATURES
 POTENTIAL ADVERSARIES
 ==================== */
 
-#sleek-ui-sheet .env-adversaries .card-container.header {
+#sleek-ui-sheet .card-wrapper.card-actor .card-header {
   cursor: pointer;
 }
 
-#sleek-ui-sheet .env-adversaries .card-container.header .card-icon {
+#sleek-ui-sheet .card-wrapper.card-actor .card-header .card-icon {
   width: 72px;
   cursor: pointer;
 }
 
-#sleek-ui-sheet .env-adversaries .card-header .card-text {
+#sleek-ui-sheet .card-actor .card-content .card-text {
   width: unset;
 }
 
-#sleek-ui-sheet .env-adversaries .character-tags {
+#sleek-ui-sheet .card-actor .character-tags {
   gap: var(--sleekUI-spacing-xs);
   padding-right: var(--sleekUI-spacing-tiny);
 }

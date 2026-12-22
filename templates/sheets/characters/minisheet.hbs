@@ -13,92 +13,92 @@
         {{/if}}
     </div>
 
+    <div class="minisheet-overlay">
+
+        {{!-- EVASION --}}
+        <div class="values-container evasion">
+            <span class="value-number">{{document.system.evasion}}</span>
+            <h3>{{localize "DAGGERHEART.GENERAL.evasion"}}</h3>
+        </div>
+
+        {{!-- EQUIPPED WEAPONS --}}
+        <div class="equipment-container">
+            {{#each weaponIcons as |weapon|}}
+            <div class="equipment-icon" data-action="useItem" data-item-uuid="{{weapon.uuid}}" data-tooltip-text="{{weapon.name}}">
+                <img class="icon" src="{{weapon.img}}" alt="{{weapon.name}}" />
+                <img class="dice-roll" src="systems/daggerheart/assets/icons/dice/duality/DualityBW.svg" alt="2d12" />
+            </div>
+            {{/each}}
+        </div>
+
+        {{!-- THRESHOLDS --}}
+        <div class="values-container thresholds">
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="1">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.minor"}}</h3>
+            <span class="value-number">{{document.system.damageThresholds.major}}</span>
+
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="2">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.major"}}</h3>
+            <span class="value-number">{{document.system.damageThresholds.severe}}</span>
+
+            <h3 class="threshold-damage" data-action="modifyResource"
+                data-resource="system.resources.hitPoints.value" data-amount="3">{{localize "DAGGERHEART.ACTORS.Party.Thresholds.severe"}}</h3>
+        </div>
+
+    </div>
+
     <div class="character-information">
-        <div class="header-details">
-            <div class="hope-row">
 
-                {{!-- HOPE --}}
-                <div class="hope-container resource-section">
-                    <h3>{{localize "DAGGERHEART.GENERAL.hope"}}</h3>
-                    <span class="hope-bar">
-                        {{#times document.system.resources.hope.max}}
-                        <span class='hope-value' data-action='toggleHope' data-value="{{add this 1}}">
-                            {{#if (gte ../document.system.resources.hope.value (add this 1))}}
-                            <div class="hope-icon-full"></div>
-                            {{else}}
-                            <div class="hope-icon-empty"></div>
-                            {{/if}}
-                        </span>
-                        {{/times}}
+        <div class="hope-row">
+
+            {{!-- HOPE --}}
+            <div class="hope-container resource-section">
+                <span class="hope-bar">
+                    {{#times document.system.resources.hope.max}}
+                    <span class='hope-value' data-action='toggleHope' data-value="{{add this 1}}">
+                        {{#if (gte ../document.system.resources.hope.value (add this 1))}}
+                        <div class="hope-icon-full"></div>
+                        {{else}}
+                        <div class="hope-icon-empty"></div>
+                        {{/if}}
                     </span>
-                    {{#if hasExtraResources}}
-                    <a type="button" class="resource-manager">
-                        <i class="fa-solid fa-angle-down"></i>
-                    </a>
-                    {{/if}}
+                    {{/times}}
+                </span>
+                {{#if hasExtraResources}}
+                <a type="button" class="resource-manager">
+                    <i class="fa-solid fa-angle-down"></i>
+                </a>
+                {{/if}}
+            </div>
+
+            <div class="tab-button-container">
+
+                {{!-- REST --}}
+                <div class="btn-container">
+                    <button type="button" data-action="useDowntime" data-type="shortRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.shortRest.title">
+                        <i class="fa-solid fa-utensils"></i>
+                    </button>
+                    <button type="button" data-action="useDowntime" data-type="longRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.longRest.title">
+                        <i class="fa-solid fa-bed"></i>
+                    </button>
+                    <span class="separator"></span>
                 </div>
 
-                <div class="tab-button-container">
-
-                    {{!-- REST --}}
-                    <div class="btn-container">
-                        <button type="button" data-action="useDowntime" data-type="shortRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.shortRest.title">
-                            <i class="fa-solid fa-utensils"></i>
-                        </button>
-                        <button type="button" data-action="useDowntime" data-type="longRest" data-tooltip="DAGGERHEART.APPLICATIONS.Downtime.longRest.title">
-                            <i class="fa-solid fa-bed"></i>
-                        </button>
-                        <span class="separator"></span>
-                    </div>
-
-                    {{#if quickAccess}}
-                    <div class="tab-button">
-                        <h3 data-section="quick-access">{{localize "daggerheart-sleek-ui.quickAccess.title"}}</h3>
-                    </div>
-                    {{else}}
-                    <div class="tab-button">
-                        <h3>{{localize "DAGGERHEART.GENERAL.Tabs.equipment"}} & {{localize "DAGGERHEART.GENERAL.Tabs.loadout"}}</h3>
-                    </div>
-                    {{/if}}
-
+                {{#if quickAccess}}
+                <div class="tab-button">
+                    <h3 data-section="quick-access">{{localize "daggerheart-sleek-ui.quickAccess.title"}}</h3>
                 </div>
+                {{else}}
+                <div class="tab-button">
+                    <h3>{{localize "DAGGERHEART.GENERAL.Tabs.equipment"}} & {{localize "DAGGERHEART.GENERAL.Tabs.loadout"}}</h3>
+                </div>
+                {{/if}}
 
             </div>
 
+        </div>
 
-            <div class="values-row">
-
-                {{!-- EVASION --}}
-                <div class="values-container evasion">
-                    <h3>{{localize "DAGGERHEART.GENERAL.evasion"}}</h3>
-                    <span class="value-number">{{document.system.evasion}}</span>
-                </div>
-
-                {{!-- THRESHOLDS --}}
-                <div class="values-container thresholds">
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="1">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.minor"}}</h3>
-                    <span class="value-number">{{document.system.damageThresholds.major}}</span>
-
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="2">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.major"}}</h3>
-                    <span class="value-number">{{document.system.damageThresholds.severe}}</span>
-
-                    <h3 class="threshold-damage" data-action="modifyResource"
-                        data-resource="system.resources.hitPoints.value" data-amount="3">{{localize
-                        "DAGGERHEART.GENERAL.DamageThresholds.severe"}}</h3>
-                </div>
-
-                {{!-- PROFICIENCY --}}
-                <div class="values-container proficiency">
-                    <h3>{{localize "DAGGERHEART.GENERAL.proficiency"}}</h3>
-                    <span class="value-number">{{document.system.proficiency}}</span>
-                </div>
-
-            </div>
-
+        <div class="resources-traits-row">
 
             <div class="resources-row">
                 {{!-- HIT POINTS --}}
@@ -121,8 +121,7 @@
 
                     <div class="resource-header" data-action="modifyResource"
                         data-resource="system.resources.hitPoints.value" data-amount="1">
-                        <span class="resource-number">{{document.system.resources.hitPoints.value}} /
-                            {{document.system.resources.hitPoints.max}}</span>
+                        <span class="resource-number">{{document.system.resources.hitPoints.value}} / {{document.system.resources.hitPoints.max}}</span>
                     </div>
 
                 </div>
@@ -148,8 +147,7 @@
 
                     <div class="resource-header" data-action="modifyResource"
                         data-resource="system.resources.stress.value" data-amount="1">
-                        <span class="resource-number">{{document.system.resources.stress.value}} /
-                            {{document.system.resources.stress.max}}</span>
+                        <span class="resource-number">{{document.system.resources.stress.value}} / {{document.system.resources.stress.max}}</span>
                     </div>
 
                 </div>
@@ -178,11 +176,8 @@
 
                     <div class="resource-header" data-action="modifyResource"
                         data-resource="system.armorScore.value" data-amount="1">
-                        <span class="resource-number">{{document.system.armorScore.value}} /
-                            {{document.system.armorScore.max}}</span>
+                        <span class="resource-number">{{document.system.armorScore.value}} / {{document.system.armorScore.max}}</span>
                     </div>
-
-                    
 
                 </div>
                 {{/if}}
@@ -209,7 +204,7 @@
         </div>
 
     </div>
-    
+
     <div class="favorites-window-container">
         <div class="favorites-window">
             {{> "modules/daggerheart-sleek-ui/templates/sheets/characters/main/favorites.hbs"}}

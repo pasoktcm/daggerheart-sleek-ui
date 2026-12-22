@@ -1,0 +1,34 @@
+<div class="card-wrapper card-actor colossus-part{{#if current}} is-current{{/if}}{{#unless active}} is-inactive{{/unless}}">
+
+  <div class="card-header" {{#if uuid}}data-item-uuid="{{uuid}}"{{#unless current}} data-action="editDoc"{{/unless}}{{/if}}>
+
+    {{! PORTRAIT }}
+    <div class="card-icon">
+      {{#if uuid}}
+      <img class="icon" src="{{img}}" alt="{{name}}" />
+      {{/if}}
+    </div>
+
+    <div class="card-content">
+      {{! NAME }}
+      <div class="card-text">
+        <span class="card-text-name">{{name}}</span>
+      </div>
+
+      {{! STATUS }}
+      <div class="colossus-status">
+        {{#unless active}}
+        <i class="fa-solid fa-warning" data-tooltip="daggerheart-sleek-ui.colossus.notInScene"></i>
+        {{/unless}}
+        {{#if framework}}
+        <span class="tag tag-orange">{{localize "DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.choices.framework"}}</span>
+        {{else}}
+        <span class="tag tag-plain">{{localize "DAGGERHEART.ACTORS.Adversary.colossus.FIELDS.role.choices.part"}}</span>
+        {{/if}}
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

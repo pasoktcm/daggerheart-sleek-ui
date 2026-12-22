@@ -1,0 +1,16 @@
+{{!-- The buttons every item card ends with --}}
+<a data-action="toChat" data-item-uuid="{{item.uuid}}" data-tooltip="DAGGERHEART.UI.Tooltip.sendToChat">
+  <i class="fa-regular fa-message"></i>
+</a>
+{{#if hasMenu}}
+<a data-action="triggerContextMenu" data-tooltip="DAGGERHEART.UI.Tooltip.moreOptions">
+  <i class="fa-solid fa-ellipsis-vertical"></i>
+</a>
+{{else}}
+<a class="edit-doc" data-action="editDoc" data-tooltip="DAGGERHEART.UI.Tooltip.openItemWorld">
+  <i class="fa-regular fa-pen-to-square"></i>
+</a>
+<a class="delete-item" data-action="deleteDoc" data-item-uuid="{{item.uuid}}" data-tooltip="DAGGERHEART.UI.Tooltip.deleteItem">
+  <i class="fa-regular fa-trash-can"></i>
+</a>
+{{/if}}

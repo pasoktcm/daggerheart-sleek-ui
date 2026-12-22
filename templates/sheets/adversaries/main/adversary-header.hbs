@@ -13,7 +13,7 @@
 
       {{#if (eq document.system.type "horde")}}
       <span class="tag tag-green">
-        {{document.system.hordeHp}} / {{localize 'DAGGERHEART.GENERAL.HitPoints.short'}}
+        {{document.system.typeData.hordeHP}} / {{localize 'DAGGERHEART.GENERAL.HitPoints.short'}}
       </span>
       {{/if}}
 
@@ -28,11 +28,13 @@
 
     </div>
   </div>
-  {{!-- DIFFICULTY --}}
+  {{!-- DIFFICULTY, only when it's set, as on the system's sheet --}}
+  {{#if source.system.difficulty}}
   <div class="adversary-difficulty">
     <h3>{{localize 'DAGGERHEART.ACTORS.Adversary.FIELDS.difficulty.label'}}</h3>
     <div class="level-value">{{document.system.difficulty}}</div>
   </div>
+  {{/if}}
 </div>
 
 <div class="header-details">

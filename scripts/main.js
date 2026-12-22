@@ -1,6 +1,8 @@
-import { preloadHandlebarsTemplates, registerHelpers } from "./helpers.js";
+import { preloadHandlebarsTemplates } from "./helpers.js";
 import { registerSettings, applyMinisheetScale, applyMinisheetOffset, applyTheme, applyThemeChat } from "./settings.js";
-import { registerMinisheetKeybinding } from "./sheets/minisheets/utils-minisheet.js";
+import { registerMinisheetKeybinding, registerMinisheetPlacement } from "./sheets/minisheets/utils-minisheet.js";
+import { registerChatLabels } from "./chat-labels.js";
+import { registerChatParticles } from "./chat-particles.js";
 
 import { registerCharacterSheet } from "./sheets/character-sheet.js";
 import { registerCompanionSheet } from "./sheets/companion-sheet.js";
@@ -8,6 +10,7 @@ import { registerPartySheet } from "./sheets/party-sheet.js";
 
 import { registerAdversarySheet } from "./sheets/adversary-sheet.js";
 import { registerEnvironmentSheet } from "./sheets/environment-sheet.js";
+import { registerNPCSheet } from "./sheets/npc-sheet.js";
 
 import { registerCharacterMiniSheet } from "./sheets/minisheets/minisheet-character.js";
 import { registerCompanionMiniSheet } from "./sheets/minisheets/minisheet-companion.js";
@@ -17,9 +20,10 @@ import { registerEnvironmentMiniSheet } from "./sheets/minisheets/minisheet-envi
 
 Hooks.once("init", () => {
   preloadHandlebarsTemplates();
-  registerHelpers();
   registerSettings();
   registerMinisheetKeybinding();
+  registerChatLabels();
+  registerChatParticles();
 });
 
 Hooks.on("ready", () => {
@@ -36,7 +40,9 @@ Hooks.once("ready", () => {
 
   registerAdversarySheet();
   registerEnvironmentSheet();
+  registerNPCSheet();
 
+  registerMinisheetPlacement();
   registerCharacterMiniSheet();
   registerCompanionMiniSheet();
   registerPartyMiniSheet();

@@ -1,0 +1,40 @@
+{{!-- narrow moves the status tags to the description, for sheets without room in the header --}}
+<div class="card-wrapper card-effect" draggable="false" data-item-uuid="{{item.uuid}}">
+
+  <div class="card-header" data-item-uuid="{{item.uuid}}" data-type="effect">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs" noTooltip=true}}
+
+    <div class="card-content">
+
+      <div class="card-text">
+        <span class="card-text-name">{{item.name}}</span>
+      </div>
+
+      {{#unless narrow}}
+      <div class="card-resource">
+        {{#each statusTags as |tag|}}
+        <span class="tag {{tag.tagClass}}">{{tag.label}}</span>
+        {{/each}}
+      </div>
+      {{/unless}}
+
+      <div class="card-controls">
+        {{#if suppressedMessage}}
+        <span class="effect-suppressed" data-tooltip="{{suppressedMessage}}">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </span>
+        {{/if}}
+        <a data-action="toggleEffect" data-tooltip="DAGGERHEART.UI.Tooltip.{{ifThen item.disabled 'enableEffect' 'disableEffect'}}">
+          <i class="fa-solid {{ifThen item.disabled 'fa-toggle-off' 'fa-toggle-on'}}"></i>
+        </a>
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs" hasMenu=true}}
+      </div>
+
+    </div>
+
+  </div>
+
+  {{> "modules/daggerheart-sleek-ui/templates/components/card-body.hbs"}}
+
+</div>

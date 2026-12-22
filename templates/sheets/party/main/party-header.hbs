@@ -10,12 +10,15 @@
   </div>
 
   <div class="btn-container">
+    {{#if @root.isGM}}
     <button data-action="triggerRest" data-type="shortRest" data-tooltip="{{localize 'DAGGERHEART.APPLICATIONS.Downtime.shortRest.title'}}">
       <i class="fa-solid fa-utensils"></i>
     </button>
     <button data-action="triggerRest" data-type="longRest" data-tooltip="{{localize 'DAGGERHEART.APPLICATIONS.Downtime.longRest.title'}}">
       <i class="fa-solid fa-bed"></i>
     </button>
+    <span class="separator"></span>
+    {{/if}}
     <button class="party-roll" data-action="tagTeamRoll">
       <i class="fa-solid fa-user-group"></i>
       <h3>{{localize "DAGGERHEART.APPLICATIONS.TagTeamSelect.title"}}</h3>

@@ -8,13 +8,17 @@ GENERAL
   backdrop-filter: none !important;
 }
 
-#sleek-ui-sheet .minisheet.character {
-  min-width: 860px;
+/* The container is placed with left: 50%, which limits it to half the screen.
+   These can be as wide as they need: long button labels, and a row of several environments. */
+#sleek-ui-sheet:has(.minisheet.character),
+#sleek-ui-sheet:has(.scene-environ-minisheets) {
+  width: max-content;
 }
 
 #sleek-ui-sheet .minisheet {
+  position: relative;
   display: flex;
-  background: var(--sleekUI-color-background-primary);
+  background: var(--sleekUI-gradient-card), var(--sleekUI-color-background-primary);
   backdrop-filter: blur(8px);
   border-radius: var(--sleekUI-border-radius) var(--sleekUI-border-radius) 0 0;
   border-bottom: none;
@@ -28,7 +32,7 @@ GENERAL
   bottom: 0;
   left: 0;
   right: 0;
-  background: #1e1e2a99;
+  background: var(--sleekUI-color-background-sheet);
   border-radius: var(--sleekUI-border-radius) var(--sleekUI-border-radius) 0 0;
   z-index: -1;
 }
@@ -45,15 +49,135 @@ PORTRAIT
 #sleek-ui-sheet .minisheet .portrait {
   min-height: unset;
   max-height: unset;
-  min-width: 180px;
-  max-width: 180px;
-  mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 30%);
+  mask-image: var(--sleekUI-gradient-mask-icon-eased);
   border-radius: var(--sleekUI-border-radius) 0 0 0;
 }
 
-#sleek-ui-sheet .minisheet.character .portrait {
-  min-height: 200px;
-  max-height: 200px;
+#sleek-ui-sheet .minisheet:not(.party) .portrait img {
+  object-position: center;
+}
+
+#sleek-ui-sheet .minisheet :is(.deathroll-btn, .dead) i {
+  scale: 4;
+}
+
+/* //////////////////////////////
+PORTRAIT OVERLAY
+Evasion or difficulty, weapons and thresholds
+////////////////////////////// */
+
+#sleek-ui-sheet .minisheet .minisheet-overlay {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 200px;
+  padding: var(--sleekUI-spacing-xs) 0 var(--sleekUI-spacing-xs) var(--sleekUI-spacing-xs);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 5;
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay .values-container {
+  display: flex;
+  align-items: center;
+  height: var(--sleekUI-spacing-xl);
+  background: var(--sleekUI-color-background-input);
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay :is(.evasion, .difficulty) {
+  width: fit-content;
+  padding: 0 var(--sleekUI-spacing-sm);
+  overflow: hidden;
+  cursor: default;
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay :is(.evasion, .difficulty) h3 {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  padding-left: 0;
+  transition: all 0.2s ease;
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay :is(.evasion, .difficulty):hover h3 {
+  max-width: 15ch;
+  opacity: 1;
+  padding-left: var(--sleekUI-spacing-sm);
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay .thresholds {
+  width: 183px;
+  justify-content: space-evenly;
+  padding: 0 var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay .thresholds:has(.threshold-damage:hover) {
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay .threshold-damage {
+  padding: var(--sleekUI-spacing-tiny);
+  cursor: pointer;
+}
+
+#sleek-ui-sheet .minisheet .minisheet-overlay .threshold-damage:hover {
+  color: var(--sleekUI-color-tertiary) !important;
+}
+
+/* WEAPONS: round icons that roll the attack, with the duality die on hover */
+#sleek-ui-sheet .minisheet .equipment-container {
+  position: absolute;
+  top: var(--sleekUI-spacing-xs);
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sleekUI-spacing-tiny);
+  pointer-events: auto;
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon {
+  position: relative;
+  width: var(--sleekUI-spacing-xl);
+  height: var(--sleekUI-spacing-xl);
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon .icon {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon .dice-roll {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  height: 22px;
+  width: auto;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: all 0.2s ease;
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon:hover {
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon:hover .icon {
+  filter: brightness(0.2);
+}
+
+#sleek-ui-sheet .minisheet .equipment-icon:hover .dice-roll {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* //////////////////////////////
@@ -61,40 +185,100 @@ CHARACTER INFORMATION
 ////////////////////////////// */
 
 #sleek-ui-sheet .minisheet .character-information {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
   margin: 0;
-  padding: var(--sleekUI-spacing-md);
+  padding: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-xs) var(--sleekUI-spacing-xs) 0;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+/* HOPE ////////// */
+
+#sleek-ui-sheet .minisheet .hope-row {
+  width: 100%;
+  justify-content: space-between;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet .hope-container {
+  flex-shrink: 0;
+  padding: 0 var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet .hope-container .hope-bar {
+  gap: var(--sleekUI-spacing-sm);
+}
+
+/* Tighter from the 7th Hope on */
+#sleek-ui-sheet .minisheet .hope-container .hope-bar:has(.hope-value:nth-child(7)) {
+  gap: 6px;
 }
 
 /* RESOURCES ////////// */
 
+#sleek-ui-sheet .minisheet .resources-traits-row {
+  display: flex;
+  width: 100%;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+#sleek-ui-sheet .minisheet .resources-row {
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
 #sleek-ui-sheet .minisheet .resources-row .resource-container {
   display: grid;
-  grid-template-columns: auto 1fr 58px;
-  padding: 4px 0;
-  padding-left: 12px;
+  grid-template-columns: 18px 1fr 52px;
+  flex: none;
+  height: var(--sleekUI-spacing-xl);
+  gap: var(--sleekUI-spacing-xs);
+  padding: 0 var(--sleekUI-spacing-xs);
 }
 
 #sleek-ui-sheet .minisheet .resources-row .resource-container .resource-header {
   justify-content: center;
+  height: 100%;
+  padding: 0;
+}
+
+#sleek-ui-sheet .minisheet .resources-row .resource-container .resource-header:last-child {
+  padding: 0 var(--sleekUI-spacing-tiny);
 }
 
 #sleek-ui-sheet .minisheet .resources-row .resource-container .resource-header i {
+  margin: 0;
   color: var(--sleekUI-color-border);
-  font-size: 18px;
-  margin-right: 6px;
+  font-size: var(--sleekUI-font-size-md);
+}
+
+#sleek-ui-sheet .minisheet .resources-row .resource-number {
+  white-space: nowrap;
+  letter-spacing: 1px;
 }
 
 /* TRAITS ////////// */
 
+#sleek-ui-sheet .minisheet .traits-row {
+  display: grid;
+  grid-template: repeat(3, var(--sleekUI-spacing-xl)) / repeat(2, 87px);
+  grid-auto-flow: column;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
 #sleek-ui-sheet .minisheet .traits-row .trait-container {
   flex-direction: row;
-  background: var(--sleekUI-gradient-card);
   justify-content: space-between;
-  padding: 8px 16px;
+  gap: 0;
+  padding: 0 var(--sleekUI-spacing-xs);
+  background: var(--sleekUI-gradient-card);
 }
 
 #sleek-ui-sheet .minisheet .traits-row .spellcast-trait {
-  background: linear-gradient(90deg, rgba(104, 79, 89, 0.12) 0%, rgba(104, 176, 181, 0.3) 100%);
+  background: var(--sleekUI-gradient-spellcast-trait-side);
 }
 
 #sleek-ui-sheet .minisheet .traits-row .trait-container .trait-name {
@@ -111,29 +295,98 @@ CHARACTER INFORMATION
 
 #sleek-ui-sheet .minisheet .tab-button-container {
   display: flex;
+  flex: none;
   justify-content: flex-end;
   height: 100%;
-  gap: 8px;
-  flex: 1;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet .tab-button-container .btn-container {
+  flex: none;
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+#sleek-ui-sheet .minisheet .btn-container .separator {
+  margin-left: var(--sleekUI-spacing-tiny);
 }
 
 #sleek-ui-sheet .minisheet .tab-button-container .tab-button {
   display: flex;
   align-items: center;
+  justify-content: center;
+  min-width: 122px;
+  padding: 0 var(--sleekUI-spacing-sm);
   background: var(--sleekUI-gradient-card);
   border: 1px solid var(--sleekUI-color-border);
   border-radius: var(--sleekUI-border-radius);
-  padding: 0 16px;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
+#sleek-ui-sheet .minisheet .tab-button-container .tab-button h3 {
+  white-space: nowrap;
+}
+
 #sleek-ui-sheet .minisheet .tab-button-container .tab-button.active {
-  background: linear-gradient(90deg, rgba(79, 89, 137, 0.5) 0%, rgba(79, 89, 137, 0.8) 100%);
+  background: var(--sleekUI-gradient-selected);
 }
 
 #sleek-ui-sheet .minisheet .tab-button-container .tab-button:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+/* ACTION AND REACTION ROLL ////////// */
+
+#sleek-ui-sheet .minisheet :is(.action, .reaction) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 100%;
+  height: var(--sleekUI-spacing-xl);
+  padding: 0 6px;
+  border: 1px solid var(--sleekUI-color-border);
+  border-radius: var(--sleekUI-border-radius);
+  background: var(--sleekUI-gradient-card);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#sleek-ui-sheet .minisheet :is(.action, .reaction):hover {
+  box-shadow: var(--sleekUI-shadow-hover);
+}
+
+/* ATTACK ////////// */
+
+/* Attack card: a long name shortens, the damage never does */
+#sleek-ui-sheet .minisheet .values-row.attack {
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+#sleek-ui-sheet .minisheet .card-attack {
+  flex: 1;
+  min-width: 0;
+}
+
+#sleek-ui-sheet .minisheet .card-attack .card-content {
+  gap: var(--sleekUI-spacing-xs);
+  min-width: 0;
+}
+
+#sleek-ui-sheet .minisheet .card-attack .card-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#sleek-ui-sheet .minisheet .card-attack .card-text span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#sleek-ui-sheet .minisheet .card-attack .card-resource {
+  flex: none;
+  width: auto;
 }
 
 /* //////////////////////////////
@@ -142,7 +395,7 @@ EFFECTS DISPLAY
 
 #sleek-ui-sheet .minisheet .effects-display {
   position: absolute;
-  bottom: calc(100% + var(--sleekUI-spacing-sm));
+  bottom: calc(100% + 7px); /* same gap as between an effect and its tooltip */
   left: 0;
   right: 0;
   display: flex;
@@ -184,9 +437,8 @@ FAVORITES
 
 #sleek-ui-sheet .minisheet .favorites-window-container {
   position: absolute;
-  /* bottom: calc(100% - -1px); */
   bottom: 100%;
-  right: var(--sleekUI-spacing-md);
+  right: var(--sleekUI-spacing-xs);
   width: 480px;
   overflow: hidden;
   pointer-events: none;
@@ -220,7 +472,6 @@ FAVORITES
   flex-direction: column;
   max-height: 50vh;
   background: var(--sleekUI-color-background-dark);
-  /* border: 1px solid var(--sleekUI-color-border); */
   border-bottom: 0;
   border-radius: var(--sleekUI-border-radius) var(--sleekUI-border-radius) 0 0;
   opacity: 0;
@@ -272,11 +523,11 @@ FAVORITES
   transition: none;
 }
 
-#sleek-ui-sheet .minisheet .favorites-window .favorites-container .card-container.header .card-icon {
+#sleek-ui-sheet .minisheet .favorites-window .favorites-container .card-wrapper .card-header .card-icon {
   width: 64px;
 }
 
-#sleek-ui-sheet .minisheet .favorites-window .favorites-container .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .minisheet .favorites-window .favorites-container .card-wrapper .card-header .card-icon .dice-roll {
   left: 24px;
 }
 
@@ -300,28 +551,122 @@ FAVORITES
 }
 
 /* //////////////////////////////
+CHARACTER MINISHEET
+////////////////////////////// */
+
+/* 657px like the party sheet cards, or wider when the button label needs it (Equipment & Loadout, long translations) */
+#sleek-ui-sheet .minisheet.character {
+  width: max-content;
+  min-width: 657px;
+  height: 156px;
+}
+
+#sleek-ui-sheet .minisheet.character .portrait {
+  min-width: 201px;
+  max-width: 201px;
+  min-height: 156px;
+  max-height: 156px;
+}
+
+#sleek-ui-sheet .minisheet.character .minisheet-overlay {
+  width: 190px;
+}
+
+/* The bars share the height of the traits, so there is no hole when the character has no armor */
+#sleek-ui-sheet .minisheet.character .resources-row .resource-container {
+  flex: 1;
+  height: auto;
+}
+
+/* //////////////////////////////
 ADVERSARY MINISHEET
 ////////////////////////////// */
 
+#sleek-ui-sheet .minisheet:is(.companion, .adversary),
+#sleek-ui-sheet .minisheet:is(.companion, .adversary) .portrait {
+  height: 138px;
+  min-height: 138px;
+  max-height: 138px;
+}
+
 #sleek-ui-sheet .minisheet.adversary {
-  min-width: 740px;
+  width: 620px;
+  min-width: 620px;
 }
 
 #sleek-ui-sheet .minisheet.adversary .portrait {
-  min-height: 174px;
-  max-height: 174px;
+  min-width: 210px;
+  max-width: 210px;
+}
+
+/* Without a Difficulty the thresholds stay at the bottom */
+#sleek-ui-sheet .minisheet.adversary .minisheet-overlay .thresholds {
+  margin-top: auto;
+}
+
+#sleek-ui-sheet .minisheet.adversary .minisheet-overlay .thresholds {
+  width: 194px;
 }
 
 #sleek-ui-sheet .minisheet.adversary .tab-button-container {
-  flex: 0;
+  flex: 0 0 131px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--sleekUI-spacing-tiny);
 }
 
-#sleek-ui-sheet .minisheet.adversary .values-row .values-container.difficulty {
-  width: 130px;
+#sleek-ui-sheet .minisheet.adversary .tab-button-container .tab-button {
+  flex: none;
+  height: var(--sleekUI-spacing-xl);
+}
+
+/* Only HP or only Stress (a colossus framework has no HP): the buttons share the top row and the
+   bar takes the whole next one, so there is no hole beside Reaction Roll */
+#sleek-ui-sheet .minisheet.adversary .resources-traits-row:not(:has(.resource-container + .resource-container)) {
+  flex-direction: column;
+}
+
+#sleek-ui-sheet .minisheet.adversary .resources-traits-row:not(:has(.resource-container + .resource-container)) .resources-row {
+  flex: none;
+  width: 100%;
+}
+
+#sleek-ui-sheet .minisheet.adversary .resources-traits-row:not(:has(.resource-container + .resource-container)) .tab-button-container {
+  order: -1;
+  flex: none;
+  flex-direction: row-reverse; /* Reaction Roll on the left, Features on the right */
+  height: var(--sleekUI-spacing-xl);
+}
+
+#sleek-ui-sheet .minisheet.adversary .resources-traits-row:not(:has(.resource-container + .resource-container)) .tab-button-container > * {
+  flex: 1;
+  width: auto;
+  padding: 0;
+}
+
+/* Neither: one row less */
+#sleek-ui-sheet .minisheet.adversary:not(:has(.resource-container)) .resources-row {
+  display: none;
+}
+
+#sleek-ui-sheet .minisheet.adversary:not(:has(.resource-container)),
+#sleek-ui-sheet .minisheet.adversary:not(:has(.resource-container)) .portrait {
+  height: 102px;
+  min-height: 102px;
+  max-height: 102px;
+}
+
+/* No attack (a colossus framework): only as tall as the two rows left */
+#sleek-ui-sheet .minisheet.adversary:not(:has(.card-attack)),
+#sleek-ui-sheet .minisheet.adversary:not(:has(.card-attack)) .portrait {
+  height: 84px;
+  min-height: 84px;
+  max-height: 84px;
 }
 
 #sleek-ui-sheet .minisheet.adversary .values-row.attack .attack-bonus {
-  width: 64px;
+  flex: none;
+  width: 70px;
 }
 
 /* FEATURES */
@@ -359,27 +704,24 @@ ENVIRONMENT MINISHEET
 ////////////////////////////// */
 
 #sleek-ui-sheet .minisheet.environment {
-  min-height: 64px;
+  height: 48px;
+  min-height: 48px;
 }
 
 #sleek-ui-sheet .minisheet.environment .portrait {
-  min-height: 64px;
-  max-height: 64px;
-  min-width: 220px;
-  max-width: 220px;
-}
-
-#sleek-ui-sheet .minisheet.environment .portrait img {
-  object-position: unset;
+  min-width: 208px;
+  max-width: 208px;
+  min-height: 48px;
+  max-height: 48px;
 }
 
 #sleek-ui-sheet .minisheet.environment .character-information {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: var(--sleekUI-spacing-xs);
+  gap: var(--sleekUI-spacing-tiny);
   margin-left: -32px;
-  flex: 1;
+  padding: var(--sleekUI-spacing-xs);
   position: relative;
 }
 
@@ -394,7 +736,7 @@ ENVIRONMENT MINISHEET
   transform: none;
   font-size: 18px;
   margin: 0;
-  margin-left: 46px;
+  margin-left: 54px;
   width: auto;
   max-width: 360px;
   white-space: nowrap;
@@ -438,10 +780,6 @@ ENVIRONMENT MINISHEET
   max-width: 15ch;
   opacity: 1;
   padding-left: var(--sleekUI-spacing-sm);
-}
-
-#sleek-ui-sheet .minisheet.environment .tab-button-container {
-  flex: 0;
 }
 
 #sleek-ui-sheet .minisheet.environment .favorites-window-container {
@@ -493,11 +831,14 @@ ENVIRONMENT ROW
 
 #sleek-ui-sheet .scene-environ-minisheets .scene-environ-minisheets-container:hover .minisheet.environment,
 #sleek-ui-sheet .scene-environ-minisheets .scene-environ-minisheets-container.expanded .minisheet.environment {
-  grid-template-columns: 180px 1fr;
+  grid-template-columns: 208px 1fr;
+}
+
+#sleek-ui-sheet .scene-environ-minisheets .scene-environ-minisheets-container .minisheet.environment .portrait {
+  min-width: 0px;
 }
 
 #sleek-ui-sheet .scene-environ-minisheets .scene-environ-minisheets-container .portrait {
-  min-width: 0px;
   mask-size: 140%;
   border-radius: var(--sleekUI-border-radius) var(--sleekUI-border-radius) 0 0;
   transition: all 0.15s ease;
@@ -531,51 +872,18 @@ COMPANION MINISHEET
 ////////////////////////////// */
 
 #sleek-ui-sheet .minisheet.companion {
-  min-width: 520px;
-}
-
-#sleek-ui-sheet .minisheet.companion .portrait.partner {
-  position: absolute;
-  bottom: 0;
-  left: -90px;
-  width: 90px;
-  height: 130px;
-  min-width: unset;
-  min-height: unset;
-  overflow: hidden;
-  mask-image: none;
-  border: 1px solid var(--sleekUI-color-border);
-  border-bottom: none;
-  background: var(--sleekUI-color-background-dark);
-  transform: translateX(40px);
-  transition: all 0.3s ease;
-}
-
-#sleek-ui-sheet .minisheet.companion .portrait.partner:hover {
-  transform: translateX(0);
-}
-
-#sleek-ui-sheet .minisheet.companion .portrait.partner img {
-  transform: translateX(-20px);
-}
-
-#sleek-ui-sheet .minisheet.companion .portrait.partner:hover img {
-  transform: translateX(0) scale(1);
+  width: 475px;
+  min-width: 475px;
 }
 
 #sleek-ui-sheet .minisheet.companion .portrait {
-  min-height: 174px;
-  max-height: 174px;
+  min-width: 201px;
+  max-width: 201px;
 }
 
-#sleek-ui-sheet .minisheet.companion .action {
-  flex: 1;
-  background: var(--sleekUI-gradient-card);
-  cursor: pointer;
-}
-
-#sleek-ui-sheet .minisheet.companion .action:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+#sleek-ui-sheet .minisheet.companion .resources-row {
+  flex: none;
+  align-self: stretch;
 }
 
 /* //////////////////////////////
@@ -586,15 +894,56 @@ PARTY MINISHEET
   align-items: flex-end;
 }
 
+/* 42px taller than the members. Its min-width is the room for the buttons: 8 + 153 + 8, plus the
+   32px the members cover */
 #sleek-ui-sheet .minisheet.party .portrait {
-  height: 252px;
+  height: 222px;
+  min-width: 201px;
   max-width: 230px;
+  mask-image: none;
+  overflow: hidden;
+}
+
+/* The fade is on the image, so it doesn't fade the buttons too */
+#sleek-ui-sheet .minisheet.party .portrait img {
   mask-image: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 100%);
 }
 
-#sleek-ui-sheet .minisheet.party .character-information {
-  padding: var(--sleekUI-spacing-xs);
+/* REST AND ROLL BUTTONS, over the party image.
+   Size, gradient and hover come from .btn-container button, like on the party sheet */
+#sleek-ui-sheet .minisheet.party .party-buttons {
+  position: absolute;
+  bottom: var(--sleekUI-spacing-xs);
+  left: 0;
+  right: 32px; /* the members cover the last 32px of the image */
+  justify-content: center;
+  height: 32px;
   gap: var(--sleekUI-spacing-tiny);
+  pointer-events: none; /* the image stays clickable beside the buttons */
+}
+
+#sleek-ui-sheet .minisheet.party .party-buttons button {
+  pointer-events: auto;
+  flex: none;
+  margin: 0;
+  padding: 0;
+  cursor: pointer;
+  /* The gradient is see-through, so it needs the sheet's dark color behind it */
+  background: var(--sleekUI-gradient-card), var(--sleekUI-color-background-dark);
+}
+
+/* 8px on each side of the line, like the one beside Quick Access */
+#sleek-ui-sheet .minisheet.party .party-buttons .separator {
+  flex: none;
+  margin: 0 var(--sleekUI-spacing-tiny);
+}
+
+#sleek-ui-sheet .minisheet.party .character-information {
+  flex: 0 1 auto;
+  flex-direction: row;
+  min-width: auto;
+  padding: var(--sleekUI-spacing-xs);
+  gap: var(--sleekUI-spacing-xs);
   margin-left: -40px;
   position: relative;
 }
@@ -614,6 +963,7 @@ PARTY MINISHEET
 }
 
 #sleek-ui-sheet .minisheet.party .hope-container {
+  flex-shrink: 1;
   border: none;
   padding: 0;
   gap: 10px;
@@ -627,7 +977,7 @@ PARTY MINISHEET
 
 #sleek-ui-sheet .minisheet.party .member-portrait {
   width: 120px;
-  height: 210px;
+  height: 180px;
   margin-top: 20px;
   border-radius: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-xs) 0 0;
   mask-image: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 40%);
@@ -648,12 +998,12 @@ PARTY MINISHEET
 
 #sleek-ui-sheet .minisheet.party .resources-row {
   position: absolute;
-  bottom: 4px;
-  left: 4px;
-  right: 4px;
+  bottom: var(--sleekUI-spacing-xs);
+  left: var(--sleekUI-spacing-xs);
+  right: var(--sleekUI-spacing-xs);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--sleekUI-spacing-tiny);
   cursor: default;
   pointer-events: none;
 }
@@ -663,9 +1013,278 @@ PARTY MINISHEET
 }
 
 #sleek-ui-sheet .minisheet.party .resources-row .resource-bar .resource-pip.empty {
-  /* background: rgba(0, 0, 0, 0.2); */
   backdrop-filter: blur(4px);
   border: 1px solid var(--sleekUI-color-background-resourceHover);
+}
+
+/* //////////////////////////////
+EXPANDED MINISHEETS
+The Minisheet Style setting. The engine adds .expanded to the minisheet, and character, adversary and
+companion have their own templates. Environment and party keep theirs and only change size
+////////////////////////////// */
+
+#sleek-ui-sheet .minisheet.expanded .character-information {
+  flex-direction: row;
+  gap: var(--sleekUI-spacing-xs);
+  padding: var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet.expanded .hope-row {
+  justify-content: normal;
+}
+
+#sleek-ui-sheet .minisheet.expanded .hope-container {
+  padding: 0 var(--sleekUI-spacing-md) 0 var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.expanded .tab-button-container {
+  flex: 1;
+}
+
+#sleek-ui-sheet .minisheet.expanded .tab-button-container .btn-container {
+  flex: 1;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.expanded .tab-button-container .btn-container .separator {
+  margin-left: 0;
+}
+
+#sleek-ui-sheet .minisheet.expanded .tab-button-container .tab-button {
+  justify-content: normal;
+  min-width: unset;
+  padding: 0 var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet.expanded .values-row .thresholds {
+  flex: 1;
+}
+
+#sleek-ui-sheet .minisheet.expanded .resources-row {
+  flex-direction: row;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.expanded .resources-row .resource-container {
+  grid-template-columns: auto 1fr 58px;
+  flex: 1;
+  height: auto;
+  gap: var(--sleekUI-spacing-tiny);
+  padding: var(--sleekUI-spacing-tiny) 0 var(--sleekUI-spacing-tiny) var(--sleekUI-spacing-sm);
+}
+
+#sleek-ui-sheet .minisheet.expanded .resources-row .resource-container .resource-header,
+#sleek-ui-sheet .minisheet.expanded .resources-row .resource-container .resource-header:last-child {
+  padding: var(--sleekUI-spacing-xs) 0;
+  height: auto;
+}
+
+#sleek-ui-sheet .minisheet.expanded .resources-row .resource-container .resource-header i {
+  margin-right: var(--sleekUI-spacing-tiny);
+  font-size: var(--sleekUI-font-size-lg);
+}
+
+#sleek-ui-sheet .minisheet.expanded .resources-row .resource-number {
+  letter-spacing: 2px;
+}
+
+#sleek-ui-sheet .minisheet.expanded .traits-row {
+  display: flex;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.expanded .traits-row .trait-container {
+  flex: 1;
+  gap: var(--sleekUI-spacing-sm);
+  padding: var(--sleekUI-spacing-xs) var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet.expanded .favorites-window-container {
+  right: var(--sleekUI-spacing-md);
+}
+
+/* The boxes sit over the end of the portrait's fade */
+#sleek-ui-sheet .minisheet.expanded:is(.character, .adversary, .companion) .character-information {
+  margin-left: -32px;
+}
+
+/* CHARACTER ////////// */
+
+#sleek-ui-sheet .minisheet.character.expanded {
+  min-width: 860px;
+  height: 200px;
+}
+
+#sleek-ui-sheet .minisheet.character.expanded .portrait {
+  min-width: 180px;
+  max-width: 180px;
+  min-height: 200px;
+  max-height: 200px;
+}
+
+/* ADVERSARY ////////// */
+
+#sleek-ui-sheet .minisheet.adversary.expanded,
+#sleek-ui-sheet .minisheet.adversary.expanded .portrait {
+  height: 174px;
+  min-height: 174px;
+  max-height: 174px;
+}
+
+#sleek-ui-sheet .minisheet.adversary.expanded {
+  width: auto;
+  min-width: 740px;
+}
+
+#sleek-ui-sheet .minisheet.adversary.expanded .portrait {
+  min-width: 180px;
+  max-width: 180px;
+}
+
+/* Without an attack the Reaction Roll sits beside the resources, so the minisheet is a row shorter */
+#sleek-ui-sheet .minisheet.adversary.expanded:not(:has(.values-row.attack)),
+#sleek-ui-sheet .minisheet.adversary.expanded:not(:has(.values-row.attack)) .portrait {
+  height: 114px;
+  min-height: 114px;
+  max-height: 114px;
+}
+
+#sleek-ui-sheet .minisheet.adversary.expanded .values-row .difficulty {
+  width: 130px;
+}
+
+#sleek-ui-sheet .minisheet.adversary.expanded .tab-button-container {
+  flex: 0;
+  flex-direction: row;
+  align-items: normal;
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.expanded .values-row.attack {
+  gap: var(--sleekUI-spacing-xs);
+}
+
+#sleek-ui-sheet .minisheet.adversary.expanded .values-row.attack .attack-bonus {
+  width: 64px;
+  padding: 0 var(--sleekUI-spacing-lg);
+}
+
+#sleek-ui-sheet .minisheet.expanded :is(.action, .reaction) {
+  align-self: stretch;
+  width: auto;
+  height: auto;
+  padding: 0 var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet.expanded .card-attack .card-content {
+  gap: 0;
+}
+
+/* COMPANION ////////// */
+
+#sleek-ui-sheet .minisheet.companion.expanded,
+#sleek-ui-sheet .minisheet.companion.expanded .portrait {
+  height: 174px;
+  min-height: 174px;
+  max-height: 174px;
+}
+
+#sleek-ui-sheet .minisheet.companion.expanded {
+  width: auto;
+  min-width: 520px;
+}
+
+#sleek-ui-sheet .minisheet.companion.expanded .portrait {
+  min-width: 180px;
+  max-width: 180px;
+}
+
+#sleek-ui-sheet .minisheet.companion.expanded .action {
+  flex: 1;
+}
+
+#sleek-ui-sheet .minisheet.expanded .values-row .separator {
+  flex-shrink: 0;
+}
+
+/* ENVIRONMENT ////////// */
+
+#sleek-ui-sheet .minisheet.environment.expanded {
+  height: auto;
+  min-height: 64px;
+}
+
+#sleek-ui-sheet .minisheet.environment.expanded .portrait {
+  min-width: 220px;
+  max-width: 220px;
+  min-height: 64px;
+  max-height: 64px;
+}
+
+#sleek-ui-sheet .minisheet.environment.expanded .character-information {
+  flex: 1;
+  gap: var(--sleekUI-spacing-xs);
+  padding: var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet.environment.expanded .actor-name {
+  margin-left: 46px;
+}
+
+#sleek-ui-sheet .minisheet.environment.expanded .tab-button-container {
+  flex: 0;
+}
+
+/* PARTY ////////// */
+
+#sleek-ui-sheet .minisheet.party.expanded .portrait {
+  height: 252px;
+  min-width: 230px;
+}
+
+#sleek-ui-sheet .minisheet.party.expanded .character-information {
+  padding: var(--sleekUI-spacing-xs);
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+#sleek-ui-sheet .minisheet.party.expanded .hope-row {
+  justify-content: center;
+}
+
+#sleek-ui-sheet .minisheet.party.expanded .hope-container {
+  padding: 0;
+}
+
+#sleek-ui-sheet .minisheet.party.expanded .member-portrait {
+  height: 210px;
+}
+
+#sleek-ui-sheet .minisheet.party.expanded .resources-row {
+  flex-direction: column;
+  bottom: var(--sleekUI-spacing-tiny);
+  left: var(--sleekUI-spacing-tiny);
+  right: var(--sleekUI-spacing-tiny);
+  gap: var(--sleekUI-spacing-tiny);
+}
+
+/* //////////////////////////////
+ABOVE THE MACRO BAR
+"Keep macro bar visible" setting
+////////////////////////////// */
+
+#sleek-ui-sheet.above-hotbar .minisheet,
+#sleek-ui-sheet.above-hotbar .minisheet::before {
+  border-radius: var(--sleekUI-border-radius);
+}
+
+#sleek-ui-sheet.above-hotbar .minisheet .portrait,
+#sleek-ui-sheet.above-hotbar .scene-environ-minisheets .scene-environ-minisheets-container:hover .portrait,
+#sleek-ui-sheet.above-hotbar .scene-environ-minisheets .scene-environ-minisheets-container.expanded .portrait {
+  border-radius: var(--sleekUI-border-radius) 0 0 var(--sleekUI-border-radius);
+}
+
+#sleek-ui-sheet.above-hotbar .scene-environ-minisheets .scene-environ-minisheets-container .portrait {
+  border-radius: var(--sleekUI-border-radius);
 }
 
 /* //////////////////////////////
@@ -678,17 +1297,17 @@ TOGGLE BUTTON
   left: -40px;
   width: 32px;
   height: 32px;
-  background: rgba(26, 30, 43, 0.75);
-  border-radius: 8px;
-  border: 1px solid #4f5989;
-  color: #efe6d8;
+  background: var(--sleekUI-color-background-primary);
+  border-radius: var(--sleekUI-border-radius);
+  border: 1px solid var(--sleekUI-color-border);
+  color: var(--sleekUI-color-primary);
   outline: none;
   transition: none;
   opacity: 0.5;
 }
 
 .toggle-minisheet:hover {
-  box-shadow: 0px 0px 9px -1px #4f5989;
+  box-shadow: var(--sleekUI-shadow-hover);
   opacity: 1;
 }
 

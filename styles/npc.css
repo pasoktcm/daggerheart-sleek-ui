@@ -1,0 +1,46 @@
+/* ==================== 
+PORTRAIT
+==================== */
+
+#sleek-ui-sheet .sidebar-content:is(.npc, .limited) .portrait {
+  min-height: 300px;
+  max-height: 300px;
+}
+
+/* ==================== 
+NAME
+==================== */
+
+/* At the bottom of the portrait, in the same place as on the limited view */
+#sleek-ui-sheet .sidebar-content.npc .actor-name {
+  position: relative; /* above the portrait, so the whole name can be clicked */
+  width: 100%;
+  margin: calc(var(--sleekUI-spacing-tiny) * -1) 0;
+  padding: var(--sleekUI-spacing-tiny);
+  transform: none;
+}
+
+/* ==================== 
+MAIN CONTENT
+==================== */
+
+/* There is no header, so this leaves room for the window buttons */
+#sleek-ui-sheet.npc [data-application-part="mainSheet"] {
+  padding-top: var(--sleekUI-spacing-xl);
+}
+
+#sleek-ui-sheet.npc .tab-content:not(.basic-tabs + .tab-content) .tab-pane {
+  padding-top: var(--sleekUI-spacing-xs);
+}
+
+/* ==================== 
+FEATURES
+==================== */
+
+#sleek-ui-sheet .npc .card-wrapper .card-header .card-icon {
+  width: 64px;
+}
+
+#sleek-ui-sheet .npc .card-wrapper .card-header .card-icon .dice-roll {
+  left: 24px;
+}

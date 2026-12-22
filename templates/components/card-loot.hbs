@@ -1,0 +1,54 @@
+{{!-- Loot, consumables and Hotpot ingredients --}}
+<div
+  class="card-wrapper card-loot{{#if compact}} compact{{#if @root.quickAccess}} quick-access{{/if}}{{/if}}"
+  draggable="true" data-item-id="{{item.id}}"
+  data-item-uuid="{{item.uuid}}"
+>
+
+  <div class="card-header" data-item-uuid="{{item.uuid}}" data-type="{{item.type}}"{{#if compact}} data-action="navigateToCard"{{/if}}>
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs"}}
+
+    <div class="card-content">
+
+      <div class="card-text">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-quantity.hbs"}}
+        <span class="card-text-name">{{item.name}}</span>
+      </div>
+
+      {{#if compact}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+      </div>
+
+      <div class="hover-area">
+        <div class="hover-resources">
+          {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+        </div>
+      </div>
+
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-remove.hbs"}}
+
+      {{else}}
+
+      <div class="card-resource">
+        {{> "modules/daggerheart-sleek-ui/templates/components/res-hope.hbs"}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs"}}
+      </div>
+
+      <div class="card-controls">
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs" hasMenu=@root.isCharacterSheet}}
+      </div>
+
+      {{/if}}
+
+    </div>
+
+  </div>
+
+  {{#unless compact}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/card-body.hbs"}}
+  {{/unless}}
+
+</div>

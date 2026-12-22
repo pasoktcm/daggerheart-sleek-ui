@@ -1,0 +1,43 @@
+<div class="card-body">
+  <span class="separator-line"></span>
+
+  <div class="card-description">
+    {{{enrichedDescription}}}
+    {{#each features as |feature|}}
+    <div class="feature-box">
+      <strong>{{feature.name}}</strong>
+      <p>{{{feature.description}}}</p>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="card-bottom">
+    <div class="card-tags">
+      {{#each tags as |tag|}}
+      <span class="tag {{tag.tagClass}}" data-item-uuid="{{tag.uuid}}">{{tag.label}}</span>
+      {{/each}}
+      {{#if narrow}}
+      {{#each statusTags as |tag|}}
+      <span class="tag {{tag.tagClass}}">{{tag.label}}</span>
+      {{/each}}
+      {{/if}}
+    </div>
+    <div class="card-actions">
+      {{#each item.system.actions as |action|}}
+      {{#if (and (eq ../item.type "feature") (eq action.type "beastform") @root.beastformActive)}}
+      <button class="card-button" data-action="cancelBeastform" data-item-uuid="{{../item.uuid}}">
+        {{localize "DAGGERHEART.ACTORS.Character.cancelBeastform"}}
+      </button>
+      {{else}}
+      <button
+        class="card-button{{#if (or ../inactive ../item.system.inVault)}} is-inactive{{/if}}"
+        {{#unless ../item.system.inVault}}data-action="useAction"{{/unless}}
+        data-item-uuid="{{../item.uuid}}"
+        data-action-id="{{action._id}}"
+        {{#if ../inactive}}disabled{{/if}}
+      >{{localize action.name}}</button>
+      {{/if}}
+      {{/each}}
+    </div>
+  </div>
+</div>

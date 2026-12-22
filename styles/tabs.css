@@ -209,7 +209,7 @@
   left: 0;
   right: 0;
   height: 80px;
-  background: linear-gradient(to bottom, #1a1e2b 40%, #1a1e2bbf 70%, transparent 100%);
+  background: linear-gradient(to bottom, var(--sleekUI-color-background-input) 40%, var(--sleekUI-color-background-primary) 70%, transparent 100%);
   mask-image: linear-gradient(to right, black 98%, transparent 100%);
   pointer-events: none;
   z-index: -1;
@@ -232,7 +232,7 @@
   align-items: center;
   padding: var(--sleekUI-spacing-xs);
   border-radius: var(--sleekUI-border-radius);
-  border: 1px solid #c8a15b;
+  border: 1px solid var(--sleekUI-color-currency);
   background: var(--sleekUI-gradient-currency);
   backdrop-filter: blur(2px);
 }
@@ -267,14 +267,16 @@
   align-items: center;
   flex-shrink: 0;
   min-width: 16px;
-  color: #c8a15b;
+  color: var(--sleekUI-color-currency);
   font-size: var(--sleekUI-font-size-sm);
 }
 
-#sleek-ui-sheet .currency-input {
-  width: 100%;
-  border-radius: var(--sleekUI-border-radius-s);
-  background: var(--sleekUI-color-background-primary);
+#sleek-ui-sheet .currency-container .icon.drag-handle {
+  cursor: grab;
+}
+
+#sleek-ui-sheet .currency-container .icon.drag-handle:hover {
+  filter: drop-shadow(0 0 2px var(--sleekUI-color-currency));
 }
 
 /* ==================== 

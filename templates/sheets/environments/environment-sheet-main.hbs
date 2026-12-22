@@ -1,6 +1,9 @@
 <div class="main-content environment">
 
   <div class="portrait environment">
+    {{#if isToken}}
+    <div class="tag tag-blue token-tag"><i class="fa-solid fa-circle-user"></i>{{localize "DOCUMENT.Token"}}</div>
+    {{/if}}
     <img
         src="{{document.img}}"
         alt="{{document.name}}"

@@ -1,28 +1,55 @@
 <div class="tabs adversary features-tab">
   {{! ATTACK }}
+  {{#if document.system.attack}}
   <div class="values-row attack">
-    <div class="values-container attack-bonus">
-      <h3>{{localize "DAGGERHEART.ACTIONS.TYPES.attack.name"}}</h3>
-      <span class="value-number">+{{document.system.attackBonus}}</span>
+    <div class="values-container attack-bonus" data-tooltip="DAGGERHEART.ACTIONS.TYPES.attack.name">
+      <span class="value-number">{{attackBonus}}</span>
     </div>
-    {{> "modules/daggerheart-sleek-ui/templates/components/card-actor-attack.hbs"}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-attack.hbs"}}
   </div>
+  {{/if}}
 
   {{! FEATURES }}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'adv-features')}}collapsed{{/if}}"
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'adv-features')}}collapsed{{/if}}"
     data-category-id="adv-features">
 
-    <div class="category-header" data-action="toggleCategory">
-      <h2>{{localize "DAGGERHEART.GENERAL.Tabs.features"}}</h2>
-      <span class="line"></span>
-      <i class="fa-solid fa-chevron-down"></i>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.Tabs.features"}}
     
     <div class="category-content features">
       {{#each adversaryFeatures as |featureData|}}
-        {{> "modules/daggerheart-sleek-ui/templates/components/card-npc-features.hbs"}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
+      {{/each}}
+      {{#if adversaryEvolutionFeatures.length}}
+      <div class="evolution-section" aria-hidden="true"></div>
+      {{#each adversaryEvolutionFeatures as |featureData|}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
+      {{/each}}
+      {{/if}}
+    </div>
+
+  </div>
+
+  {{! COLOSSUS }}
+  {{#if colossusParts.length}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'adv-colossus')}}collapsed{{/if}}"
+    data-category-id="adv-colossus">
+
+    {{#if canPlaceColossusParts}}
+    {{#> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.CONFIG.AdversaryType.colossus.label"}}
+    <a data-action="placeColossiParts" data-tooltip="DAGGERHEART.APPLICATIONS.HUD.tokenHUD.depositColossiParts">
+      <i class="fa-solid fa-arrow-turn-down icon-button"></i>
+    </a>
+    {{/"modules/daggerheart-sleek-ui/templates/components/category-header.hbs"}}
+    {{else}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.CONFIG.AdversaryType.colossus.label"}}
+    {{/if}}
+
+    <div class="category-content colossus">
+      {{#each colossusParts}}
+        {{> "modules/daggerheart-sleek-ui/templates/components/card-colossus-part.hbs"}}
       {{/each}}
     </div>
 
   </div>
+  {{/if}}
 </div>

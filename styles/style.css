@@ -7,6 +7,7 @@
    CSS VARIABLES (Sheet-specific)
    ==================== */
 #sleek-ui-sheet,
+.toggle-minisheet,
 .floating-tabs-nav,
 .dh-style,
 .chat-message,
@@ -48,6 +49,11 @@
   --sleekUI-color-secondary: #cbcfe2;
   --sleekUI-color-tertiary: #f3c267;
 
+  --sleekUI-color-danger: #b83636;
+  --sleekUI-color-currency: #c8a15b;
+  --sleekUI-color-fear: #a45dff;
+
+  --sleekUI-color-background-sheet: #1e1e2a99;
   --sleekUI-color-background-primary: rgba(26, 30, 43, 0.75);
   --sleekUI-color-background-secondary: rgba(20, 24, 34, 0.75);
   --sleekUI-color-background-input: #1a1e2b;
@@ -78,18 +84,96 @@
   --sleekUI-color-tag5-border: #7747e8;
   --sleekUI-color-tag5-background: rgba(119, 71, 232, 0.3);
 
+  /* Top edge of the filled pips */
+  --sleekUI-color-highlight-hitpoints: #ff988b;
+  --sleekUI-color-highlight-stress: #81a9ff;
+  --sleekUI-color-highlight-armor: #ffffff;
+  --sleekUI-color-highlight-hope: #ffdb9e;
+
   --sleekUI-color-scrollbar: rgba(79, 89, 137, 0.8);
+
+  /* Shadows */
+  --sleekUI-shadow-hover: 0px 0px 9px -1px var(--sleekUI-color-border);
 
   /* Gradients */
   --sleekUI-gradient-mask-portrait: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 30%);
   --sleekUI-gradient-mask-icon: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 50%);
+  /* Eased: starts fading gently, so dark picture edges blend in */
+  --sleekUI-gradient-mask-icon-eased: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 8%, rgba(0, 0, 0, 0.25) 16%, rgba(0, 0, 0, 0.5) 24%, rgba(0, 0, 0, 0.75) 32%, rgba(0, 0, 0, 0.92) 40%, rgba(0, 0, 0, 1) 48%);
+  --sleekUI-gradient-mask-card: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 70%);
+  --sleekUI-gradient-mask-card-eased: linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 15%, rgba(0, 0, 0, 0.25) 30%, rgba(0, 0, 0, 0.5) 45%, rgba(0, 0, 0, 0.75) 60%, rgba(0, 0, 0, 0.92) 75%, rgba(0, 0, 0, 1) 90%);
+  --sleekUI-gradient-mask-item: linear-gradient(-90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.3) 100%);
+  --sleekUI-gradient-mask-chat: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 80%);
   --sleekUI-gradient-card: linear-gradient(90deg, rgba(104, 79, 89, 0.12) 0%, rgba(79, 89, 137, 0.3) 100%);
   --sleekUI-gradient-currency: linear-gradient(90deg, rgb(232, 138, 71, 0.12) 0%, rgb(243, 194, 103, 0.3) 100%);
   --sleekUI-gradient-trait: linear-gradient(0deg, rgba(104, 79, 89, 0.12) 0%, rgba(79, 89, 137, 0.3) 100%);
   --sleekUI-gradient-spellcast-trait: linear-gradient(0deg, rgba(104, 79, 89, 0.12) 0%, rgba(104, 176, 181, 0.3) 100%);
+  --sleekUI-gradient-spellcast-trait-side: linear-gradient(90deg, rgba(104, 79, 89, 0.12) 0%, rgba(104, 176, 181, 0.3) 100%);
+  --sleekUI-gradient-selected: linear-gradient(90deg, rgba(79, 89, 137, 0.5) 0%, rgba(79, 89, 137, 0.8) 100%);
+  --sleekUI-gradient-hitpoints: linear-gradient(180deg, #c42a44 0%, #e84747 100%);
+  --sleekUI-gradient-stress: linear-gradient(180deg, #5a3be6 0%, #6177e3 100%);
+  --sleekUI-gradient-armor: linear-gradient(180deg, #77868c 0%, #c8d0d3 100%);
+  --sleekUI-gradient-hope: linear-gradient(135deg, rgba(228, 149, 80, 1) 0%, rgba(243, 194, 103, 1) 100%);
+  --sleekUI-gradient-fear: linear-gradient(151.21deg, #6b5fed 7.21%, #50248b 92.79%);
   --sleekUI-gradient-line-left: linear-gradient(90deg, rgba(79, 89, 137, 0) 0%, rgba(79, 89, 137, 1) 100%);
   --sleekUI-gradient-line-right: linear-gradient(260deg, rgba(79, 89, 137, 0) 0%, rgba(79, 89, 137, 1) 100%);
   --sleekUI-gradient-line-middle: linear-gradient(260deg, rgba(79, 89, 137, 0) 0%, rgba(79, 89, 137, 1) 50%, rgba(79, 89, 137, 0) 100%);
+}
+
+/* ==================== 
+   ROLL COLORS (chat cards, Tag Team Roll and Group Roll)
+   ==================== */
+
+.chat-message,
+:is(.tag-team-dialog, .group-roll-dialog) {
+  --sleekUI-color-roll-tint: transparent;
+  --sleekUI-color-roll: var(--sleekUI-color-secondary);
+  --sleekUI-color-roll-transparent: rgba(143, 156, 217, 0.2);
+  --sleekUI-color-roll-border: var(--sleekUI-color-background-resourceHover);
+  --sleekUI-color-roll-background: var(--sleekUI-color-background-dark);
+  --sleekUI-color-roll-background-dark: #0d0f18;
+}
+
+.chat-message.hope,
+:is(.tag-team-dialog, .group-roll-dialog) .hope,
+.tag-team-dialog:has(.team-member-container:nth-child(1) .hope):has(.select-roll-button:nth-child(1) .fa-circle-check) .results-container,
+.tag-team-dialog:has(.team-member-container:nth-child(2) .hope):has(.select-roll-button:nth-child(2) .fa-circle-check) .results-container {
+  --sleekUI-color-roll-tint: var(--golden-bg);
+  --sleekUI-color-roll: var(--sleekUI-color-tertiary);
+  --sleekUI-color-roll-transparent: rgba(243, 194, 103, 0.2);
+  --sleekUI-color-roll-border: rgba(243, 194, 103, 0.3);
+  --sleekUI-color-roll-background: linear-gradient(45deg, #412402, #331504);
+  --sleekUI-color-roll-background-dark: rgb(37 13 1 / 30%);
+}
+
+.chat-message.fear,
+:is(.tag-team-dialog, .group-roll-dialog) .fear,
+.tag-team-dialog:has(.team-member-container:nth-child(1) .fear):has(.select-roll-button:nth-child(1) .fa-circle-check) .results-container,
+.tag-team-dialog:has(.team-member-container:nth-child(2) .fear):has(.select-roll-button:nth-child(2) .fa-circle-check) .results-container {
+  --sleekUI-color-roll-tint: var(--chat-blue-bg);
+  --sleekUI-color-roll: #8f87ee;
+  --sleekUI-color-roll-transparent: rgba(143, 135, 238, 0.2);
+  --sleekUI-color-roll-border: rgba(155, 139, 201, 0.3);
+  --sleekUI-color-roll-background: linear-gradient(45deg, #5c207b, #030116);
+  --sleekUI-color-roll-background-dark: rgba(8, 0, 18, 0.3);
+}
+
+.chat-message.critical,
+:is(.tag-team-dialog, .group-roll-dialog) .critical,
+.tag-team-dialog:has(.team-member-container:nth-child(1) .critical):has(.select-roll-button:nth-child(1) .fa-circle-check) .results-container,
+.tag-team-dialog:has(.team-member-container:nth-child(2) .critical):has(.select-roll-button:nth-child(2) .fa-circle-check) .results-container {
+  --sleekUI-color-roll-tint: var(--chat-purple-bg);
+  --sleekUI-color-roll: #f9b58c;
+  --sleekUI-color-roll-transparent: rgb(249 130 130 / 20%);
+  --sleekUI-color-roll-border: rgb(205 132 94 / 30%);
+  --sleekUI-color-roll-background: linear-gradient(45deg, #7b2500, #2d0000);
+  --sleekUI-color-roll-background-dark: rgb(33 0 0 / 30%);
+  /* Particles: just lit, burning and burning out (also the heat glow) */
+  --sleekUI-color-ember-hot: #ffe29a;
+  --sleekUI-color-ember-warm: #ff9a3d;
+  --sleekUI-color-ember-cool: #ff5426;
+  --sleekUI-opacity-ember: 0.15;
+  --sleekUI-opacity-ember-burst: 0.3;
 }
 
 /* ==================== 
@@ -100,11 +184,15 @@
   width: fit-content;
   min-width: 860px;
   border: none !important;
-  background: #1e1e2a99;
+  background: var(--sleekUI-color-background-sheet);
   backdrop-filter: blur(8px) !important;
 }
 
 #sleek-ui-sheet.daggerheart.sheet.actor.adversary.sleek-ui {
+  min-width: 750px;
+}
+
+#sleek-ui-sheet.daggerheart.sheet.actor.npc.sleek-ui {
   min-width: 750px;
 }
 
@@ -121,6 +209,11 @@
   min-width: 540px;
 }
 
+#sleek-ui-sheet.daggerheart.sheet.actor.sleek-ui.limited {
+  min-width: var(--sleekUI-sidebar-width);
+  max-width: var(--sleekUI-sidebar-width);
+}
+
 #sleek-ui-sheet.minimized {
   min-width: 0 !important;
 }
@@ -135,14 +228,6 @@
   font-weight: var(--sleekUI-font-weight-regular);
   font-size: var(--sleekUI-font-size-md);
   padding: 0 !important;
-}
-
-#sleek-ui-sheet .sheet-container {
-  display: flex;
-  flex-direction: row;
-  height: 100%;
-  width: 100%;
-  gap: 0;
 }
 
 /* ==================== 
@@ -471,4 +556,10 @@
   color: var(--sleekUI-color-tag5-text);
   border: 1px solid var(--sleekUI-color-tag5-border);
   background: var(--sleekUI-color-tag5-background);
+}
+
+#sleek-ui-sheet .tag-plain {
+  color: var(--sleekUI-color-secondary);
+  border: 1px solid var(--sleekUI-color-border);
+  background: none;
 }

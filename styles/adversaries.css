@@ -19,7 +19,7 @@ SIDEBAR
   color: var(--sleekUI-color-primary);
 }
 
-#sleek-ui-sheet .adversary-info {
+#sleek-ui-sheet .actor-info {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -37,10 +37,14 @@ SIDEBAR
   scrollbar-width: none;
 }
 
-#sleek-ui-sheet .motivesAndTactics {
+#sleek-ui-sheet .info-block {
   display: flex;
   flex-direction: column;
   margin: var(--sleekUI-spacing-sm) 0;
+}
+
+#sleek-ui-sheet .info-block + .info-block {
+  margin-top: 0;
 }
 
 #sleek-ui-sheet .info-header {
@@ -98,7 +102,7 @@ HEADER
 }
 
 #sleek-ui-sheet .reaction:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 /* ==================== 
@@ -113,26 +117,26 @@ FEATURES
 }
 
 #sleek-ui-sheet .values-row.attack .attack-bonus {
-  padding: 0 var(--sleekUI-spacing-lg);
+  padding: 0 var(--sleekUI-spacing-md);
 }
 
-#sleek-ui-sheet .actor-attack .card-container.header .card-header,
-#sleek-ui-sheet .actor-attack .card-container.header .card-text,
-#sleek-ui-sheet .actor-attack .card-container.header .card-resource {
+#sleek-ui-sheet .card-wrapper.card-attack .card-header .card-content,
+#sleek-ui-sheet .card-wrapper.card-attack .card-header .card-text,
+#sleek-ui-sheet .card-wrapper.card-attack .card-header .card-resource {
   cursor: default;
 }
 
-#sleek-ui-sheet .actor-attack .card-container.header .card-resource .actor-attack-roll {
+#sleek-ui-sheet .card-wrapper.card-attack .card-header .card-resource .actor-attack-roll {
   cursor: pointer;
   font-family: var(--sleekUI-font-primary);
   font-size: var(--sleekUI-font-size-md);
 }
 
-#sleek-ui-sheet .adversary .card-container.header .card-icon {
+#sleek-ui-sheet .adversary .card-wrapper .card-header .card-icon {
   width: 64px;
 }
 
-#sleek-ui-sheet .adversary .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .adversary .card-wrapper .card-header .card-icon .dice-roll {
   left: 24px;
 }
 
@@ -143,11 +147,57 @@ FEATURES
 
 #sleek-ui-sheet .resource.fear-resource .fear-icon-full i {
   margin: 0;
-  color: #a45dff;
+  color: var(--sleekUI-color-fear);
   filter: drop-shadow(0 0 4px #0000ff);
 }
 
 #sleek-ui-sheet .resource.fear-resource .fear-icon-empty i {
   margin: 0;
   opacity: 0.2;
+}
+
+#sleek-ui-sheet .adversary .category-content .evolution-section,
+#sleek-ui-sheet .minisheet.adversary .features-container .evolution-section {
+  width: 100%;
+  height: 1px;
+  margin: var(--sleekUI-spacing-tiny) 0;
+  background: var(--sleekUI-gradient-line-middle);
+}
+
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive {
+  opacity: 0.4;
+}
+
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive .card-button,
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive .uses-resource,
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive .simple-resource,
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive .die-resource,
+#sleek-ui-sheet .card-wrapper.card-feature.is-inactive .dice-resource {
+  pointer-events: none;
+}
+
+/* ==================== 
+COLOSSUS
+==================== */
+
+#sleek-ui-sheet .colossus-part .card-content {
+  padding-right: var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .colossus-part .colossus-status {
+  display: flex;
+  align-items: center;
+  gap: var(--sleekUI-spacing-xs);
+  color: var(--sleekUI-color-secondary);
+}
+
+#sleek-ui-sheet .colossus-part.is-inactive .card-icon,
+#sleek-ui-sheet .colossus-part.is-inactive .card-text {
+  opacity: 0.5;
+}
+
+#sleek-ui-sheet .card-wrapper.colossus-part .card-header:not([data-action]),
+#sleek-ui-sheet .card-wrapper.colossus-part .card-header:not([data-action]) .card-icon,
+#sleek-ui-sheet .card-wrapper.colossus-part .card-header:not([data-action]) .card-text {
+  cursor: default;
 }

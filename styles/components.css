@@ -12,15 +12,15 @@
   overflow: hidden;
 }
 
-#sleek-ui-sheet .card-wrapper:has(.card-container.header:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+#sleek-ui-sheet .card-wrapper:has(.card-header:hover) {
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
 /* ==================== 
    CARD HEADER
    ==================== */
 
-#sleek-ui-sheet .card-container.header {
+#sleek-ui-sheet .card-wrapper .card-header {
   display: flex;
   flex-direction: row;
   max-height: 48px;
@@ -31,13 +31,13 @@
    CARD DESCRIPTION
    ==================== */
 
-#sleek-ui-sheet .card-wrapper .card-container.description {
+#sleek-ui-sheet .card-wrapper .card-body {
   display: none;
   flex-direction: column;
   gap: var(--sleekUI-spacing-sm);
 }
 
-#sleek-ui-sheet .card-container.description .separator-line {
+#sleek-ui-sheet .card-wrapper .card-body .separator-line {
   width: 100%;
   height: 1px;
   background: var(--sleekUI-gradient-line-right);
@@ -47,20 +47,20 @@
    ICON
    ==================== */
 
-#sleek-ui-sheet .card-container.header .card-icon {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon {
   width: 82px;
   height: 48px;
-  mask-image: var(--sleekUI-gradient-mask-icon);
+  mask-image: var(--sleekUI-gradient-mask-icon-eased);
   position: relative;
   flex-shrink: 0;
   cursor: default;
 }
 
-#sleek-ui-sheet .card-container.header .card-icon[data-action] {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon[data-action] {
   cursor: pointer;
 }
 
-#sleek-ui-sheet .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon .dice-roll {
   position: absolute;
   width: auto;
   height: 32px;
@@ -71,21 +71,21 @@
   cursor: default;
 }
 
-#sleek-ui-sheet .card-container.header .card-icon[data-action] .dice-roll {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon[data-action] .dice-roll {
   cursor: pointer;
 }
 
-#sleek-ui-sheet .card-container.header .card-icon .icon {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon .icon {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-#sleek-ui-sheet .card-container.header .card-icon[data-action]:hover .icon {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon[data-action]:hover .icon {
   filter: brightness(0.2);
 }
 
-#sleek-ui-sheet .card-container.header .card-icon[data-action]:hover .dice-roll {
+#sleek-ui-sheet .card-wrapper .card-header .card-icon[data-action]:hover .dice-roll {
   opacity: 1;
   transform: translateX(-12px);
 }
@@ -94,13 +94,12 @@
    CARD HEADER CONTENT
    ==================== */
 
-#sleek-ui-sheet .card-container.header .card-header {
+#sleek-ui-sheet .card-wrapper .card-header .card-content {
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  /* height: 100%; */
   margin-left: -8px;
   padding: var(--sleekUI-spacing-xs);
   padding-left: 0;
@@ -111,7 +110,7 @@
    CARD NAME + DETAILS
    ==================== */
 
-#sleek-ui-sheet .card-header .card-text {
+#sleek-ui-sheet .card-content .card-text {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -129,7 +128,7 @@
    CARD CONTROLS
    ==================== */
 
-#sleek-ui-sheet .card-header .card-controls {
+#sleek-ui-sheet .card-content .card-controls {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -155,7 +154,11 @@
   color: var(--sleekUI-color-primary);
 }
 
-#sleek-ui-sheet .unequipped i {
+#sleek-ui-sheet .card-controls .effect-suppressed {
+  color: var(--sleekUI-color-secondary);
+}
+
+#sleek-ui-sheet .card-controls .card-toggle:not(.is-active) i {
   opacity: 0.25;
 }
 
@@ -165,8 +168,8 @@
 }
 
 #sleek-ui-sheet .card-controls .delete-item:hover {
-  color: #b83636;
-  filter: drop-shadow(0 0 2px #b83636);
+  color: var(--sleekUI-color-danger);
+  filter: drop-shadow(0 0 2px var(--sleekUI-color-danger));
   text-shadow: none;
 }
 
@@ -204,7 +207,7 @@
 }
 
 #sleek-ui-sheet .card-description button:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -296,15 +299,15 @@
 }
 
 #sleek-ui-sheet .card-bottom .card-button:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
-#sleek-ui-sheet .card-bottom .card-button.inactive {
+#sleek-ui-sheet .card-bottom .card-button.is-inactive {
   cursor: default;
 }
 
-#sleek-ui-sheet .card-bottom .card-button.inactive:hover {
+#sleek-ui-sheet .card-bottom .card-button.is-inactive:hover {
   box-shadow: none;
   background: var(--sleekUI-color-background-input);
 }
@@ -324,7 +327,7 @@
   cursor: pointer;
 }
 
-#sleek-ui-sheet .features .card-resource {
+#sleek-ui-sheet .card-feature .card-resource {
   width: auto;
 }
 
@@ -357,7 +360,7 @@
 }
 
 #sleek-ui-sheet .resource.simple-resource:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -370,7 +373,7 @@ RESOURCE - USES
 }
 
 #sleek-ui-sheet .resource.uses-resource:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -381,19 +384,16 @@ RESOURCE - DIE
 #sleek-ui-sheet .resource.die-resource {
   gap: 0;
   cursor: pointer;
+  width: 48px;
 }
 
 #sleek-ui-sheet .resource.die-resource:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
 #sleek-ui-sheet .resource.die-resource .die-value {
   padding-right: var(--sleekUI-spacing-xs);
-}
-
-#sleek-ui-sheet .resource.die-resource .die-value-empty {
-  display: none;
 }
 
 /* ==================== 
@@ -405,7 +405,7 @@ RESOURCE - DICE
 }
 
 #sleek-ui-sheet .resource.dice-resource:has(.dice-roll:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -452,7 +452,7 @@ RESOURCE - DICE
 }
 
 #sleek-ui-sheet .resource.dice-resource .dice-mark i {
-  color: #e84747;
+  color: var(--sleekUI-color-tag4-border);
   font-size: 16px;
 }
 
@@ -485,7 +485,7 @@ RESOURCE - RECALL
 }
 
 #sleek-ui-sheet .resource.recall-resource:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -493,11 +493,11 @@ RESOURCE - RECALL
 RESOURCE - QUANTITY
 ==================== */
 
-#sleek-ui-sheet .item .card-container.header .card-header {
+#sleek-ui-sheet .card-wrapper.card-loot .card-header .card-content {
   margin-left: -16px;
 }
 
-#sleek-ui-sheet .item .card-text {
+#sleek-ui-sheet .card-loot .card-text {
   flex-direction: row;
   justify-content: start;
   align-items: center;
@@ -534,6 +534,7 @@ ITEM ROLL DAMAGE
   border-radius: var(--sleekUI-border-radius-s);
   color: var(--sleekUI-color-primary);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 #sleek-ui-sheet .roll-damage i,
@@ -543,7 +544,7 @@ ITEM ROLL DAMAGE
 
 #sleek-ui-sheet .roll-damage:hover,
 #sleek-ui-sheet .equip-btn:hover {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+  box-shadow: var(--sleekUI-shadow-hover);
   background: var(--sleekUI-color-border);
 }
 
@@ -551,16 +552,16 @@ ITEM ROLL DAMAGE
 ITEM ARMOR SLOTS
 ==================== */
 
-#sleek-ui-sheet .armor .resource-bar {
+#sleek-ui-sheet .card-armor .resource-bar {
   width: 75px;
   gap: 1px;
 }
 
-#sleek-ui-sheet .armor .resource-pip {
+#sleek-ui-sheet .card-armor .resource-pip {
   width: 100px;
 }
 
-#sleek-ui-sheet .armor .resource-pip.empty:hover {
+#sleek-ui-sheet .card-armor .resource-pip.empty:hover {
   background: none;
 }
 
@@ -568,19 +569,19 @@ ITEM ARMOR SLOTS
 ITEM EQUIPPED
 ==================== */
 
-#sleek-ui-sheet .card-wrapper.card-equipped {
+#sleek-ui-sheet .card-wrapper:is(.is-equipped, .is-current) {
   border: 1px solid var(--sleekUI-color-border-equipped);
 }
 
-#sleek-ui-sheet .card-wrapper.card-equipped:has(.card-container.header:hover) {
+#sleek-ui-sheet .card-wrapper:is(.is-equipped, .is-current):has(.card-header:hover) {
   box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border-equipped);
 }
 
-#sleek-ui-sheet .card-wrapper.domains.card-equipped:has(.card-container.header:hover) {
-  box-shadow: 0px 0px 9px -1px var(--sleekUI-color-border);
+#sleek-ui-sheet .card-wrapper.card-domain.is-equipped:has(.card-header:hover) {
+  box-shadow: var(--sleekUI-shadow-hover);
 }
 
-#sleek-ui-sheet .card-controls i.equipped {
+#sleek-ui-sheet .card-controls .is-active i {
   color: var(--sleekUI-color-tertiary);
 }
 
@@ -599,11 +600,11 @@ COMPACT CARDS
   border-radius: var(--sleekUI-border-radius) 0 0 var(--sleekUI-border-radius);
 }
 
-#sleek-ui-sheet .compact .card-container.header .card-icon .dice-roll {
+#sleek-ui-sheet .card-wrapper.compact .card-header .card-icon .dice-roll {
   left: 22px;
 }
 
-#sleek-ui-sheet .compact .card-header .card-text {
+#sleek-ui-sheet .compact .card-content .card-text {
   text-align: left;
   flex: 1;
   display: flex;
@@ -680,7 +681,7 @@ QUICK ACCESS
   height: 12px;
   font-size: var(--sleekUI-font-size-tiny);
   color: var(--sleekUI-color-primary);
-  background: #b83636;
+  background: var(--sleekUI-color-danger);
   border-radius: 50%;
   cursor: pointer;
   position: absolute;
@@ -751,9 +752,9 @@ QUICK ACCESS
   color: var(--sleekUI-color-primary);
 }
 
-#sleek-ui-sheet .compact.weapon.quick-access::after,
-#sleek-ui-sheet .compact.armor.quick-access::after,
-#sleek-ui-sheet .compact.domains.quick-access::after {
+#sleek-ui-sheet .compact.card-weapon.quick-access::after,
+#sleek-ui-sheet .compact.card-armor.quick-access::after,
+#sleek-ui-sheet .compact.card-domain.quick-access::after {
   content: "";
   position: absolute;
   top: 0;
@@ -767,15 +768,15 @@ QUICK ACCESS
   pointer-events: none;
 }
 
-#sleek-ui-sheet .compact.weapon.quick-access.card-equipped::after,
-#sleek-ui-sheet .compact.weapon.quick-access.card-unarmed::after,
-#sleek-ui-sheet .compact.armor.quick-access.card-equipped::after,
-#sleek-ui-sheet .compact.domains.quick-access.card-equipped::after {
+#sleek-ui-sheet .compact.card-weapon.quick-access.is-equipped::after,
+#sleek-ui-sheet .compact.card-weapon.quick-access.card-unarmed::after,
+#sleek-ui-sheet .compact.card-armor.quick-access.is-equipped::after,
+#sleek-ui-sheet .compact.card-domain.quick-access.is-equipped::after {
   display: none;
 }
 
-#sleek-ui-sheet .compact.domains.card-equipped,
-#sleek-ui-sheet .compact.weapon:not(.quick-access),
-#sleek-ui-sheet .compact.armor:not(.quick-access) {
+#sleek-ui-sheet .compact.card-domain.is-equipped,
+#sleek-ui-sheet .compact.card-weapon:not(.quick-access),
+#sleek-ui-sheet .compact.card-armor:not(.quick-access) {
   border: 1px solid var(--sleekUI-color-border);
 }

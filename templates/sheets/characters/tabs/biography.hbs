@@ -1,15 +1,9 @@
 <div class="tabs biography-tab">
 
   {{!-- BACKGROUND --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'background')}}collapsed{{/if}}" data-category-id="background">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'background')}}collapsed{{/if}}" data-category-id="background">
 
-    <div class="category-header" data-action="toggleCategory">
-      <h2>{{localize
-              "DAGGERHEART.ACTORS.Character.story.backgroundTitle"
-            }}</h2>      
-      <span class="line"></span>
-      <i class="fa-solid fa-chevron-down"></i>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.ACTORS.Character.story.backgroundTitle"}}
 
     <div class="category-content textbox">
       {{formInput
@@ -24,15 +18,9 @@
 
 
   {{!-- CONNECTIONS --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'connections')}}collapsed{{/if}}" data-category-id="connections">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'connections')}}collapsed{{/if}}" data-category-id="connections">
 
-    <div class="category-header" data-action="toggleCategory">
-      <h2>{{localize
-              "DAGGERHEART.ACTORS.Character.story.connectionsTitle"
-            }}</h2>      
-      <span class="line"></span>
-      <i class="fa-solid fa-chevron-down"></i>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.ACTORS.Character.story.connectionsTitle"}}
 
     <div class="category-content textbox">
       {{formInput
@@ -46,15 +34,9 @@
   </div>
 
   {{!-- DEFAULT CHARACTERISTICS --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'characteristics')}}collapsed{{/if}}" data-category-id="characteristics">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'characteristics')}}collapsed{{/if}}" data-category-id="characteristics">
 
-    <div class="category-header" data-action="toggleCategory">
-      <h2>{{localize
-              "DAGGERHEART.ACTORS.Character.story.characteristics"
-            }}</h2>      
-      <span class="line"></span>
-      <i class="fa-solid fa-chevron-down"></i>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.ACTORS.Character.story.characteristics"}}
 
     <div class="category-content characteristics">
       
@@ -78,13 +60,9 @@
   </div> 
 
   {{!-- DESCRIPTIONS --}}
-  <div class="category-wrapper {{#if (contains @root.collapsedCategories 'descriptions')}}collapsed{{/if}}" data-category-id="descriptions">
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'descriptions')}}collapsed{{/if}}" data-category-id="descriptions">
 
-    <div class="category-header" data-action="toggleCategory">
-      <h2>{{localize "daggerheart-sleek-ui.biography.descriptions"}}</h2>      
-      <span class="line"></span>
-      <i class="fa-solid fa-chevron-down"></i>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="daggerheart-sleek-ui.biography.descriptions"}}
 
     <div class="category-content descriptions">
 

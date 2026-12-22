@@ -1,7 +1,7 @@
-<div class="card-wrapper partner">
+<div class="card-wrapper card-partner">
 
   <div
-    class="card-container header partner"
+    class="card-header"
     data-item-uuid="{{item.uuid}}"
     data-action="{{#if document.system.partner}}editDoc{{else}}openSettings{{/if}}"
   >
@@ -13,7 +13,7 @@
       </div>
     {{/if}}
 
-    <div class="card-header">
+    <div class="card-content">
       {{! PARTNER NAME }}
       <div class="card-text">
         {{#if document.system.partner}}

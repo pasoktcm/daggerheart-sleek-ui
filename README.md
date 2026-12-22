@@ -15,9 +15,9 @@ Alternative actor sheets with UI/UX improvements for Foundryborne's Daggerheart 
 - Character description questions from DH's core rulebook sheets inside the Biography tab.
 - Optional setting that changes the default sidebar's Equipment and Loadout sections with a universal Quick Access section where you can drag anything, create dividers and organize it however you want.
 
-- Adversary, Environment, Companion and Party Sheets with similar style, layout and usability.
+- Adversary, Environment, NPC, Companion and Party Sheets with similar style, layout and usability.
 
-- Mini Sheets for Characters, Adversaries, Parties and Companions at the bottom of the screen when their token is selected, with easily reachable resources, actions and features
+- Mini Sheets for Characters, Adversaries, Companions, Environments and Parties at the bottom of the screen when their token is selected, with easily reachable resources, actions and features
 
 - Changes to Foundryborne's default styling and chat cards
 

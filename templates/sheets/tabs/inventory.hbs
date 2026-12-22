@@ -1,0 +1,76 @@
+{{!-- Inventory of characters and the party --}}
+<div class="tabs inventory-tab">
+
+  {{!-- WEAPONS --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'weapons')}}collapsed{{/if}}"
+    data-category-id="weapons">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.weapons" create="weapon"}}
+
+    <div class="category-content">
+      {{#each weapons as |weaponData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-weapon.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+
+  {{!-- ARMORS --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'armors')}}collapsed{{/if}}"
+    data-category-id="armors">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.armor" create="armor"}}
+
+    <div class="category-content">
+      {{#each armors as |armorData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-armor.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+
+  {{!-- CONSUMABLES --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'consumables')}}collapsed{{/if}}"
+    data-category-id="consumables">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.UI.ItemBrowser.folders.consumables" create="consumable"}}
+
+    <div class="category-content">
+      {{#each consumables as |consumableData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+
+  {{!-- LOOT --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'loot')}}collapsed{{/if}}"
+    data-category-id="loot">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="TYPES.Item.loot" create="loot"}}
+
+    <div class="category-content">
+      {{#each loots as |lootData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+
+  {{!-- INGREDIENTS (Hotpot) --}}
+  {{#if hotpotActive}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'ingredients')}}collapsed{{/if}}"
+    data-category-id="ingredients">
+
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="TYPES.Item.hotpot-daggerheart.ingredient" create="hotpot-daggerheart.ingredient"}}
+
+    <div class="category-content">
+      {{#each ingredients as |ingredientData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs"}}
+      {{/each}}
+    </div>
+
+  </div>
+  {{/if}}
+
+</div>

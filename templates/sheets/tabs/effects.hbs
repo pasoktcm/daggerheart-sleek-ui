@@ -1,0 +1,31 @@
+{{!-- Effects of characters, companions and adversaries. narrow and iconAction are passed on to the cards. --}}
+<div class="tabs effects-tab">
+
+{{!-- ACTIVE EFFECTS --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'activeEffects')}}collapsed{{/if}}" data-category-id="activeEffects">
+
+  {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.activeEffects" create="base"}}
+
+  <div class="category-content">
+    {{#each activeEffects as |effectData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-effect.hbs" narrow=../narrow iconAction=../iconAction}}
+    {{/each}}
+  </div>
+
+  </div>  
+
+  {{!-- INACTIVE EFFECTS --}}
+  <div class="category-wrapper {{#if (includes @root.collapsedCategories 'inactiveEffects')}}collapsed{{/if}}" data-category-id="inactiveEffects">
+
+  {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.inactiveEffects" create="base"}}
+
+  <div class="category-content">
+    {{#each inactiveEffects as |effectData|}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-effect.hbs" narrow=../narrow iconAction=../iconAction}}
+    {{/each}}
+  </div>
+
+  </div> 
+
+</div>
+

@@ -1,17 +1,15 @@
+{{!-- Notes of adversaries, environments, NPCs and the party --}}
 <div class="tabs notes-tab">
 
   <div class="category-wrapper">
 
-    <div class="category-header" style="cursor: default;">
-      <h2>{{localize "DAGGERHEART.GENERAL.Tabs.notes"}}</h2>
-      <span class="line"></span>
-    </div>
+    {{> "modules/daggerheart-sleek-ui/templates/components/category-header.hbs" title="DAGGERHEART.GENERAL.Tabs.notes" fixed=true}}
 
     <div class="notes-content">
       {{formInput notes.field value=notes.value enriched=notes.enriched toggled=true}}
     </div>
 
-    {{#if (and showAttribution document.system.attribution.artist)}}
+    {{#if document.system.attribution.artist}}
       <label class="artist-attribution">{{localize "DAGGERHEART.GENERAL.artistAttribution" artist=document.system.attribution.artist}}</label>
     {{/if}}
 

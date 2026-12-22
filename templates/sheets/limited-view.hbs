@@ -1,0 +1,56 @@
+<div class="sidebar-content limited">
+
+  <div class="portrait">
+    {{#if isToken}}
+    <div class="tag tag-blue token-tag"><i class="fa-solid fa-circle-user"></i>{{localize "DOCUMENT.Token"}}</div>
+    {{/if}}
+    <img
+      src="{{document.img}}"
+      alt="{{document.name}}"
+      data-action="editImage"
+      data-edit="img"
+    />
+  </div>
+
+  <div class="actor-info divider">
+    <h1 class="small">{{document.name}}</h1>
+
+    {{#if limited.tags.length}}
+    <div class="character-tags">
+      {{#each limited.tags as |tag|}}
+      <span class="tag {{tag.tagClass}}">{{tag.label}}</span>
+      {{/each}}
+    </div>
+    {{/if}}
+
+    {{#if (or limited.description limited.domains.length limited.details.length limited.partner)}}
+      <div class="divider-line"> </div>
+    {{/if}}
+
+    {{#if limited.description}}
+      <i>{{{limited.description}}}</i>
+    {{/if}}
+
+    {{#if limited.domains.length}}
+      <b>{{localize "DAGGERHEART.GENERAL.Domain.plural"}}:</b>
+      <div class="domains-container">
+        {{#each limited.domains as |domain|}}
+        <div class="domain"><img src="{{domain.src}}" alt="" /></div>
+        <span>{{domain.label}}</span>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#each limited.details as |detail|}}
+      <div class="info-block">
+        <b>{{localize detail.label}}:</b>
+        <span>{{detail.value}}</span>
+      </div>
+    {{/each}}
+
+    {{#if limited.partner}}
+      {{> "modules/daggerheart-sleek-ui/templates/components/card-partner.hbs" item=limited.partner}}
+    {{/if}}
+  </div>
+
+</div>

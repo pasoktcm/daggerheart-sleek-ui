@@ -4,9 +4,9 @@
   data-die-faces="{{item.system.resource.dieFaces}}"
 >
 
-  <span class="{{#if item.system.resource.value}}die-value{{else}}die-value-0{{/if}}">
-    {{#if item.system.resource.value}}{{item.system.resource.value}}{{/if}}
-  </span>
+  {{#if item.system.resource.value}}
+  <span class="die-value">{{item.system.resource.value}}</span>
+  {{/if}}
 
   <img
     src="{{concat

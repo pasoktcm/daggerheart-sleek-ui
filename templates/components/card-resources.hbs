@@ -1,0 +1,22 @@
+{{#if item.system.inVault}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/res-recall.hbs"}}
+{{else}}
+
+  {{#if (eq item.system.resource.type 'die')}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/res-die.hbs"}}
+  {{/if}}
+
+  {{#if (eq item.system.resource.type 'diceValue')}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/res-dice.hbs"}}
+  {{/if}}
+
+  {{!-- Weapons with reload have a button for it on the character sheet --}}
+  {{#if (and (eq item.system.resource.type 'simple') (not (and @root.isCharacterSheet item.system.hasReload)))}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/res-simple.hbs"}}
+  {{/if}}
+
+  {{#if usesData}}
+  {{> "modules/daggerheart-sleek-ui/templates/components/res-uses.hbs"}}
+  {{/if}}
+
+{{/if}}
