@@ -144,6 +144,12 @@
     <div class="favorites-window-container">
         <div class="favorites-window">
             <div class="features-container">
+                {{#each pools}}
+                {{> "modules/daggerheart-sleek-ui/templates/components/card-pool.hbs"}}
+                {{/each}}
+                {{#if pools.length}}
+                <div class="evolution-section" aria-hidden="true"></div>
+                {{/if}}
                 {{#each adversaryFeatures as |featureData|}}
                 {{> "modules/daggerheart-sleek-ui/templates/components/card-feature.hbs"}}
                 {{/each}}

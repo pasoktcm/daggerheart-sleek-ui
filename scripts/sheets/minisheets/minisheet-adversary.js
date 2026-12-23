@@ -12,6 +12,8 @@ class AdversaryMinisheet extends BaseMinisheet {
   actions = {
     ...this.actions,
     reactionRoll: runSheetAction,
+    increasePoolValue: runSheetAction,
+    decreasePoolValue: runSheetAction,
   };
 
   _onUpdateActor(actor) {
@@ -25,15 +27,25 @@ class AdversaryMinisheet extends BaseMinisheet {
     }
   }
 
+  _attachMinisheetListeners(root, actor) {
+    super._attachMinisheetListeners(root, actor);
+
+    // On the full sheet, the form saves the value
+    root.querySelectorAll(".card-pool input").forEach((input) => {
+      input.addEventListener("change", () => actor.update({ [input.name]: Number(input.value) }));
+    });
+  }
+
   async _prepareContext(actor) {
-    // The full sheet already prepares the feature cards
-    const { adversaryFeatures = [], adversaryEvolutionFeatures = [] } = await actor.sheet._prepareContext({});
+    // The full sheet already prepares the pool and feature cards
+    const { pools = [], adversaryFeatures = [], adversaryEvolutionFeatures = [] } = await actor.sheet._prepareContext({});
 
     return {
       ...(await super._prepareContext(actor)),
       isNPC: true,
       isMinisheet: true,
       currentFear: game.settings.get(CONFIG.DH.id, CONFIG.DH.SETTINGS.gameSettings.Resources.Fear),
+      pools,
       adversaryFeatures,
       adversaryEvolutionFeatures,
       ...getActorAttackContext(actor.system.attack),

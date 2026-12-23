@@ -69,6 +69,7 @@ export async function preloadHandlebarsTemplates() {
     "modules/daggerheart-sleek-ui/templates/components/card-loot.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-effect.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-attack.hbs",
+    "modules/daggerheart-sleek-ui/templates/components/card-pool.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-icon.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-resources.hbs",
     "modules/daggerheart-sleek-ui/templates/components/card-controls.hbs",

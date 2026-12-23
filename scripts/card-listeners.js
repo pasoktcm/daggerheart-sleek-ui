@@ -56,12 +56,15 @@ export async function getCardItem(element) {
    ITEM RESOURCES
    ==================== */
 
+/** @param {1|-1} amount Uses to spend, or to give back */
 async function changeUses(element, amount) {
   const item = await getCardItem(element);
   const action = item?.system.actions?.get(element.dataset.actionId);
   if (!action?.uses) return;
-  const value = action.uses.value + amount;
-  await action.update({ "uses.value": amount < 0 ? Math.max(0, value) : Math.min(action.uses.max, value) });
+
+  const { value } = action.uses;
+  const available = amount < 0 ? value : action.remainingUses;
+  if (available > 0) await action.update({ "uses.value": value + amount });
 }
 
 /** @param {(current: number) => number} getValue */

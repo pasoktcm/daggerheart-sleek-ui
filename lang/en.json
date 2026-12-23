@@ -98,6 +98,8 @@
 
     "colossus": {
       "notInScene": "This part doesn't have a token in the scene"
-    }
+    },
+
+    "pool": "Pool"
   }
 }

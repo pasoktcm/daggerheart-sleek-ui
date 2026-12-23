@@ -9,6 +9,11 @@
   </div>
   {{/if}}
 
+  {{! POOLS }}
+  {{#each pools}}
+    {{> "modules/daggerheart-sleek-ui/templates/components/card-pool.hbs"}}
+  {{/each}}
+
   {{! FEATURES }}
   <div class="category-wrapper {{#if (includes @root.collapsedCategories 'adv-features')}}collapsed{{/if}}"
     data-category-id="adv-features">

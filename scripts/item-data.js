@@ -21,21 +21,9 @@ function getActionCost(item, resource) {
   return highest;
 }
 
-/** Remaining uses of the first action that has a limit, or null. */
-function getUsesData(item) {
-  for (const action of item.system.actions ?? []) {
-    if (!action.uses?.max) continue;
-
-    const max = parseInt(action.uses.max);
-    return {
-      current: action.uses.value,
-      max,
-      remaining: max - action.uses.value,
-      recovery: action.uses.recovery,
-      actionId: action._id,
-    };
-  }
-  return null;
+/** The first action that has limited uses, or null. */
+function getUsesAction(item) {
+  return item.system.actions?.find((action) => action.uses?.max) ?? null;
 }
 
 /** The system's description, without GM notes and unrevealed secrets. */
@@ -56,7 +44,7 @@ export async function prepareItemCard(item, tags = []) {
     item,
     tags,
     hopeCost: getActionCost(item, "hope"),
-    usesData: getUsesData(item),
+    usesAction: getUsesAction(item),
     enrichedDescription: await enrichDescription(item),
   };
 }
@@ -73,7 +61,7 @@ export function prepareNPCFeatures(features) {
       isNPC: true,
       formLabel: localize(`DAGGERHEART.CONFIG.FeatureForm.${item.system.featureForm}`),
       fearCost: getActionCost(item, "fear"),
-      usesData: getUsesData(item),
+      usesAction: getUsesAction(item),
       enrichedDescription: await enrichDescription(item),
       inactive: isEvolutionInactiveFeature(item),
     })),
@@ -186,7 +174,7 @@ export function prepareUnarmedAttack(actor) {
     },
     tags: [{ label: localize("DAGGERHEART.GENERAL.unarmedAttack"), tagClass: "tag-green" }],
     hopeCost: 0,
-    usesData: null,
+    usesAction: null,
     enrichedDescription: "",
     damage: getDamageLabel(attack),
   };

@@ -214,6 +214,11 @@ TOOLTIPS
   background: var(--sleekUI-color-background-resourceHover);
 }
 
+/* Stacks without a maximum leave its value empty */
+.daggerheart.dh-style.tooltip .effect-stacks-outer-container .effect-stacks-container .effect-stacks-inner-container:has(> span:empty) {
+  display: none;
+}
+
 .daggerheart.dh-style.tooltip .effect-stacks-outer-container .effect-stacks-container .effect-stacks-inner-container .effect-stack-title {
   font-family: var(--sleekUI-font-primary);
   font-weight: 400;
@@ -814,6 +819,15 @@ TRAIT ROLL
 
 .application.daggerheart.dialog.dh-style.roll-selection {
   min-width: 460px;
+}
+
+/* ==================== 
+DAMAGE ROLL
+==================== */
+
+/* Side by side, unlike the other form groups */
+.dh-style:not(.setting) .damage-section-container .form-group.bonuses {
+  flex-direction: row;
 }
 
 /* ==================== 

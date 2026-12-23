@@ -80,6 +80,15 @@ BUTTONS
   margin-top: 12px;
 }
 
+/* Target, damage and effects together don't fit in one row. Effects get their own row below the other two. */
+.chat-message .message-content .main-buttons:has(.action-areas):has(.duality-action) {
+  flex-wrap: wrap;
+}
+
+.chat-message .message-content .main-buttons:has(.action-areas):has(.duality-action) .duality-action-effect {
+  min-width: 100%;
+}
+
 .chat-message .message-content button:not(.icon):not(.undo-damage-button) {
   font-family: var(--sleekUI-font-primary);
   font-weight: 500;
@@ -149,10 +158,12 @@ CHAT ROLL
   font-weight: 400;
   text-transform: uppercase;
   letter-spacing: 1px;
-  padding: 0;
+  padding: 0 var(--sleekUI-spacing-xs);
   margin-bottom: var(--sleekUI-spacing-sm);
   background: none;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--sleekUI-color-roll);
 }
 

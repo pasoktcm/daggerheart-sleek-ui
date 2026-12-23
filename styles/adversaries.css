@@ -201,3 +201,67 @@ COLOSSUS
 #sleek-ui-sheet .card-wrapper.colossus-part .card-header:not([data-action]) .card-text {
   cursor: default;
 }
+
+/* ==================== 
+POOLS
+==================== */
+
+/* As close to the attack as the attack is to its bonus */
+#sleek-ui-sheet .values-row.attack + .card-pool,
+#sleek-ui-sheet .features-tab .card-pool + .card-pool {
+  margin-top: calc(var(--sleekUI-spacing-xs) - var(--sleekUI-spacing-lg));
+}
+
+#sleek-ui-sheet .card-pool .card-header {
+  height: 36px;
+}
+
+#sleek-ui-sheet .adversary .card-pool .card-header .card-icon {
+  width: 128px;
+  height: 100%;
+  mask-image: var(--sleekUI-gradient-mask-item);
+}
+
+/* Over the wider picture, so the name lines up with the features */
+#sleek-ui-sheet .card-pool .card-header .card-content {
+  margin-left: -72px;
+  padding-right: var(--sleekUI-spacing-md);
+}
+
+#sleek-ui-sheet .minisheet .card-pool .card-header .card-content {
+  padding-right: var(--sleekUI-spacing-xs);
+}
+
+/* Takes the space left, so a long name is cut short before the tag */
+#sleek-ui-sheet .card-pool .card-text {
+  flex: 1;
+  width: 0;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  gap: var(--sleekUI-spacing-xs);
+  cursor: default;
+}
+
+#sleek-ui-sheet .card-pool .card-text-name {
+  width: auto;
+}
+
+#sleek-ui-sheet .card-pool .tag {
+  flex-shrink: 0;
+}
+
+#sleek-ui-sheet .card-pool .card-controls a {
+  width: 16px;
+}
+
+#sleek-ui-sheet .card-pool .card-controls input {
+  width: 32px;
+  height: 24px !important;
+  padding: 0;
+}
+
+#sleek-ui-sheet .card-pool.is-inactive .card-header {
+  opacity: 0.4;
+  pointer-events: none;
+}

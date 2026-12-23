@@ -1,0 +1,26 @@
+{{!-- A pool shared by adversaries. The buttons and the value are the system's own --}}
+<div
+  class="card-wrapper card-pool{{#if @root.adversaryTagsDisabled}} is-inactive{{/if}}"
+  {{#if @root.adversaryTagsDisabled}}data-tooltip="DAGGERHEART.ACTORS.Adversary.adversaryPoolsDisabled"{{/if}}
+>
+  <div class="card-header">
+
+    <div class="card-icon" data-tooltip="#item#{{feature.uuid}}">
+      <img class="icon" src="{{feature.img}}" alt="{{feature.name}}" />
+    </div>
+
+    <div class="card-content">
+      <div class="card-text">
+        <span class="card-text-name">{{ifThen label label feature.name}}</span>
+        <span class="tag tag-plain">{{localize "daggerheart-sleek-ui.pool"}}</span>
+      </div>
+
+      <div class="card-controls">
+        <a data-action="decreasePoolValue" data-pool-identifier="{{id}}"><i class="fa-solid fa-minus"></i></a>
+        <input type="number" class="value-number" name="system.tags.{{id}}.pool" value="{{pool}}" min="0" />
+        <a data-action="increasePoolValue" data-pool-identifier="{{id}}"><i class="fa-solid fa-plus"></i></a>
+      </div>
+    </div>
+
+  </div>
+</div>

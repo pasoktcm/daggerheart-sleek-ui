@@ -1,27 +1,27 @@
-<div class="resource uses-resource" data-action-id="{{usesData.actionId}}">
+<div class="resource uses-resource" data-action-id="{{usesAction.id}}">
 
   <div class="resource-counter">
-    <span>{{usesData.remaining}}</span>
+    <span>{{usesAction.remainingUses}}</span>
     /
-    <span>{{usesData.max}}</span>
+    <span>{{rollParsed usesAction.uses.max item.parent}}</span>
   </div>
 
-  {{#if (eq usesData.recovery "scene")}}
+  {{#if (eq usesAction.uses.recovery "scene")}}
     <i
       class="fa-solid fa-film"
       data-tooltip="{{localize 'DAGGERHEART.GENERAL.RefreshType.scene'}}"
     ></i>
-  {{else if (eq usesData.recovery "session")}}
+  {{else if (eq usesAction.uses.recovery "session")}}
     <i
       class="fa-solid fa-calendar"
       data-tooltip="{{localize 'DAGGERHEART.GENERAL.RefreshType.session'}}"
     ></i>
-  {{else if (eq usesData.recovery "shortRest")}}
+  {{else if (eq usesAction.uses.recovery "shortRest")}}
     <i
       class="fa-solid fa-utensils"
       data-tooltip="{{localize 'DAGGERHEART.GENERAL.RefreshType.shortrest'}}"
     ></i>
-  {{else if (eq usesData.recovery "longRest")}}
+  {{else if (eq usesAction.uses.recovery "longRest")}}
     <i
       class="fa-solid fa-bed"
       data-tooltip="{{localize 'DAGGERHEART.GENERAL.RefreshType.longrest'}}"

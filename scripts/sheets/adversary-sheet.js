@@ -58,7 +58,29 @@ export function registerAdversarySheet() {
       context.adversaryFeatures = await prepareNPCFeatures(context.features);
       context.adversaryEvolutionFeatures = await prepareNPCFeatures(context.evolutionFeatures);
 
+      await this._prepareSidebarContext(context, options);
+      context.pools = this.#preparePools(context.adversaryTags);
+
       return Object.assign(context, await prepareEffects(this.actor));
+    }
+
+    /**
+     * The pools in use, each with the feature that gives it. That can be a feature of another adversary in the scene.
+     * @param {object[]} [activeTags] From the system's sidebar context. Missing before 2.14.0
+     */
+    #preparePools(activeTags = []) {
+      if (!activeTags.length) return [];
+
+      const { scene } = this.document.token ?? this.document.getActiveTokens()[0] ?? {};
+      const features = [this.actor, ...(scene?.tokens.map((token) => token.actor) ?? [])].flatMap((actor) => actor?.system.features ?? []);
+      return Object.entries(this.actor.system.tags)
+        .filter(([, tag]) => activeTags.includes(tag))
+        .map(([id, { label, pool }]) => ({
+          id,
+          label,
+          pool,
+          feature: features.find((item) => item.system.pools?.some(({ tag }) => tag === id)),
+        }));
     }
 
     async _prepareLimitedContext() {
